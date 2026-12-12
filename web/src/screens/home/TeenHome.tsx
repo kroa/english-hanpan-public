@@ -7,13 +7,13 @@ import { useRoute } from '../../hooks/useRoute';
 import { isPackOpen, todayPackId } from '../../lib/access/packs';
 import { bandName } from '../../lib/bandChoice';
 import { settingsEntryLabel } from '../../lib/selfSettings';
-import { reviewWordCount, TEEN_DAILY_STAR_GOAL, TEEN_PACK_LIMIT } from '../../lib/teenHome';
+import { courseReviewCount, TEEN_DAILY_STAR_GOAL, TEEN_PACK_LIMIT } from '../../lib/teenHome';
 import { GAME_FULL_NAMES } from '../../lib/game/gameNames';
 import { playableGame } from '../../lib/game/gameIds';
 import { levelFromStars, starsAtLevel } from '../../lib/level';
 import { starsToday } from '../../lib/learning';
 import type { Profile } from '../../lib/profile';
-import { COURSES_ROUTE, PARENT_ROUTE, ROOM_ROUTE, STICKERS_ROUTE } from '../../lib/route';
+import { COURSES_ROUTE, COURSE_REVIEW_ROUTE, PARENT_ROUTE, ROOM_ROUTE, STICKERS_ROUTE } from '../../lib/route';
 import { streakView, WEEKDAYS } from '../../lib/streak';
 import { RISE_IN, RISE_IN_TIMING, STAGGER_S } from '../../lib/motion';
 import { coursesForBand } from '../../lib/course/courseList';
@@ -41,7 +41,7 @@ export function TeenHome({ profile }: { profile: Profile }) {
   const levelPct = Math.min(100, Math.round(((stars - levelStart) / levelSpan) * 100));
   const goalDone = Math.min(TEEN_DAILY_STAR_GOAL, starsToday(progress, now));
   const streak = streakView(progress.attendance, now);
-  const review = reviewWordCount(progress);
+  const review = courseReviewCount(progress);
   const list = packs.listPacks();
   const openPacks = list.filter((p) => isPackOpen(p.id, grade));
   // The upper elementary packs first (the nearest content to a middle, high or adult learner); the list stays short.
@@ -126,7 +126,18 @@ export function TeenHome({ profile }: { profile: Profile }) {
           <p className="teen-big" data-testid="teen-review">
             {review}
           </p>
-          <p className="teen-sub">{review > 0 ? '자주 틀린 단어예요' : '아직 없어요'}</p>
+          <p className="teen-sub">{review > 0 ? '단원에서 틀린 단어예요' : '아직 없어요'}</p>
+          {review > 0 ? (
+            <Button
+              variant="secondary"
+              data-testid="teen-review-start"
+              onClick={() => {
+                navigate(COURSE_REVIEW_ROUTE);
+              }}
+            >
+              복습하기
+            </Button>
+          ) : null}
         </motion.section>
       </div>
 

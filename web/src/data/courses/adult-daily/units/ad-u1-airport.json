@@ -7,13 +7,13 @@
   "words": [
     { "id": "ad1-w01", "en": "passport", "ko": "여권" },
     { "id": "ad1-w02", "en": "ticket", "ko": "표, 티켓", "emoji": "🎫", "exampleEn": "I bought two tickets for the evening train.", "exampleKo": "저녁 기차표를 두 장 샀어요." },
-    { "id": "ad1-w03", "en": "luggage", "ko": "짐, 수하물", "emoji": "🧳" },
+    { "id": "ad1-w03", "en": "luggage", "ko": "짐, 수하물", "emoji": "🎒" },
     { "id": "ad1-w04", "en": "gate", "ko": "탑승구" },
     { "id": "ad1-w05", "en": "flight", "ko": "항공편, 비행", "emoji": "✈️" },
     { "id": "ad1-w06", "en": "boarding pass", "ko": "탑승권", "exampleEn": "Please show your boarding pass at the gate.", "exampleKo": "탑승구에서 탑승권을 보여 주세요." },
     { "id": "ad1-w07", "en": "arrive", "ko": "도착하다", "exampleEn": "The bus arrives at noon.", "exampleKo": "버스는 정오에 도착해요." },
     { "id": "ad1-w08", "en": "delay", "ko": "지연, 지연시키다" },
-    { "id": "ad1-w09", "en": "map", "ko": "지도", "emoji": "🗺️" },
+    { "id": "ad1-w09", "en": "map", "ko": "지도" },
     { "id": "ad1-w10", "en": "straight", "ko": "곧장, 똑바로" }
   ],
   "sentences": [

@@ -38,6 +38,90 @@
       "title": "건강과 몸",
       "topic": "health",
       "free": true
+    },
+    {
+      "id": "mb-u7-weather",
+      "title": "날씨",
+      "topic": "weather",
+      "free": true
+    },
+    {
+      "id": "mb-u8-shopping",
+      "title": "쇼핑",
+      "topic": "shopping",
+      "free": true
+    },
+    {
+      "id": "mb-u9-transport",
+      "title": "교통",
+      "topic": "transportation",
+      "free": true
+    },
+    {
+      "id": "mb-u10-jobs",
+      "title": "직업",
+      "topic": "jobs",
+      "free": true
+    },
+    {
+      "id": "mb-u11-sports",
+      "title": "스포츠",
+      "topic": "sports",
+      "free": true
+    },
+    {
+      "id": "mb-u12-arts",
+      "title": "음악과 미술",
+      "topic": "music-arts",
+      "free": true
+    },
+    {
+      "id": "mb-u13-nature",
+      "title": "동물과 자연",
+      "topic": "animals-nature",
+      "free": true
+    },
+    {
+      "id": "mb-u14-computer",
+      "title": "컴퓨터",
+      "topic": "computers",
+      "free": true
+    },
+    {
+      "id": "mb-u15-habits",
+      "title": "건강한 습관",
+      "topic": "healthy-habits",
+      "free": true
+    },
+    {
+      "id": "mb-u16-city",
+      "title": "도시",
+      "topic": "city",
+      "free": true
+    },
+    {
+      "id": "mb-u17-festival",
+      "title": "축제와 명절",
+      "topic": "festivals",
+      "free": true
+    },
+    {
+      "id": "mb-u18-friendship",
+      "title": "우정",
+      "topic": "friendship",
+      "free": true
+    },
+    {
+      "id": "mb-u19-environment",
+      "title": "환경",
+      "topic": "environment",
+      "free": true
+    },
+    {
+      "id": "mb-u20-science-history",
+      "title": "과학과 역사",
+      "topic": "science-history",
+      "free": true
     }
   ]
 }

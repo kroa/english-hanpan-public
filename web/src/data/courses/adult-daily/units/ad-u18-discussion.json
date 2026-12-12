@@ -1,0 +1,27 @@
+{
+  "id": "ad-u18-discussion",
+  "courseId": "adult-daily",
+  "title": "회의와 토론",
+  "topic": "discussion",
+  "free": true,
+  "words": [
+    { "id": "ad18-w01", "en": "agenda", "ko": "안건, 의제" },
+    { "id": "ad18-w02", "en": "presentation", "ko": "발표" },
+    { "id": "ad18-w03", "en": "proposal", "ko": "제안서, 제안" },
+    { "id": "ad18-w04", "en": "budget", "ko": "예산" },
+    { "id": "ad18-w05", "en": "suggest", "ko": "제안하다" },
+    { "id": "ad18-w06", "en": "discuss", "ko": "논의하다" },
+    { "id": "ad18-w07", "en": "approve", "ko": "승인하다" },
+    { "id": "ad18-w08", "en": "update", "ko": "최신 소식, 갱신", "exampleEn": "Here is a quick update on the project.", "exampleKo": "프로젝트 상황을 간단히 알려 드릴게요." },
+    { "id": "ad18-w09", "en": "feedback", "ko": "피드백, 의견" },
+    { "id": "ad18-w10", "en": "priority", "ko": "우선순위", "exampleEn": "Safety is our top priority.", "exampleKo": "안전이 가장 중요한 우선순위예요." }
+  ],
+  "sentences": [
+    { "id": "ad18-s01", "en": "Let's start with the first item on the agenda.", "ko": "안건 첫 번째부터 시작해요." },
+    { "id": "ad18-s02", "en": "I'll give a short presentation about our proposal.", "ko": "우리 제안서에 대해 짧게 발표할게요." },
+    { "id": "ad18-s03", "en": "We need to discuss the budget.", "ko": "예산을 논의해야 해요." },
+    { "id": "ad18-s04", "en": "I suggest that we move the launch to May.", "ko": "출시를 5월로 옮기자고 제안해요." },
+    { "id": "ad18-s05", "en": "Our manager needs to approve the new design.", "ko": "매니저님이 새 디자인을 승인해야 해요." },
+    { "id": "ad18-s06", "en": "Thank you all for your feedback.", "ko": "여러분의 의견에 모두 감사드려요." }
+  ]
+}

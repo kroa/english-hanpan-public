@@ -1,0 +1,27 @@
+{
+  "id": "ad-u16-feelings",
+  "courseId": "adult-daily",
+  "title": "감정과 의견 말하기",
+  "topic": "feelings-opinions",
+  "free": true,
+  "words": [
+    { "id": "ad16-w01", "en": "nervous", "ko": "긴장한, 초조한" },
+    { "id": "ad16-w02", "en": "excited", "ko": "신이 난, 들뜬" },
+    { "id": "ad16-w03", "en": "disappointed", "ko": "실망한" },
+    { "id": "ad16-w04", "en": "relieved", "ko": "안도한" },
+    { "id": "ad16-w05", "en": "proud", "ko": "자랑스러운", "exampleEn": "I'm proud of my team.", "exampleKo": "우리 팀이 자랑스러워요." },
+    { "id": "ad16-w06", "en": "worried", "ko": "걱정하는", "exampleEn": "Don't worry. It will be fine.", "exampleKo": "걱정하지 마세요. 괜찮을 거예요." },
+    { "id": "ad16-w07", "en": "upset", "ko": "속상한", "exampleEn": "Please don't be upset.", "exampleKo": "속상해하지 마세요." },
+    { "id": "ad16-w08", "en": "grateful", "ko": "고마워하는", "exampleEn": "I'm grateful for your help.", "exampleKo": "도와주셔서 감사해요." },
+    { "id": "ad16-w09", "en": "agree", "ko": "동의하다" },
+    { "id": "ad16-w10", "en": "opinion", "ko": "의견" }
+  ],
+  "sentences": [
+    { "id": "ad16-s01", "en": "I'm a little nervous about my presentation.", "ko": "발표 때문에 조금 긴장돼요." },
+    { "id": "ad16-s02", "en": "We are so excited about the trip.", "ko": "저희는 여행이 정말 기대돼요." },
+    { "id": "ad16-s03", "en": "I was disappointed with the service.", "ko": "서비스에 실망했어요." },
+    { "id": "ad16-s04", "en": "I'm relieved that everything went well.", "ko": "모든 게 잘 끝나서 안심이에요." },
+    { "id": "ad16-s05", "en": "In my opinion, we should wait.", "ko": "제 생각에는 기다리는 게 좋겠어요." },
+    { "id": "ad16-s06", "en": "I agree with you completely.", "ko": "전적으로 동의해요." }
+  ]
+}

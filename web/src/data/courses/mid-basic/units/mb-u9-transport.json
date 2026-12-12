@@ -1,0 +1,27 @@
+{
+  "id": "mb-u9-transport",
+  "courseId": "mid-basic",
+  "title": "교통",
+  "topic": "transportation",
+  "free": true,
+  "words": [
+    { "id": "mb9-w01", "en": "bus", "ko": "버스", "emoji": "🚌" },
+    { "id": "mb9-w02", "en": "subway", "ko": "지하철", "emoji": "🚇" },
+    { "id": "mb9-w03", "en": "bicycle", "ko": "자전거", "emoji": "🚲", "exampleEn": "I ride my bicycle along the river.", "exampleKo": "나는 강가에서 자전거를 타." },
+    { "id": "mb9-w04", "en": "ticket", "ko": "표, 티켓" },
+    { "id": "mb9-w05", "en": "passenger", "ko": "승객" },
+    { "id": "mb9-w06", "en": "driver", "ko": "운전사" },
+    { "id": "mb9-w07", "en": "route", "ko": "경로, 노선" },
+    { "id": "mb9-w08", "en": "crosswalk", "ko": "횡단보도" },
+    { "id": "mb9-w09", "en": "airport", "ko": "공항" },
+    { "id": "mb9-w10", "en": "traffic", "ko": "교통(량)" }
+  ],
+  "sentences": [
+    { "id": "mb9-s01", "en": "I take the bus to school every morning.", "ko": "나는 매일 아침 버스를 타고 학교에 가." },
+    { "id": "mb9-s02", "en": "The subway is faster when there is heavy traffic.", "ko": "차가 많이 막힐 때는 지하철이 더 빨라." },
+    { "id": "mb9-s03", "en": "Please buy a ticket before you get on.", "ko": "타기 전에 표를 사야 해." },
+    { "id": "mb9-s04", "en": "The driver stopped at the crosswalk.", "ko": "운전사는 횡단보도에서 멈췄어." },
+    { "id": "mb9-s05", "en": "Each passenger must wear a seat belt.", "ko": "승객은 모두 안전벨트를 매야 해." },
+    { "id": "mb9-s06", "en": "Which route goes to the airport?", "ko": "공항에 가는 노선은 어느 거야?" }
+  ]
+}

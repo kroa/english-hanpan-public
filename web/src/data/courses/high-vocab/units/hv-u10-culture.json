@@ -1,0 +1,27 @@
+{
+  "id": "hv-u10-culture",
+  "courseId": "high-vocab",
+  "title": "문화와 전통",
+  "topic": "culture",
+  "free": true,
+  "words": [
+    { "id": "hv10-w01", "en": "culture", "ko": "문화", "exampleEn": "Food is an important part of Korean culture.", "exampleKo": "음식은 한국 문화의 중요한 부분이다." },
+    { "id": "hv10-w02", "en": "tradition", "ko": "전통" },
+    { "id": "hv10-w03", "en": "custom", "ko": "관습" },
+    { "id": "hv10-w04", "en": "heritage", "ko": "유산" },
+    { "id": "hv10-w05", "en": "ritual", "ko": "의례, 의식" },
+    { "id": "hv10-w06", "en": "descendant", "ko": "후손" },
+    { "id": "hv10-w07", "en": "ceremony", "ko": "의식, 기념식" },
+    { "id": "hv10-w08", "en": "generation", "ko": "세대" },
+    { "id": "hv10-w09", "en": "preserve", "ko": "보존하다" },
+    { "id": "hv10-w10", "en": "significance", "ko": "의미, 중요성" }
+  ],
+  "sentences": [
+    { "id": "hv10-s01", "en": "Every country has its own traditions and customs.", "ko": "모든 나라에는 고유한 전통과 관습이 있다." },
+    { "id": "hv10-s02", "en": "Visitors come to watch the ritual and learn about local customs.", "ko": "방문객들은 의례를 보고 지역 관습을 알아보러 온다." },
+    { "id": "hv10-s03", "en": "Descendants of the village founders hold a ceremony every spring.", "ko": "마을을 세운 사람들의 후손은 해마다 봄에 기념식을 연다." },
+    { "id": "hv10-s04", "en": "Each generation passes its beliefs on to the next.", "ko": "각 세대는 자신의 신념을 다음 세대에 전한다." },
+    { "id": "hv10-s05", "en": "The museum works to preserve the cultural heritage of the region.", "ko": "그 박물관은 지역의 문화유산을 보존하기 위해 노력한다." },
+    { "id": "hv10-s06", "en": "The temple has great cultural significance for the local people.", "ko": "그 사찰은 지역 주민에게 큰 문화적 의미가 있다." }
+  ]
+}

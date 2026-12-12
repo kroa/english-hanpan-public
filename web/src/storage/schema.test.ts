@@ -272,3 +272,35 @@ describe('courseDone (ADR 0021 5절)', () => {
     expect(r.ok && r.value.courseDone).toEqual({ c1: { u1: 2 } });
   });
 });
+
+describe('courseReview (word ids only)', () => {
+  const read = (courseReview: unknown) => {
+    const base = JSON.parse(serializeProgress(emptyProgress())) as Record<string, unknown>;
+    return parseProgress(JSON.stringify({ ...base, courseReview }));
+  };
+  it('keeps valid ids in order and skips bad ones one by one', () => {
+    const r = read(['mb1-w01', 'Bad Id', 5, '__proto__ x', 'mb1-w02', 'mb1-w01', 'x'.repeat(49), null]);
+    expect(r.ok && r.value.courseReview).toEqual(['mb1-w01', 'mb1-w02']);
+  });
+  it('a wrong shape or an empty list drops only this field; the rest stays', () => {
+    for (const bad of ['x', 5, { a: 1 }, [], [1, 2], undefined]) {
+      const r = read(bad);
+      expect(r.ok).toBe(true);
+      expect(r.ok && r.value.courseReview).toBeUndefined();
+    }
+  });
+  it('keeps the newest 40 (40 stay, 41 loses the oldest)', () => {
+    const ids = Array.from({ length: 41 }, (_, i) => `w${String(i)}`);
+    const r = read(ids);
+    expect(r.ok && r.value.courseReview).toHaveLength(40);
+    expect(r.ok && r.value.courseReview?.[0]).toBe('w1');
+    const r40 = read(ids.slice(0, 40));
+    expect(r40.ok && r40.value.courseReview?.[0]).toBe('w0');
+  });
+  it('serializes only when not empty and round-trips', () => {
+    expect(serializeProgress({ ...emptyProgress(), courseReview: [] })).not.toContain('courseReview');
+    const text = serializeProgress({ ...emptyProgress(), courseReview: ['a1'] });
+    const r = parseProgress(text);
+    expect(r.ok && r.value.courseReview).toEqual(['a1']);
+  });
+});

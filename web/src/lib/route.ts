@@ -17,6 +17,7 @@ export type Route =
   | { readonly name: 'play'; readonly game: GameId; readonly packId: string } // /play/listen/b12-animals
   | { readonly name: 'talk'; readonly sceneId: string } // /talk/g3-hello (몽글과 상황 대화, ADR 0010)
   | { readonly name: 'courses' } // /courses (코스 지도: middle, high and adult profiles only; elementary goes home)
+  | { readonly name: 'course-review' } // /course-review (다시 볼 단어 복습 한 판: middle, high and adult profiles)
   | { readonly name: 'unit'; readonly courseId: string; readonly unitId: string } // /course/mid-basic/mb-u1-school
   | { readonly name: 'dev-showcase' } // /dev/showcase (dev server only)
   | { readonly name: 'check-sound' }; // /check-sound: hidden pronunciation diagnosis (no link, no child data)
@@ -28,6 +29,7 @@ export const CLOSET_ROUTE: Route = { name: 'closet' };
 export const ROOM_ROUTE: Route = { name: 'room' };
 export const PARENT_ROUTE: Route = { name: 'parent' };
 export const COURSES_ROUTE: Route = { name: 'courses' };
+export const COURSE_REVIEW_ROUTE: Route = { name: 'course-review' };
 
 /** Unknown paths and malformed segments map to the start route; the router then replaces the URL. */
 export function parseRoute(pathname: string): Route {
@@ -40,6 +42,7 @@ export function parseRoute(pathname: string): Route {
   if (parts.length === 1 && first === 'room') return ROOM_ROUTE;
   if (parts.length === 1 && first === 'parent') return PARENT_ROUTE;
   if (parts.length === 1 && first === 'courses') return COURSES_ROUTE;
+  if (parts.length === 1 && first === 'course-review') return COURSE_REVIEW_ROUTE;
   if (parts.length === 3 && first === 'course' && second !== undefined && third !== undefined && COURSE_ID_PATTERN.test(second) && COURSE_ID_PATTERN.test(third)) {
     return { name: 'unit', courseId: second, unitId: third };
   }
@@ -76,6 +79,8 @@ export function routeToPath(route: Route): string {
       return `/talk/${route.sceneId}`;
     case 'courses':
       return '/courses';
+    case 'course-review':
+      return '/course-review';
     case 'unit':
       return `/course/${route.courseId}/${route.unitId}`;
     case 'dev-showcase':
@@ -114,6 +119,7 @@ export function resolveRoute(route: Route, context: { hasProfile: boolean; dev: 
     case 'play':
     case 'talk':
     case 'courses':
+    case 'course-review':
     case 'unit':
       return context.hasProfile ? route : START_ROUTE;
     case 'dev-showcase':

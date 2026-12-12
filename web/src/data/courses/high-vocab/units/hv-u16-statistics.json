@@ -1,0 +1,27 @@
+{
+  "id": "hv-u16-statistics",
+  "courseId": "high-vocab",
+  "title": "통계와 자료 해석",
+  "topic": "statistics",
+  "free": true,
+  "words": [
+    { "id": "hv16-w01", "en": "survey", "ko": "설문 조사" },
+    { "id": "hv16-w02", "en": "majority", "ko": "대다수, 과반수" },
+    { "id": "hv16-w03", "en": "average", "ko": "평균" },
+    { "id": "hv16-w04", "en": "percentage", "ko": "백분율(%)" },
+    { "id": "hv16-w05", "en": "trend", "ko": "추세, 경향" },
+    { "id": "hv16-w06", "en": "ratio", "ko": "(두 수의) 비, 비율" },
+    { "id": "hv16-w07", "en": "estimate", "ko": "추정하다" },
+    { "id": "hv16-w08", "en": "compare", "ko": "비교하다" },
+    { "id": "hv16-w09", "en": "significant", "ko": "중요한, 상당한" },
+    { "id": "hv16-w10", "en": "probability", "ko": "확률, 가능성", "exampleEn": "There is a high probability of rain this weekend.", "exampleKo": "이번 주말에는 비가 올 확률이 높다." }
+  ],
+  "sentences": [
+    { "id": "hv16-s01", "en": "A survey showed that the majority of students sleep less than eight hours.", "ko": "설문 조사에 따르면 대다수의 학생이 여덟 시간보다 적게 잔다." },
+    { "id": "hv16-s02", "en": "The average score of the class was seventy-eight.", "ko": "그 반의 평균 점수는 78점이었다." },
+    { "id": "hv16-s03", "en": "The percentage of people who ride bikes is rising, and this may continue.", "ko": "자전거를 타는 사람의 비율이 오르고 있으며 이 추세는 계속될 수 있다." },
+    { "id": "hv16-s04", "en": "The ratio of water to sugar in the recipe is four to one.", "ko": "그 조리법에서 물과 설탕의 비율은 4 대 1이다." },
+    { "id": "hv16-s05", "en": "It is hard to estimate the exact number of fish in the lake.", "ko": "호수에 있는 물고기의 정확한 수를 추정하기는 어렵다." },
+    { "id": "hv16-s06", "en": "A significant difference appears when we compare the two groups.", "ko": "두 집단을 비교하면 상당한 차이가 나타난다." }
+  ]
+}

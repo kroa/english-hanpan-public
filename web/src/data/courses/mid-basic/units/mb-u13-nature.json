@@ -1,0 +1,27 @@
+{
+  "id": "mb-u13-nature",
+  "courseId": "mid-basic",
+  "title": "동물과 자연",
+  "topic": "animals-nature",
+  "free": true,
+  "words": [
+    { "id": "mb13-w01", "en": "species", "ko": "종(생물 분류)" },
+    { "id": "mb13-w02", "en": "habitat", "ko": "서식지" },
+    { "id": "mb13-w03", "en": "insect", "ko": "곤충", "exampleEn": "An ant is a small insect.", "exampleKo": "개미는 작은 곤충이야." },
+    { "id": "mb13-w04", "en": "mammal", "ko": "포유류" },
+    { "id": "mb13-w05", "en": "feather", "ko": "깃털", "emoji": "🐦" },
+    { "id": "mb13-w06", "en": "extinct", "ko": "멸종된" },
+    { "id": "mb13-w07", "en": "protect", "ko": "보호하다" },
+    { "id": "mb13-w08", "en": "survive", "ko": "살아남다", "exampleEn": "Camels can survive in the desert.", "exampleKo": "낙타는 사막에서 살아남을 수 있어." },
+    { "id": "mb13-w09", "en": "forest", "ko": "숲" },
+    { "id": "mb13-w10", "en": "migrate", "ko": "이동하다, 이주하다" }
+  ],
+  "sentences": [
+    { "id": "mb13-s01", "en": "Many species live in this forest.", "ko": "이 숲에는 많은 종이 살아." },
+    { "id": "mb13-s02", "en": "A whale is a mammal, not a fish.", "ko": "고래는 물고기가 아니라 포유류야." },
+    { "id": "mb13-s03", "en": "Birds use their feathers to stay warm and to fly.", "ko": "새는 깃털로 몸을 따뜻하게 하고 날기도 해." },
+    { "id": "mb13-s04", "en": "Some animals migrate south in winter.", "ko": "어떤 동물들은 겨울에 남쪽으로 이동해." },
+    { "id": "mb13-s05", "en": "We must protect the habitat of wild animals.", "ko": "우리는 야생 동물의 서식지를 보호해야 해." },
+    { "id": "mb13-s06", "en": "Dinosaurs became extinct millions of years ago.", "ko": "공룡은 수백만 년 전에 멸종했어." }
+  ]
+}

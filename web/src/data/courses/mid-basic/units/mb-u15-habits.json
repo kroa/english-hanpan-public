@@ -1,0 +1,27 @@
+{
+  "id": "mb-u15-habits",
+  "courseId": "mid-basic",
+  "title": "건강한 습관",
+  "topic": "healthy-habits",
+  "free": true,
+  "words": [
+    { "id": "mb15-w01", "en": "habit", "ko": "습관" },
+    { "id": "mb15-w02", "en": "balanced", "ko": "균형 잡힌" },
+    { "id": "mb15-w03", "en": "vitamin", "ko": "비타민" },
+    { "id": "mb15-w04", "en": "nutrition", "ko": "영양", "exampleEn": "Nutrition is important for growing teenagers.", "exampleKo": "영양은 자라는 청소년에게 중요해." },
+    { "id": "mb15-w05", "en": "stretch", "ko": "(몸을) 쭉 펴다, 스트레칭" },
+    { "id": "mb15-w06", "en": "posture", "ko": "자세" },
+    { "id": "mb15-w07", "en": "routine", "ko": "일과, 규칙적인 일", "exampleEn": "My morning routine takes thirty minutes.", "exampleKo": "내 아침 일과는 30분 걸려." },
+    { "id": "mb15-w08", "en": "avoid", "ko": "피하다" },
+    { "id": "mb15-w09", "en": "protein", "ko": "단백질" },
+    { "id": "mb15-w10", "en": "limit", "ko": "제한하다, 한도", "exampleEn": "Limit your screen time to two hours.", "exampleKo": "화면 보는 시간을 두 시간으로 제한해 봐." }
+  ],
+  "sentences": [
+    { "id": "mb15-s01", "en": "Good habits start with small steps.", "ko": "좋은 습관은 작은 걸음에서 시작돼." },
+    { "id": "mb15-s02", "en": "A balanced meal has vegetables, protein, and rice.", "ko": "균형 잡힌 식사에는 채소, 단백질, 밥이 들어 있어." },
+    { "id": "mb15-s03", "en": "Oranges have a lot of vitamin C.", "ko": "오렌지에는 비타민 C가 많아." },
+    { "id": "mb15-s04", "en": "Sit up straight to keep good posture.", "ko": "바른 자세를 유지하려면 허리를 곧게 펴고 앉아." },
+    { "id": "mb15-s05", "en": "Try to avoid sugary drinks.", "ko": "설탕이 많이 든 음료는 피해 봐." },
+    { "id": "mb15-s06", "en": "Stretch your arms before you run.", "ko": "달리기 전에 팔을 쭉 펴 봐." }
+  ]
+}

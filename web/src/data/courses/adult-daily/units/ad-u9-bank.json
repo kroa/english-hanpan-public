@@ -1,0 +1,27 @@
+{
+  "id": "ad-u9-bank",
+  "courseId": "adult-daily",
+  "title": "은행 업무",
+  "topic": "bank",
+  "free": true,
+  "words": [
+    { "id": "ad9-w01", "en": "bank", "ko": "은행", "emoji": "🏦" },
+    { "id": "ad9-w02", "en": "account", "ko": "계좌" },
+    { "id": "ad9-w03", "en": "deposit", "ko": "예금하다, 입금하다" },
+    { "id": "ad9-w04", "en": "withdraw", "ko": "인출하다" },
+    { "id": "ad9-w05", "en": "balance", "ko": "잔액" },
+    { "id": "ad9-w06", "en": "fee", "ko": "수수료" },
+    { "id": "ad9-w07", "en": "exchange", "ko": "환전하다, 교환하다" },
+    { "id": "ad9-w08", "en": "password", "ko": "비밀번호", "exampleEn": "Please do not share your password with anyone.", "exampleKo": "비밀번호는 누구에게도 알려 주지 마세요." },
+    { "id": "ad9-w09", "en": "ATM", "ko": "현금 자동 입출금기" },
+    { "id": "ad9-w10", "en": "sign", "ko": "서명하다", "exampleEn": "Please sign here.", "exampleKo": "여기에 서명해 주세요." }
+  ],
+  "sentences": [
+    { "id": "ad9-s01", "en": "I'd like to open a bank account.", "ko": "은행 계좌를 만들고 싶어요." },
+    { "id": "ad9-s02", "en": "I want to deposit this check.", "ko": "이 수표를 입금하고 싶어요." },
+    { "id": "ad9-s03", "en": "How much can I withdraw from the ATM at one time?", "ko": "자동 입출금기에서 한 번에 얼마까지 인출할 수 있나요?" },
+    { "id": "ad9-s04", "en": "What is my current balance?", "ko": "현재 잔액이 얼마인가요?" },
+    { "id": "ad9-s05", "en": "Is there a fee for sending money overseas?", "ko": "해외로 송금하면 수수료가 있나요?" },
+    { "id": "ad9-s06", "en": "I'd like to exchange some dollars for euros.", "ko": "달러를 유로로 바꾸고 싶어요." }
+  ]
+}

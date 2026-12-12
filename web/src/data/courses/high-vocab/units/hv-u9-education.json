@@ -1,0 +1,27 @@
+{
+  "id": "hv-u9-education",
+  "courseId": "high-vocab",
+  "title": "교육과 학습",
+  "topic": "education",
+  "free": true,
+  "words": [
+    { "id": "hv9-w01", "en": "curriculum", "ko": "교육과정" },
+    { "id": "hv9-w02", "en": "scholarship", "ko": "장학금" },
+    { "id": "hv9-w03", "en": "graduate", "ko": "졸업하다" },
+    { "id": "hv9-w04", "en": "literacy", "ko": "읽고 쓰는 능력" },
+    { "id": "hv9-w05", "en": "comprehension", "ko": "이해(력)" },
+    { "id": "hv9-w06", "en": "mentor", "ko": "멘토, 조언자" },
+    { "id": "hv9-w07", "en": "assignment", "ko": "과제" },
+    { "id": "hv9-w08", "en": "evaluate", "ko": "평가하다" },
+    { "id": "hv9-w09", "en": "diligent", "ko": "성실한", "exampleEn": "A diligent student reviews the lesson every day.", "exampleKo": "성실한 학생은 매일 수업 내용을 복습한다." },
+    { "id": "hv9-w10", "en": "participate", "ko": "참여하다" }
+  ],
+  "sentences": [
+    { "id": "hv9-s01", "en": "The school updated its curriculum to include more project work.", "ko": "그 학교는 프로젝트 활동을 더 넣도록 교육과정을 개정했다." },
+    { "id": "hv9-s02", "en": "She will receive a scholarship to study abroad after she graduates.", "ko": "그녀는 졸업한 뒤 해외에서 공부할 수 있는 장학금을 받게 된다." },
+    { "id": "hv9-s03", "en": "Literacy improves comprehension in every subject.", "ko": "읽고 쓰는 능력은 모든 과목에서 이해력을 높인다." },
+    { "id": "hv9-s04", "en": "A good mentor can give advice about studying and careers.", "ko": "좋은 멘토는 공부와 진로에 대해 조언해 줄 수 있다." },
+    { "id": "hv9-s05", "en": "The teacher will evaluate each assignment by accuracy and clarity.", "ko": "교사는 정확성과 명료성을 기준으로 각 과제를 평가할 것이다." },
+    { "id": "hv9-s06", "en": "Students are encouraged to participate in class discussions.", "ko": "학생들은 수업 토론에 참여하도록 권장된다." }
+  ]
+}

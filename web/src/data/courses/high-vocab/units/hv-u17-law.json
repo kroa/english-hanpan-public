@@ -1,0 +1,27 @@
+{
+  "id": "hv-u17-law",
+  "courseId": "high-vocab",
+  "title": "법과 정의",
+  "topic": "law",
+  "free": true,
+  "words": [
+    { "id": "hv17-w01", "en": "right", "ko": "권리" },
+    { "id": "hv17-w02", "en": "court", "ko": "법원, 재판소" },
+    { "id": "hv17-w03", "en": "judge", "ko": "판사" },
+    { "id": "hv17-w04", "en": "justice", "ko": "정의" },
+    { "id": "hv17-w05", "en": "constitution", "ko": "헌법" },
+    { "id": "hv17-w06", "en": "regulation", "ko": "규정, 규제" },
+    { "id": "hv17-w07", "en": "responsibility", "ko": "책임" },
+    { "id": "hv17-w08", "en": "obey", "ko": "따르다, 복종하다" },
+    { "id": "hv17-w09", "en": "legal", "ko": "법적인, 합법적인", "exampleEn": "It is legal to ride a bicycle on this road.", "exampleKo": "이 도로에서 자전거를 타는 것은 합법이다." },
+    { "id": "hv17-w10", "en": "authority", "ko": "당국, 권한", "exampleEn": "Only the city authorities can approve the new building.", "exampleKo": "시 당국만이 새 건물을 승인할 수 있다." }
+  ],
+  "sentences": [
+    { "id": "hv17-s01", "en": "Everyone has the right to a fair trial in court.", "ko": "모든 사람은 법원에서 공정한 재판을 받을 권리가 있다." },
+    { "id": "hv17-s02", "en": "The judge listened to both sides before making a decision.", "ko": "판사는 결정을 내리기 전에 양쪽의 말을 들었다." },
+    { "id": "hv17-s03", "en": "Justice means treating people fairly under the law.", "ko": "정의는 법 아래에서 사람들을 공정하게 대하는 것을 뜻한다." },
+    { "id": "hv17-s04", "en": "The constitution protects the basic rights of citizens.", "ko": "헌법은 시민의 기본적인 권리를 보호한다." },
+    { "id": "hv17-s05", "en": "New regulations require factories to report their waste.", "ko": "새 규정은 공장이 폐기물을 신고하도록 요구한다." },
+    { "id": "hv17-s06", "en": "Citizens have a responsibility to obey the law.", "ko": "시민에게는 법을 따를 책임이 있다." }
+  ]
+}

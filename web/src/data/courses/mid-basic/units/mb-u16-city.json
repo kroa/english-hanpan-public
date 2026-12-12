@@ -1,0 +1,27 @@
+{
+  "id": "mb-u16-city",
+  "courseId": "mid-basic",
+  "title": "도시",
+  "topic": "city",
+  "free": true,
+  "words": [
+    { "id": "mb16-w01", "en": "downtown", "ko": "도심, 시내" },
+    { "id": "mb16-w02", "en": "population", "ko": "인구" },
+    { "id": "mb16-w03", "en": "bridge", "ko": "다리" },
+    { "id": "mb16-w04", "en": "crowded", "ko": "붐비는" },
+    { "id": "mb16-w05", "en": "citizen", "ko": "시민" },
+    { "id": "mb16-w06", "en": "apartment", "ko": "아파트", "exampleEn": "Their apartment is on the tenth floor.", "exampleKo": "그들의 아파트는 10층에 있어." },
+    { "id": "mb16-w07", "en": "skyscraper", "ko": "고층 건물", "exampleEn": "The skyscraper is taller than any other building here.", "exampleKo": "그 고층 건물은 여기 있는 어떤 건물보다 높아." },
+    { "id": "mb16-w08", "en": "suburb", "ko": "교외", "exampleEn": "She lives in a suburb outside the city.", "exampleKo": "그 애는 도시 바깥의 교외에 살아." },
+    { "id": "mb16-w09", "en": "neighborhood", "ko": "동네" },
+    { "id": "mb16-w10", "en": "monument", "ko": "기념물", "exampleEn": "The monument honors a famous king.", "exampleKo": "그 기념물은 유명한 왕을 기리고 있어." }
+  ],
+  "sentences": [
+    { "id": "mb16-s01", "en": "The population of this city is growing fast.", "ko": "이 도시의 인구는 빠르게 늘고 있어." },
+    { "id": "mb16-s02", "en": "Many people work in the downtown area.", "ko": "많은 사람들이 도심 지역에서 일해." },
+    { "id": "mb16-s03", "en": "The subway was crowded this morning.", "ko": "오늘 아침 지하철은 붐볐어." },
+    { "id": "mb16-s04", "en": "A new bridge connects the two sides of the river.", "ko": "새 다리가 강의 양쪽을 이어 줘." },
+    { "id": "mb16-s05", "en": "Every citizen can use the public library.", "ko": "모든 시민이 공공 도서관을 이용할 수 있어." },
+    { "id": "mb16-s06", "en": "We live in a quiet neighborhood.", "ko": "우리는 조용한 동네에 살아." }
+  ]
+}

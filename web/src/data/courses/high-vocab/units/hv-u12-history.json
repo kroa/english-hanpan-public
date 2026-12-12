@@ -1,0 +1,27 @@
+{
+  "id": "hv-u12-history",
+  "courseId": "high-vocab",
+  "title": "역사와 변화",
+  "topic": "history",
+  "free": true,
+  "words": [
+    { "id": "hv12-w01", "en": "ancient", "ko": "고대의" },
+    { "id": "hv12-w02", "en": "civilization", "ko": "문명" },
+    { "id": "hv12-w03", "en": "empire", "ko": "제국" },
+    { "id": "hv12-w04", "en": "revolution", "ko": "혁명" },
+    { "id": "hv12-w05", "en": "century", "ko": "세기" },
+    { "id": "hv12-w06", "en": "independence", "ko": "독립" },
+    { "id": "hv12-w07", "en": "archaeologist", "ko": "고고학자" },
+    { "id": "hv12-w08", "en": "document", "ko": "문서, 기록물" },
+    { "id": "hv12-w09", "en": "era", "ko": "시대" },
+    { "id": "hv12-w10", "en": "reform", "ko": "개혁" }
+  ],
+  "sentences": [
+    { "id": "hv12-s01", "en": "Ancient civilizations built cities along great rivers.", "ko": "고대 문명은 큰 강을 따라 도시를 세웠다." },
+    { "id": "hv12-s02", "en": "The Roman Empire lasted for hundreds of years.", "ko": "로마 제국은 수백 년 동안 지속되었다." },
+    { "id": "hv12-s03", "en": "The Industrial Revolution changed how people worked in the 1700s and 1800s.", "ko": "산업 혁명은 1700~1800년대에 사람들이 일하는 방식을 바꾸어 놓았다." },
+    { "id": "hv12-s04", "en": "The country celebrates its independence every year with a parade.", "ko": "그 나라는 해마다 행진으로 독립을 기념한다." },
+    { "id": "hv12-s05", "en": "Archaeologists found old documents that describe daily life in that era.", "ko": "고고학자들은 그 시대의 일상생활을 설명하는 오래된 문서를 발견했다." },
+    { "id": "hv12-s06", "en": "The reform of the health system helped more people see a doctor.", "ko": "의료 제도의 개혁은 더 많은 사람이 진료를 받도록 도왔다." }
+  ]
+}

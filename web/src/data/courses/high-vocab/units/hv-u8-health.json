@@ -1,0 +1,27 @@
+{
+  "id": "hv-u8-health",
+  "courseId": "high-vocab",
+  "title": "건강과 생활 습관",
+  "topic": "health",
+  "free": true,
+  "words": [
+    { "id": "hv8-w01", "en": "nutrition", "ko": "영양" },
+    { "id": "hv8-w02", "en": "chronic", "ko": "만성의" },
+    { "id": "hv8-w03", "en": "lifestyle", "ko": "생활 방식" },
+    { "id": "hv8-w04", "en": "diet", "ko": "식단, 식습관" },
+    { "id": "hv8-w05", "en": "immune", "ko": "면역의" },
+    { "id": "hv8-w06", "en": "symptom", "ko": "증상" },
+    { "id": "hv8-w07", "en": "recover", "ko": "회복하다" },
+    { "id": "hv8-w08", "en": "treatment", "ko": "치료" },
+    { "id": "hv8-w09", "en": "fatigue", "ko": "피로" },
+    { "id": "hv8-w10", "en": "balance", "ko": "균형" }
+  ],
+  "sentences": [
+    { "id": "hv8-s01", "en": "Good nutrition and enough sleep are the basis of a healthy lifestyle.", "ko": "좋은 영양과 충분한 잠은 건강한 생활 방식의 토대이다." },
+    { "id": "hv8-s02", "en": "A healthy diet and enough sleep help the immune system work well.", "ko": "건강한 식단과 충분한 잠은 면역 체계가 잘 작동하도록 돕는다." },
+    { "id": "hv8-s03", "en": "A fever and a cough are common symptoms of a cold.", "ko": "열과 기침은 감기의 흔한 증상이다." },
+    { "id": "hv8-s04", "en": "Most patients recover fully after proper treatment.", "ko": "대부분의 환자는 적절한 치료를 받은 뒤 완전히 회복한다." },
+    { "id": "hv8-s05", "en": "Chronic fatigue can harm both body and mind.", "ko": "만성 피로는 몸과 마음 모두를 해칠 수 있다." },
+    { "id": "hv8-s06", "en": "It is important to keep a balance between study and rest.", "ko": "공부와 휴식 사이에서 균형을 유지하는 것이 중요하다." }
+  ]
+}

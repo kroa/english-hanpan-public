@@ -9,18 +9,16 @@ import { StarIcon } from '../../components/StarIcon';
 import type { UnitDef } from '../../data/courseSchema';
 import { SCENE_ID_PATTERN } from '../../data/talkSchema';
 import { useRoute } from '../../hooks/useRoute';
-import { canStartPlay, recordPlayFinished } from '../../lib/access/dailyPlays';
 import { coursesForBand } from '../../lib/course/courseList';
 import { buildCourseMap } from '../../lib/course/courseMap';
 import { settleUnit } from '../../lib/course/settleUnit';
 import { isUnitOpen, nextUnit } from '../../lib/course/unlock';
-import { buildUnitQuestions } from '../../lib/game/choice';
+import { buildUnitRound } from '../../lib/game/courseQuestions';
 import { roundOutcome, type QuestionResult, type RoundOutcome } from '../../lib/game/round';
-import { starsToday } from '../../lib/learning';
 import { createSeededRng } from '../../lib/random';
 import { COURSES_ROUTE, HOME_ROUTE } from '../../lib/route';
+import { useSpeech } from '../../sound/speechContext';
 import { useAppStore, useTalkSource } from '../dataContext';
-import { LimitScreen } from '../limit/LimitScreen';
 import { useProfile } from '../profileContext';
 import { ChoiceRound } from './ChoiceRound';
 import { COURSES, courseById, unitSource } from './courseSources';
@@ -37,11 +35,11 @@ export default function UnitScreen({ courseId, unitId }: { courseId: string; uni
   const { profile } = useProfile();
   const store = useAppStore();
   const talk = useTalkSource();
+  const speech = useSpeech();
   const { navigate } = useRoute();
   const [loaded, setLoaded] = useState<Loaded>({ status: 'loading' });
   const [stage, setStage] = useState<'intro' | 'quiz' | 'result'>('intro');
   const [seed, setSeed] = useState(newSeed);
-  const [limited, setLimited] = useState(false);
   const [finished, setFinished] = useState<{ outcome: RoundOutcome; best: number } | null>(null);
   const saved = useRef(new Set<number>());
   const course = courseById(courseId);
@@ -69,13 +67,10 @@ export default function UnitScreen({ courseId, unitId }: { courseId: string; uni
   }, [allowed, courseId, unitId]);
 
   const unit = loaded.status === 'ready' ? loaded.unit : null;
-  const questions = useMemo(() => (unit ? buildUnitQuestions(unit.words, unit.sentences, createSeededRng(seed)) : []), [unit, seed]);
+  const questions = useMemo(() => (unit ? buildUnitRound(unit.words, unit.sentences, createSeededRng(seed), { listen: speech.supported }) : []), [unit, seed, speech.supported]);
 
   if (!profile || !course) return null;
   if (!allowed && stage !== 'result') return null;
-  if (limited) {
-    return <LimitScreen band="5-6" starsToday={starsToday(store.loadProgress(profileId), new Date())} onHome={() => { navigate(HOME_ROUTE); }} />;
-  }
   if (loaded.status === 'failed') {
     return (
       <main className="unit-wait" data-testid="unit-unavailable">
@@ -95,15 +90,11 @@ export default function UnitScreen({ courseId, unitId }: { courseId: string; uni
     const before = store.loadProgress(profileId);
     const after = settleUnit(before, courseId, unitId, outcome, now);
     store.saveProgress(profileId, after);
-    store.saveUsage(profileId, recordPlayFinished(store.loadUsage(profileId), now));
+    // Course units are outside the free daily plays: the usage is neither read nor written here.
     setFinished({ outcome, best: after.courseDone?.[courseId]?.[unitId] ?? outcome.stars });
     setStage('result');
   };
   const start = () => {
-    if (!canStartPlay(store.loadUsage(profileId), new Date())) {
-      setLimited(true);
-      return;
-    }
     setStage('quiz');
   };
 
@@ -143,10 +134,6 @@ export default function UnitScreen({ courseId, unitId }: { courseId: string; uni
             variant={nextNode ? 'secondary' : 'primary'}
             data-testid="unit-again"
             onClick={() => {
-              if (!canStartPlay(store.loadUsage(profileId), new Date())) {
-                setLimited(true);
-                return;
-              }
               setFinished(null);
               setSeed(newSeed());
               setStage('quiz');

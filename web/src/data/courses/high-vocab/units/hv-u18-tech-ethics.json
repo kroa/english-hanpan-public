@@ -1,0 +1,27 @@
+{
+  "id": "hv-u18-tech-ethics",
+  "courseId": "high-vocab",
+  "title": "기술과 윤리",
+  "topic": "tech-ethics",
+  "free": true,
+  "words": [
+    { "id": "hv18-w01", "en": "digital", "ko": "디지털의" },
+    { "id": "hv18-w02", "en": "privacy", "ko": "사생활, 개인정보 보호" },
+    { "id": "hv18-w03", "en": "algorithm", "ko": "알고리즘" },
+    { "id": "hv18-w04", "en": "artificial", "ko": "인공의" },
+    { "id": "hv18-w05", "en": "intelligence", "ko": "지능" },
+    { "id": "hv18-w06", "en": "bias", "ko": "편향, 편견" },
+    { "id": "hv18-w07", "en": "copyright", "ko": "저작권" },
+    { "id": "hv18-w08", "en": "consent", "ko": "동의" },
+    { "id": "hv18-w09", "en": "transparent", "ko": "투명한" },
+    { "id": "hv18-w10", "en": "ethical", "ko": "윤리적인", "exampleEn": "It is not ethical to copy another student's work.", "exampleKo": "다른 학생의 과제를 베끼는 것은 윤리적이지 않다." }
+  ],
+  "sentences": [
+    { "id": "hv18-s01", "en": "Protecting privacy is a key issue in the digital age.", "ko": "개인정보 보호는 디지털 시대의 핵심 쟁점이다." },
+    { "id": "hv18-s02", "en": "An algorithm follows a set of steps to solve a problem.", "ko": "알고리즘은 일련의 단계를 따라 문제를 해결한다." },
+    { "id": "hv18-s03", "en": "Artificial intelligence can help doctors, but people must check its results.", "ko": "인공지능은 의사를 도울 수 있지만 사람이 그 결과를 확인해야 한다." },
+    { "id": "hv18-s04", "en": "If the data come from only one group, the system may show bias.", "ko": "자료가 한 집단에서만 나오면 시스템이 편향을 보일 수 있다." },
+    { "id": "hv18-s05", "en": "Copyright law protects the work of writers and musicians.", "ko": "저작권법은 작가와 음악가의 작품을 보호한다." },
+    { "id": "hv18-s06", "en": "Apps should get consent and be transparent about how they use data.", "ko": "앱은 동의를 얻고 자료를 어떻게 쓰는지 투명하게 밝혀야 한다." }
+  ]
+}

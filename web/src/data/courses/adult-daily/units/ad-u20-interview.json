@@ -1,0 +1,27 @@
+{
+  "id": "ad-u20-interview",
+  "courseId": "adult-daily",
+  "title": "면접과 구직",
+  "topic": "job-interview",
+  "free": true,
+  "words": [
+    { "id": "ad20-w01", "en": "resume", "ko": "이력서" },
+    { "id": "ad20-w02", "en": "experience", "ko": "경력, 경험" },
+    { "id": "ad20-w03", "en": "strength", "ko": "강점" },
+    { "id": "ad20-w04", "en": "skill", "ko": "기술, 능력", "exampleEn": "Communication is an important skill.", "exampleKo": "의사소통은 중요한 능력이에요." },
+    { "id": "ad20-w05", "en": "position", "ko": "직책, 자리" },
+    { "id": "ad20-w06", "en": "apply", "ko": "지원하다" },
+    { "id": "ad20-w07", "en": "hire", "ko": "채용하다" },
+    { "id": "ad20-w08", "en": "salary", "ko": "급여", "exampleEn": "What is the salary range for this job?", "exampleKo": "이 일의 급여 범위는 어떻게 되나요?" },
+    { "id": "ad20-w09", "en": "candidate", "ko": "지원자, 후보자", "exampleEn": "She is a strong candidate for the job.", "exampleKo": "그분은 이 일에 유력한 지원자예요." },
+    { "id": "ad20-w10", "en": "opportunity", "ko": "기회" }
+  ],
+  "sentences": [
+    { "id": "ad20-s01", "en": "I'd like to apply for the marketing position.", "ko": "마케팅 직책에 지원하고 싶어요." },
+    { "id": "ad20-s02", "en": "I have five years of experience in sales.", "ko": "영업 분야에서 5년 경력이 있어요." },
+    { "id": "ad20-s03", "en": "My greatest strength is teamwork.", "ko": "제 가장 큰 강점은 협업이에요." },
+    { "id": "ad20-s04", "en": "I attached my resume to this message.", "ko": "이 메시지에 이력서를 첨부했어요." },
+    { "id": "ad20-s05", "en": "Thank you for this opportunity.", "ko": "이런 기회를 주셔서 감사해요." },
+    { "id": "ad20-s06", "en": "When do you plan to hire for this role?", "ko": "이 자리는 언제쯤 채용할 계획인가요?" }
+  ]
+}

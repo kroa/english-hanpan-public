@@ -1,0 +1,27 @@
+{
+  "id": "mb-u11-sports",
+  "courseId": "mid-basic",
+  "title": "스포츠",
+  "topic": "sports",
+  "free": true,
+  "words": [
+    { "id": "mb11-w01", "en": "match", "ko": "경기, 시합" },
+    { "id": "mb11-w02", "en": "team", "ko": "팀" },
+    { "id": "mb11-w03", "en": "coach", "ko": "코치" },
+    { "id": "mb11-w04", "en": "athlete", "ko": "운동선수" },
+    { "id": "mb11-w05", "en": "score", "ko": "점수, 득점하다" },
+    { "id": "mb11-w06", "en": "champion", "ko": "우승자", "exampleEn": "He became the school champion in swimming.", "exampleKo": "그 애는 수영에서 학교 우승자가 됐어." },
+    { "id": "mb11-w07", "en": "stadium", "ko": "경기장", "emoji": "🏟️" },
+    { "id": "mb11-w08", "en": "training", "ko": "훈련", "exampleEn": "Daily training makes your legs stronger.", "exampleKo": "매일 하는 훈련은 다리를 더 튼튼하게 해." },
+    { "id": "mb11-w09", "en": "win", "ko": "이기다", "exampleEn": "We hope to win the next game.", "exampleKo": "우리는 다음 경기에서 이기길 바라." },
+    { "id": "mb11-w10", "en": "lose", "ko": "지다, 잃다" }
+  ],
+  "sentences": [
+    { "id": "mb11-s01", "en": "Our team has a big match on Saturday.", "ko": "우리 팀은 토요일에 큰 경기가 있어." },
+    { "id": "mb11-s02", "en": "The coach told us to stay calm.", "ko": "코치님은 우리에게 침착하라고 하셨어." },
+    { "id": "mb11-s03", "en": "That athlete runs faster than anyone else.", "ko": "저 선수는 누구보다 빨리 달려." },
+    { "id": "mb11-s04", "en": "What was the final score?", "ko": "최종 점수가 몇 대 몇이었어?" },
+    { "id": "mb11-s05", "en": "The stadium was full of cheering fans.", "ko": "경기장은 응원하는 팬들로 가득 찼어." },
+    { "id": "mb11-s06", "en": "It is fine to lose if you try your best.", "ko": "최선을 다했다면 져도 괜찮아." }
+  ]
+}

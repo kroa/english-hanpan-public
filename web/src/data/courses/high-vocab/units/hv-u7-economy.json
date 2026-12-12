@@ -1,0 +1,27 @@
+{
+  "id": "hv-u7-economy",
+  "courseId": "high-vocab",
+  "title": "경제와 소비",
+  "topic": "economy",
+  "free": true,
+  "words": [
+    { "id": "hv7-w01", "en": "economy", "ko": "경제" },
+    { "id": "hv7-w02", "en": "income", "ko": "소득, 수입", "exampleEn": "Her monthly income is enough to support her family.", "exampleKo": "그녀의 월 소득은 가족을 부양하기에 충분하다." },
+    { "id": "hv7-w03", "en": "inflation", "ko": "물가 상승, 인플레이션" },
+    { "id": "hv7-w04", "en": "expenditure", "ko": "지출, 소비" },
+    { "id": "hv7-w05", "en": "export", "ko": "수출하다" },
+    { "id": "hv7-w06", "en": "import", "ko": "수입하다" },
+    { "id": "hv7-w07", "en": "demand", "ko": "수요, 요구" },
+    { "id": "hv7-w08", "en": "supply", "ko": "공급" },
+    { "id": "hv7-w09", "en": "revenue", "ko": "수익, 세입" },
+    { "id": "hv7-w10", "en": "invest", "ko": "투자하다" }
+  ],
+  "sentences": [
+    { "id": "hv7-s01", "en": "The economy of the country grew steadily last year.", "ko": "그 나라의 경제는 작년에 꾸준히 성장했다." },
+    { "id": "hv7-s02", "en": "Rising inflation makes everyday goods more expensive.", "ko": "물가가 오르면 일상 용품이 더 비싸진다." },
+    { "id": "hv7-s03", "en": "Korea exports cars and imports oil.", "ko": "한국은 자동차를 수출하고 석유를 수입한다." },
+    { "id": "hv7-s04", "en": "When demand rises faster than supply, prices usually go up.", "ko": "수요가 공급보다 빠르게 늘면 가격은 보통 오른다." },
+    { "id": "hv7-s05", "en": "The shop's revenue doubled in its second year.", "ko": "그 가게의 수익은 둘째 해에 두 배가 되었다." },
+    { "id": "hv7-s06", "en": "A family should review its expenditure before it decides to invest its savings.", "ko": "가족은 저축한 돈을 투자하기로 하기 전에 지출을 점검해야 한다." }
+  ]
+}
