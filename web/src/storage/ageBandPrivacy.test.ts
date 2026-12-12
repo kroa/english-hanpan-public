@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { canChangeAgeBand, parseAgeBand } from '../lib/ageBand';
 import { levelFromStars } from '../lib/level';
-import { changeAgeBand, createProfile } from '../lib/profile';
+import { createProfile } from '../lib/profile';
 import { createAppStore } from '.';
 import { parseProfile, serializeProfile } from './schema';
 
@@ -24,7 +24,8 @@ describe('ageBand never leaves the device', () => {
     const store = createAppStore(storage);
     const p = createProfile({ nickname: '콩', grade: 3, now: new Date(), id: 'a' });
     if (!p) throw new Error('profile');
-    store.saveProfile(changeAgeBand(p, 'adult'));
+    store.saveProfile(p);
+    store.changeAgeBand('adult', true);
     parseProfile(serializeProfile(p));
     parseAgeBand('x');
     canChangeAgeBand('elem-1', 'adult', true);

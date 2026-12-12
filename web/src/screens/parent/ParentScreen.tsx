@@ -3,8 +3,10 @@ import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { IconButton } from '../../components/IconButton';
 import { useRoute } from '../../hooks/useRoute';
 import { gradeLabel, type Grade } from '../../lib/grade';
-import { advanceFlow, startFlow, type Flow, type FlowEvent } from '../../lib/parentFlow';
+import { advanceFlow, startBandFlow, startFlow, type Flow, type FlowEvent } from '../../lib/parentFlow';
 import type { PinRecord } from '../../lib/parentPin';
+import { bandOfGrade, type AgeBand } from '../../lib/ageBand';
+import { bandName, type BandChoice } from '../../lib/bandChoice';
 import { changeGrade } from '../../lib/profile';
 import { buildWeeklyReport } from '../../lib/report/weekly';
 import { HOME_ROUTE } from '../../lib/route';
@@ -50,6 +52,13 @@ function askFor(flow: Flow | null): { title: string; note: string; leave: string
       leave: '바꾸기',
     };
   }
+  if (flow?.kind === 'band' && flow.stage === 'ask' && flow.band !== undefined) {
+    return {
+      title: `${bandName(flow.band)} 나이대로 바꿀까요?`,
+      note: '쌓은 별과 기록은 그대로예요. 홈 화면과 앞으로 나올 문제가 바뀌어요.',
+      leave: '바꾸기',
+    };
+  }
   if (flow?.kind === 'clear' && flow.stage === 'ask') {
     return { title: '학습 기록을 지울까요?', note: '별, 스티커, 꾸미기 아이템, 단어 기록이 모두 지워져요.', leave: '계속' };
   }
@@ -60,6 +69,7 @@ function askFor(flow: Flow | null): { title: string; note: string; leave: string
 }
 const REASON = {
   grade: '학년을 바꾸려면',
+  band: '나이대를 바꾸려면',
   password: '비밀번호를 바꾸려면',
   clear: '기록을 지우려면',
 } as const;
@@ -67,7 +77,7 @@ const REASON = {
 /** The parent corner body (시안 1안, one scrolling page). Important changes go through lib/parentFlow: password first, always. */
 function ParentContent() {
   const { navigate } = useRoute();
-  const { profile, persistProfile, enterProfile } = useProfile();
+  const { profile, persistProfile, enterProfile, changeBand } = useProfile();
   const store = useAppStore();
   const packs = usePackSource();
   const { muted, setMuted } = useSound();
@@ -102,6 +112,9 @@ function ParentContent() {
       persistProfile(changeGrade(profile, flow.grade));
       enterProfile(changeGrade(profile, flow.grade));
       setToast('바꿨어요');
+    } else if (out.effect === 'band' && flow?.band !== undefined) {
+      // This screen only renders while the parent gate is open (ParentGuard), so the unlock is real here.
+      setToast(changeBand(flow.band, true).ok ? '바꿨어요' : '바꾸지 못했어요');
     } else if (out.effect === 'clear') {
       store.clearProgress(profile.id);
       setVersion((n) => n + 1);
@@ -117,6 +130,11 @@ function ParentContent() {
 
   const pickGrade = (grade: Grade) => {
     if (grade !== profile.grade) setFlow(startFlow('grade', grade));
+  };
+
+  const pickBand = (choice: BandChoice) => {
+    const next: AgeBand = choice === 'elem' ? bandOfGrade(6) : choice;
+    if (next !== profile.ageBand) setFlow(startBandFlow(next));
   };
 
   const ask = askFor(flow);
@@ -140,7 +158,9 @@ function ParentContent() {
       <SettingsCard
         nickname={profile.nickname}
         grade={profile.grade}
+        ageBand={profile.ageBand}
         onPickGrade={pickGrade}
+        onPickBand={pickBand}
         muted={muted}
         onToggleSound={() => {
           setMuted(!muted);

@@ -2,7 +2,7 @@
 .setup {
   display: grid;
   align-content: start;
-  gap: var(--space-5);
+  gap: var(--space-4);
   width: 100%;
   max-width: 480px;
   min-height: 100dvh;
@@ -59,7 +59,7 @@
 
 .setup-form {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-4);
 }
 
 .setup-form[hidden] {
@@ -68,7 +68,7 @@
 
 .setup-card {
   display: grid;
-  padding: 20px;
+  padding: 16px 20px;
   border: var(--border-card);
   border-radius: var(--radius-card);
   background: var(--color-surface);
@@ -81,7 +81,7 @@
 }
 
 .setup-label--grade {
-  margin-top: 20px;
+  margin-top: 14px;
 }
 
 .setup-input-wrap {
@@ -210,5 +210,21 @@
   }
   .setup-mascot {
     display: none;
+  }
+}
+
+/* 시작하기가 꺼져 있는 이유 (태블릿 이상에서만: 폰은 한 화면에 맞추려고 탭했을 때만 알려 준다) */
+.setup-start-hint {
+  display: none;
+  margin: var(--space-2) 0 0;
+  color: var(--color-ink-soft);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+@media (min-width: 600px) {
+  .setup-start-hint {
+    display: block;
+    min-height: 1.5em;
   }
 }

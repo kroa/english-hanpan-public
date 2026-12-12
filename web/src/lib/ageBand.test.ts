@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { AGE_BANDS, bandOfGrade, canChangeAgeBand, gradeOfBand, isAgeBand, isElementary, parseAgeBand, toneOfBand, type AgeBand } from './ageBand';
 import { companionVisible } from './companion/access';
-import { changeAgeBand, changeGrade, type Profile } from './profile';
+import { changeAgeBandChecked, changeGrade, type Profile } from './profile';
 
 const ELEM: AgeBand[] = ['elem-1', 'elem-2', 'elem-3', 'elem-4', 'elem-5', 'elem-6'];
 const OTHER: AgeBand[] = ['middle', 'high', 'adult'];
@@ -58,10 +58,30 @@ describe('companionVisible (single gate)', () => {
   it.each(OTHER)('is visible for %s', (b) => { expect(companionVisible(b)).toBe(true); });
 });
 
-describe('changeAgeBand', () => {
+describe('changeAgeBandChecked (the one door: rule check + change)', () => {
   const p: Profile = { id: 'a', nickname: '콩', grade: 3, ageBand: 'elem-3', createdAt: '2026-11-22T00:00:00.000Z', confirmGrade: true };
-  it('moves band and derived grade, clears the flag, keeps identity', () => {
-    expect(changeAgeBand(p, 'adult')).toEqual({ id: 'a', nickname: '콩', grade: 6, ageBand: 'adult', createdAt: p.createdAt });
+  it('moves band and derived grade, clears the flag, keeps identity (parent unlocked)', () => {
+    expect(changeAgeBandChecked(p, 'adult', true)).toEqual({ id: 'a', nickname: '콩', grade: 6, ageBand: 'adult', createdAt: p.createdAt });
+  });
+  it('refuses elementary -> middle/high/adult and middle -> high/adult without the unlock', () => {
+    for (const to of ['middle', 'high', 'adult'] as const) expect(changeAgeBandChecked(p, to, false)).toBeNull();
+    const mid: Profile = { ...p, ageBand: 'middle', grade: 6 };
+    expect(changeAgeBandChecked(mid, 'high', false)).toBeNull();
+    expect(changeAgeBandChecked(mid, 'adult', false)).toBeNull();
+  });
+  it('allows going back to elementary, staying put and elementary grade moves without the unlock', () => {
+    expect(changeAgeBandChecked({ ...p, ageBand: 'adult', grade: 6 }, 'elem-2', false)?.grade).toBe(2);
+    expect(changeAgeBandChecked(p, 'elem-3', false)?.ageBand).toBe('elem-3');
+    expect(changeAgeBandChecked(p, 'elem-6', false)?.grade).toBe(6);
+  });
+  it('agrees with canChangeAgeBand for every pair and both unlock states', () => {
+    for (const from of AGE_BANDS) for (const to of AGE_BANDS) for (const unlocked of [false, true]) {
+      const profile: Profile = { ...p, ageBand: from, grade: gradeOfBand(from) };
+      expect(changeAgeBandChecked(profile, to, unlocked) !== null).toBe(canChangeAgeBand(from, to, unlocked));
+    }
+  });
+  it('rejects a value that is not an age band', () => {
+    expect(changeAgeBandChecked(p, 'senior' as never, true)).toBeNull();
   });
   it('changeGrade keeps the band elementary', () => { expect(changeGrade({ ...p, ageBand: 'adult', grade: 6 }, 2).ageBand).toBe('elem-2'); });
 });

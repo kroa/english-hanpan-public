@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react';
 import type { Profile } from '../lib/profile';
-import type { SaveResult } from '../storage';
+import type { AgeBand } from '../lib/ageBand';
+import type { ChangeBandResult, SaveResult } from '../storage';
 
 export interface ProfileContextValue {
   /** The current (only) child profile; null until first-run setup is done. Kept in memory. */
@@ -9,6 +10,8 @@ export interface ProfileContextValue {
   readonly persistProfile: (profile: Profile) => SaveResult;
   /** Makes a profile current. The router then moves on to /home. */
   readonly enterProfile: (profile: Profile) => void;
+  /** Changes the age band through the rule check (T166b). Only the unlocked parent screen passes `true`. */
+  readonly changeBand: (ageBand: AgeBand, parentUnlocked: boolean) => ChangeBandResult;
 }
 
 export const ProfileContext = createContext<ProfileContextValue | null>(null);

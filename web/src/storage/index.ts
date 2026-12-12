@@ -5,7 +5,8 @@
 import { EMPTY_USAGE, type Usage } from '../lib/access/dailyPlays';
 import { emptyProgress, type DictMode, type Progress } from '../lib/learning';
 import type { ParentData } from '../lib/parentPin';
-import type { Profile } from '../lib/profile';
+import { canChangeAgeBand, type AgeBand } from '../lib/ageBand';
+import { changeAgeBandChecked, type Profile } from '../lib/profile';
 import {
   backupKey,
   migrationBackupKey,
@@ -26,14 +27,23 @@ import {
 
 export type SaveResult =
   | { readonly ok: true }
-  | { readonly ok: false; readonly reason: 'unavailable' | 'quota' | 'read_only' };
+  | { readonly ok: false; readonly reason: 'unavailable' | 'quota' | 'read_only' | 'not_allowed' };
 
 export interface ProfileStore {
   /** The saved profile, or null on first run (missing, corrupt, or written by a newer app version). */
   loadProfile(): Profile | null;
   /** Always updates the in-memory copy; reports whether the device copy was written too. */
   saveProfile(profile: Profile): SaveResult;
+  /**
+   * The only door to a different age band (T166b). Loads the saved profile, applies `changeAgeBandChecked` and saves it;
+   * 'not_allowed' when the rule says no (the parent screen is not unlocked) or there is no saved profile.
+   */
+  changeAgeBand(ageBand: AgeBand, parentUnlocked: boolean): ChangeBandResult;
 }
+
+export type ChangeBandResult =
+  | { readonly ok: true; readonly profile: Profile }
+  | { readonly ok: false; readonly reason: 'unavailable' | 'quota' | 'read_only' | 'not_allowed' };
 
 export interface AppStore extends ProfileStore {
   /** Stars, attendance, word and day stats of one profile; empty when missing, corrupt or newer. */
@@ -194,6 +204,9 @@ export function createAppStore(storage: KeyValueStorage | null, options: AppStor
   // The grade question ("N학년이 맞나요?") is done once a profile without `confirmGrade` is saved over one that had
   // it (lib/profile confirmCurrentGrade / changeGrade). From then on the migration backup is not needed: delete it.
   const saveProfile = (p: Profile): SaveResult => {
+    // A different band that needs the parent screen cannot come through here (the checked door is `changeAgeBand`).
+    const saved = profile.load();
+    if (saved && !canChangeAgeBand(saved.ageBand, p.ageBand, false)) return { ok: false, reason: 'not_allowed' };
     const pending = profile.load()?.confirmGrade === true;
     const result = profile.save(p);
     if (result.ok && pending && p.confirmGrade !== true) {
@@ -206,9 +219,18 @@ export function createAppStore(storage: KeyValueStorage | null, options: AppStor
     return result;
   };
 
+  const changeAgeBand = (ageBand: AgeBand, parentUnlocked: boolean): ChangeBandResult => {
+    const saved = profile.load();
+    const next = saved ? changeAgeBandChecked(saved, ageBand, parentUnlocked) : null;
+    if (!next) return { ok: false, reason: 'not_allowed' };
+    const result = profile.save(next);
+    return result.ok ? { ok: true, profile: next } : result;
+  };
+
   return {
     loadProfile: profile.load,
     saveProfile,
+    changeAgeBand,
     loadProgress: (id) => progressCell(id).load(),
     saveProgress: (id, value) => progressCell(id).save(value),
     setDictMode: (id, mode) => {

@@ -1,5 +1,5 @@
 /** The single child profile: nickname + age band only. Pure. */
-import { bandOfGrade, gradeOfBand, type AgeBand } from './ageBand';
+import { bandOfGrade, canChangeAgeBand, gradeOfBand, type AgeBand } from './ageBand';
 import type { Grade } from './grade';
 
 export interface Profile {
@@ -44,10 +44,13 @@ export function createProfile(input: {
   grade: Grade;
   now: Date;
   id: string;
+  /** First-run choice of a non-elementary band (middle/high/adult); the grade then follows the band. Omitted = the elementary grade. */
+  ageBand?: AgeBand;
 }): Profile | null {
   const check = checkNickname(input.nickname);
   if (!check.ok) return null;
-  return { id: input.id, nickname: check.value, grade: input.grade, ageBand: bandOfGrade(input.grade), createdAt: input.now.toISOString() };
+  const ageBand = input.ageBand ?? bandOfGrade(input.grade);
+  return { id: input.id, nickname: check.value, grade: gradeOfBand(ageBand), ageBand, createdAt: input.now.toISOString() };
 }
 
 /** Changes the grade and clears the one-time confirmation. Same grade: only clears the confirmation. */
@@ -57,10 +60,12 @@ export function changeGrade(profile: Profile, grade: Grade): Profile {
 }
 
 /**
- * Changes the age band; the grade follows (`gradeOfBand`). Stars, stickers and items live in progress and are untouched.
- * The caller checks `canChangeAgeBand` first (the parent screen unlock).
+ * The only way to change the age band (T166b, security 2026-12-12): the rule check and the change are one function, so a
+ * caller cannot skip `canChangeAgeBand`. Returns null when the change is not allowed (for example elementary -> adult
+ * without the parent screen unlocked). The grade follows the band; stars, stickers and items live in progress and are untouched.
  */
-export function changeAgeBand(profile: Profile, ageBand: AgeBand): Profile {
+export function changeAgeBandChecked(profile: Profile, ageBand: AgeBand, parentUnlocked: boolean): Profile | null {
+  if (!canChangeAgeBand(profile.ageBand, ageBand, parentUnlocked)) return null;
   const { id, nickname, createdAt } = profile;
   return { id, nickname, grade: gradeOfBand(ageBand), ageBand, createdAt };
 }

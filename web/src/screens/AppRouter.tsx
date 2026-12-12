@@ -5,7 +5,9 @@ import { DEFAULT_GRADE, type Grade } from '../lib/grade';
 import { SCREEN_ENTER, SCREEN_EXIT, SCREEN_TRANSITION } from '../lib/motion';
 import { resolveRoute, routeKey, routeToPath, type Route } from '../lib/route';
 import { AppLayout } from './AppLayout';
+import { isElementary } from '../lib/ageBand';
 import { HomeScreen } from './home/HomeScreen';
+import { TeenHome } from './home/TeenHome';
 import { useProfile } from './profileContext';
 import { SetupScreen } from './setup/SetupScreen';
 
@@ -48,7 +50,7 @@ export function AppRouter() {
   const grade = profile ? profile.grade : (previewGrade ?? DEFAULT_GRADE);
 
   return (
-    <AppLayout grade={grade}>
+    <AppLayout grade={grade} teen={profile !== null && !isElementary(profile.ageBand)}>
       <AnimatePresence mode="wait" initial={false}>
         <ScreenFrame key={routeKey(resolved)}>
           <Suspense fallback={null}>{renderScreen(resolved, setPreviewGrade)}</Suspense>
@@ -63,7 +65,7 @@ function renderScreen(route: Route, onGradePreview: (grade: Grade) => void): Rea
     case 'start':
       return <SetupScreen onGradePreview={onGradePreview} />;
     case 'home':
-      return <HomeScreen />;
+      return <HomeRouter />;
     case 'stickers':
       return <StickerBookScreen />;
     case 'room':
@@ -81,4 +83,11 @@ function renderScreen(route: Route, onGradePreview: (grade: Grade) => void): Rea
     case 'check-sound':
       return <SoundCheckScreen />;
   }
+}
+
+/** Elementary profiles keep the existing home; middle, high and adult profiles get the dashboard home (T166b). */
+function HomeRouter() {
+  const { profile } = useProfile();
+  if (profile && !isElementary(profile.ageBand)) return <TeenHome profile={profile} />;
+  return <HomeScreen />;
 }
