@@ -92,7 +92,7 @@
   width: 100%;
   height: 64px;
   padding: 0 calc(var(--space-3) + 2.5em) 0 var(--space-3);
-  border: 1.5px solid var(--color-line);
+  border: 1.5px solid var(--color-ink-soft);
   border-radius: var(--radius-chip);
   background: var(--color-surface);
   color: var(--color-ink);

@@ -1,0 +1,27 @@
+{
+  "id": "ad-u17-writing",
+  "courseId": "adult-daily",
+  "title": "업무 메시지 쓰기",
+  "topic": "business-writing",
+  "free": true,
+  "words": [
+    { "id": "ad17-w01", "en": "subject", "ko": "제목, 주제" },
+    { "id": "ad17-w02", "en": "reply", "ko": "답장, 답하다" },
+    { "id": "ad17-w03", "en": "forward", "ko": "전달하다" },
+    { "id": "ad17-w04", "en": "inbox", "ko": "받은 편지함", "exampleEn": "My inbox is full of new messages.", "exampleKo": "받은 편지함에 새 메시지가 가득해요." },
+    { "id": "ad17-w05", "en": "draft", "ko": "초안", "exampleEn": "I wrote a first draft of the letter.", "exampleKo": "편지 초안을 먼저 썼어요." },
+    { "id": "ad17-w06", "en": "urgent", "ko": "긴급한" },
+    { "id": "ad17-w07", "en": "regards", "ko": "안부 인사, 맺음말" },
+    { "id": "ad17-w08", "en": "follow up", "ko": "후속 연락을 하다" },
+    { "id": "ad17-w09", "en": "mention", "ko": "언급하다", "exampleEn": "I forgot to mention the price.", "exampleKo": "가격을 말씀드리는 걸 깜빡했어요." },
+    { "id": "ad17-w10", "en": "typo", "ko": "오타", "exampleEn": "I found a typo in the title.", "exampleKo": "제목에서 오타를 발견했어요." }
+  ],
+  "sentences": [
+    { "id": "ad17-s01", "en": "Thank you for your quick reply.", "ko": "빠른 답장 고마워요." },
+    { "id": "ad17-s02", "en": "Could you forward this message to the team?", "ko": "이 메시지를 팀에 전달해 주시겠어요?" },
+    { "id": "ad17-s03", "en": "Please write a clear subject line.", "ko": "알아보기 쉬운 제목을 써 주세요." },
+    { "id": "ad17-s04", "en": "This request is urgent, so please check it today.", "ko": "급한 요청이니 오늘 확인해 주세요." },
+    { "id": "ad17-s05", "en": "I will follow up with you next week.", "ko": "다음 주에 다시 연락드릴게요." },
+    { "id": "ad17-s06", "en": "I usually end my messages with Best regards.", "ko": "저는 보통 메시지를 Best regards로 마무리해요." }
+  ]
+}

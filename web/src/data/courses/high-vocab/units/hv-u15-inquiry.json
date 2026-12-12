@@ -1,0 +1,27 @@
+{
+  "id": "hv-u15-inquiry",
+  "courseId": "high-vocab",
+  "title": "과학 탐구 방법",
+  "topic": "inquiry",
+  "free": true,
+  "words": [
+    { "id": "hv15-w01", "en": "data", "ko": "자료, 데이터" },
+    { "id": "hv15-w02", "en": "measure", "ko": "측정하다" },
+    { "id": "hv15-w03", "en": "variable", "ko": "변수" },
+    { "id": "hv15-w04", "en": "predict", "ko": "예측하다" },
+    { "id": "hv15-w05", "en": "verify", "ko": "검증하다, 확인하다" },
+    { "id": "hv15-w06", "en": "method", "ko": "방법" },
+    { "id": "hv15-w07", "en": "sample", "ko": "표본, 시료" },
+    { "id": "hv15-w08", "en": "conclusion", "ko": "결론" },
+    { "id": "hv15-w09", "en": "factor", "ko": "요인" },
+    { "id": "hv15-w10", "en": "phenomenon", "ko": "현상", "exampleEn": "A rainbow is a natural phenomenon caused by sunlight and water drops.", "exampleKo": "무지개는 햇빛과 물방울이 만드는 자연 현상이다." }
+  ],
+  "sentences": [
+    { "id": "hv15-s01", "en": "Scientists collect data and measure the results carefully.", "ko": "과학자들은 자료를 모으고 결과를 신중하게 측정한다." },
+    { "id": "hv15-s02", "en": "Temperature is one variable that can change the result.", "ko": "온도는 결과를 바꿀 수 있는 변수 중 하나이다." },
+    { "id": "hv15-s03", "en": "Researchers predict what will happen and then verify it by testing.", "ko": "연구자들은 일어날 일을 예측한 뒤 시험으로 그것을 검증한다." },
+    { "id": "hv15-s04", "en": "The method must be clear so that other people can repeat it.", "ko": "다른 사람이 되풀이할 수 있도록 방법은 분명해야 한다." },
+    { "id": "hv15-s05", "en": "The team reached a conclusion after studying a large sample.", "ko": "그 팀은 큰 표본을 연구한 뒤 결론에 이르렀다." },
+    { "id": "hv15-s06", "en": "Light and temperature are two factors that affect plant growth.", "ko": "빛과 온도는 식물의 성장에 영향을 주는 두 가지 요인이다." }
+  ]
+}

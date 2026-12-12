@@ -20,6 +20,10 @@ export const UNIT_SENTENCES_MAX = 6;
 /** Progress parser limits (ADR 0021 5절). */
 export const COURSE_DONE_COURSES_MAX = 8;
 export const COURSE_DONE_UNITS_MAX = 40;
+/** Review word ids kept per profile (the newest ones; word ids only, ADR 0021 5절 optional field). */
+export const COURSE_REVIEW_MAX = 40;
+/** Longest stored word id. */
+export const COURSE_REVIEW_ID_MAX_LENGTH = 48;
 
 export interface UnitIndexEntry {
   readonly id: string;

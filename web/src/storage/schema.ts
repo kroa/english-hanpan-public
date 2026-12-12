@@ -1,7 +1,7 @@
 /** Versioned records in device storage (ADR 0009 4절 + 개정 메모: one profile, progress and usage per profile). Pure. */
 import type { Usage } from '../lib/access/dailyPlays';
 import { gradeFromLegacyBand, isGrade } from '../lib/grade';
-import { COURSE_DONE_COURSES_MAX, COURSE_DONE_UNITS_MAX, COURSE_ID_PATTERN } from '../data/courseSchema';
+import { COURSE_DONE_COURSES_MAX, COURSE_DONE_UNITS_MAX, COURSE_ID_PATTERN, COURSE_REVIEW_ID_MAX_LENGTH, COURSE_REVIEW_MAX, UNIT_ITEM_ID_PATTERN } from '../data/courseSchema';
 import type { CourseDone } from '../lib/course/unlock';
 import { isDictMode, type DayStat, type GameDayStat, type Progress, type TalkStat, type WordStat } from '../lib/learning';
 import { bandOfGrade, gradeOfBand, parseAgeBand } from '../lib/ageBand';
@@ -362,11 +362,25 @@ export function parseCourseDone(raw: unknown): CourseDone | undefined {
   return courses.length === 0 ? undefined : Object.fromEntries(courses);
 }
 
+/**
+ * `courseReview`: not an array drops only this field. Ids that are not strings, fail UNIT_ITEM_ID_PATTERN, are longer than
+ * COURSE_REVIEW_ID_MAX_LENGTH or repeat are skipped one by one; the newest COURSE_REVIEW_MAX are kept. Empty -> `undefined`.
+ */
+export function parseCourseReview(raw: unknown): readonly string[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const seen = new Set<string>();
+  for (const id of raw as unknown[]) {
+    if (typeof id === 'string' && id.length <= COURSE_REVIEW_ID_MAX_LENGTH && UNIT_ITEM_ID_PATTERN.test(id)) seen.add(id);
+  }
+  const ids = [...seen].slice(-COURSE_REVIEW_MAX);
+  return ids.length === 0 ? undefined : ids;
+}
+
 export function parseProgress(raw: string | null): ParseResult<Progress> {
   const envelope = readEnvelope(raw, PROGRESS_VERSION);
   if (!envelope.ok) return envelope;
   const { stars, attendance, words, days, lastPackId, talks, stickers, unseen, treasure, game, dictMode, review } = envelope.value;
-  const { items, unseenItems, outfit, room, roomGrid, seasonDays, courseDone } = envelope.value;
+  const { items, unseenItems, outfit, room, roomGrid, seasonDays, courseDone, courseReview } = envelope.value;
   if (lastPackId !== undefined && (typeof lastPackId !== 'string' || !isShortKey(lastPackId))) {
     return { ok: false, reason: 'corrupt' };
   }
@@ -394,6 +408,7 @@ export function parseProgress(raw: string | null): ParseResult<Progress> {
   const roomGridState = parseRoomGrid(roomGrid);
   const seasonDaysMap = parseSeasonDays(seasonDays);
   const courseDoneMap = parseCourseDone(courseDone);
+  const courseReviewList = parseCourseReview(courseReview);
   const gameId = typeof game === 'string' && isGameId(game) ? game : undefined;
   const dictModeValue = isDictMode(dictMode) ? dictMode : undefined;
   const value: Progress = {
@@ -416,14 +431,16 @@ export function parseProgress(raw: string | null): ParseResult<Progress> {
     ...(roomGridState === undefined ? {} : { roomGrid: roomGridState }),
     ...(seasonDaysMap === undefined ? {} : { seasonDays: seasonDaysMap }),
     ...(courseDoneMap === undefined ? {} : { courseDone: courseDoneMap }),
+    ...(courseReviewList === undefined ? {} : { courseReview: courseReviewList }),
   };
   return { ok: true, value };
 }
 
 export function serializeProgress(progress: Progress): string {
-  const { courseDone, ...rest } = progress;
+  const { courseDone, courseReview, ...rest } = progress;
   const withCourse = courseDone !== undefined && Object.keys(courseDone).length > 0 ? { ...rest, courseDone } : rest;
-  return JSON.stringify({ v: PROGRESS_VERSION, ...withCourse });
+  const withReview = courseReview !== undefined && courseReview.length > 0 ? { ...withCourse, courseReview } : withCourse;
+  return JSON.stringify({ v: PROGRESS_VERSION, ...withReview });
 }
 
 /* ---------- usage (finished plays today): hanpan:v1:usage:<profileId> ---------- */

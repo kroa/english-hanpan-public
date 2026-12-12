@@ -1,0 +1,27 @@
+{
+  "id": "ad-u7-hotel",
+  "courseId": "adult-daily",
+  "title": "호텔 이용",
+  "topic": "hotel",
+  "free": true,
+  "words": [
+    { "id": "ad7-w01", "en": "room", "ko": "방, 객실", "emoji": "🏨" },
+    { "id": "ad7-w02", "en": "key", "ko": "열쇠, 키", "emoji": "🔑", "exampleEn": "I lost my room key.", "exampleKo": "객실 키를 잃어버렸어요." },
+    { "id": "ad7-w03", "en": "elevator", "ko": "엘리베이터" },
+    { "id": "ad7-w04", "en": "towel", "ko": "수건", "exampleEn": "Could you bring an extra towel to my room?", "exampleKo": "수건 하나를 더 갖다 주시겠어요?" },
+    { "id": "ad7-w05", "en": "breakfast", "ko": "아침 식사" },
+    { "id": "ad7-w06", "en": "check in", "ko": "투숙 수속을 하다" },
+    { "id": "ad7-w07", "en": "check out", "ko": "퇴실 수속을 하다" },
+    { "id": "ad7-w08", "en": "lobby", "ko": "로비" },
+    { "id": "ad7-w09", "en": "stay", "ko": "머무르다", "exampleEn": "We will stay here for three nights.", "exampleKo": "저희는 여기서 3박을 할 거예요." },
+    { "id": "ad7-w10", "en": "view", "ko": "전망, 경치" }
+  ],
+  "sentences": [
+    { "id": "ad7-s01", "en": "I have a reservation under the name Kim.", "ko": "김이라는 이름으로 예약했어요." },
+    { "id": "ad7-s02", "en": "Could I have a room with a nice view?", "ko": "전망이 좋은 방으로 받을 수 있을까요?" },
+    { "id": "ad7-s03", "en": "What time is breakfast served?", "ko": "아침 식사는 몇 시에 나오나요?" },
+    { "id": "ad7-s04", "en": "The elevator is next to the lobby.", "ko": "엘리베이터는 로비 옆에 있어요." },
+    { "id": "ad7-s05", "en": "I would like to check in, please.", "ko": "투숙 수속을 하고 싶어요." },
+    { "id": "ad7-s06", "en": "What time do I need to check out?", "ko": "몇 시까지 퇴실해야 하나요?" }
+  ]
+}

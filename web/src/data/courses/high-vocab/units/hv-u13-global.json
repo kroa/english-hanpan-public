@@ -1,0 +1,27 @@
+{
+  "id": "hv-u13-global",
+  "courseId": "high-vocab",
+  "title": "국제 관계",
+  "topic": "global",
+  "free": true,
+  "words": [
+    { "id": "hv13-w01", "en": "nation", "ko": "국가, 국민" },
+    { "id": "hv13-w02", "en": "global", "ko": "세계적인, 전 세계의" },
+    { "id": "hv13-w03", "en": "cooperate", "ko": "협력하다" },
+    { "id": "hv13-w04", "en": "diplomat", "ko": "외교관" },
+    { "id": "hv13-w05", "en": "negotiate", "ko": "협상하다" },
+    { "id": "hv13-w06", "en": "treaty", "ko": "조약" },
+    { "id": "hv13-w07", "en": "embassy", "ko": "대사관" },
+    { "id": "hv13-w08", "en": "border", "ko": "국경" },
+    { "id": "hv13-w09", "en": "alliance", "ko": "동맹" },
+    { "id": "hv13-w10", "en": "organization", "ko": "단체, 기구", "exampleEn": "She works for a non-profit organization that helps farmers.", "exampleKo": "그녀는 농민을 돕는 비영리 단체에서 일한다." }
+  ],
+  "sentences": [
+    { "id": "hv13-s01", "en": "Nations must cooperate to solve global problems.", "ko": "국가들은 세계적인 문제를 해결하기 위해 협력해야 한다." },
+    { "id": "hv13-s02", "en": "The diplomat met officials to negotiate a trade agreement.", "ko": "그 외교관은 무역 협정을 협상하기 위해 관리들을 만났다." },
+    { "id": "hv13-s03", "en": "Two countries signed a treaty to share water from the river.", "ko": "두 나라는 강물을 나누어 쓰기 위한 조약에 서명했다." },
+    { "id": "hv13-s04", "en": "You can ask your embassy for help if you lose your passport abroad.", "ko": "해외에서 여권을 잃어버리면 자국 대사관에 도움을 요청할 수 있다." },
+    { "id": "hv13-s05", "en": "Travelers show their passports when they cross a border.", "ko": "여행자들은 국경을 넘을 때 여권을 보여 준다." },
+    { "id": "hv13-s06", "en": "The two countries formed an alliance to protect trade routes.", "ko": "두 나라는 무역로를 보호하기 위해 동맹을 맺었다." }
+  ]
+}

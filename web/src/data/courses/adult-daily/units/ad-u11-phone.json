@@ -1,0 +1,27 @@
+{
+  "id": "ad-u11-phone",
+  "courseId": "adult-daily",
+  "title": "전화 통화",
+  "topic": "phone-call",
+  "free": true,
+  "words": [
+    { "id": "ad11-w01", "en": "speak", "ko": "말하다, 통화하다" },
+    { "id": "ad11-w02", "en": "hold", "ko": "기다리다, 잡고 있다" },
+    { "id": "ad11-w03", "en": "call back", "ko": "다시 전화하다" },
+    { "id": "ad11-w04", "en": "leave a message", "ko": "메시지를 남기다" },
+    { "id": "ad11-w05", "en": "line", "ko": "회선, 전화선" },
+    { "id": "ad11-w06", "en": "busy", "ko": "통화 중인, 바쁜" },
+    { "id": "ad11-w07", "en": "wrong number", "ko": "잘못 건 전화" },
+    { "id": "ad11-w08", "en": "voicemail", "ko": "음성 사서함", "exampleEn": "I left a voicemail for you.", "exampleKo": "음성 사서함에 메시지를 남겼어요." },
+    { "id": "ad11-w09", "en": "extension", "ko": "내선 번호", "exampleEn": "Please dial extension 305.", "exampleKo": "내선 305번을 눌러 주세요." },
+    { "id": "ad11-w10", "en": "signal", "ko": "신호, 수신 상태", "exampleEn": "I have a weak signal here.", "exampleKo": "여기는 신호가 약해요." }
+  ],
+  "sentences": [
+    { "id": "ad11-s01", "en": "May I speak with Ms. Park?", "ko": "박 선생님과 통화할 수 있을까요?" },
+    { "id": "ad11-s02", "en": "Could you hold on for a moment?", "ko": "잠시만 기다려 주시겠어요?" },
+    { "id": "ad11-s03", "en": "I will call back after lunch.", "ko": "점심 후에 다시 전화할게요." },
+    { "id": "ad11-s04", "en": "Can I leave a message?", "ko": "메시지를 남겨도 될까요?" },
+    { "id": "ad11-s05", "en": "The line is busy right now.", "ko": "지금 통화 중이에요." },
+    { "id": "ad11-s06", "en": "I think you have the wrong number.", "ko": "전화를 잘못 거신 것 같아요." }
+  ]
+}

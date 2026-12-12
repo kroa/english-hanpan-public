@@ -1,0 +1,27 @@
+{
+  "id": "ad-u10-post",
+  "courseId": "adult-daily",
+  "title": "우체국과 택배",
+  "topic": "post-office",
+  "free": true,
+  "words": [
+    { "id": "ad10-w01", "en": "package", "ko": "소포, 상자", "emoji": "📦" },
+    { "id": "ad10-w02", "en": "envelope", "ko": "봉투" },
+    { "id": "ad10-w03", "en": "stamp", "ko": "우표", "exampleEn": "I need a stamp for this letter.", "exampleKo": "이 편지에 붙일 우표가 필요해요." },
+    { "id": "ad10-w04", "en": "address", "ko": "주소" },
+    { "id": "ad10-w05", "en": "deliver", "ko": "배달하다" },
+    { "id": "ad10-w06", "en": "shipping", "ko": "배송, 운송" },
+    { "id": "ad10-w07", "en": "tracking number", "ko": "운송장 번호" },
+    { "id": "ad10-w08", "en": "fragile", "ko": "깨지기 쉬운", "exampleEn": "Please be careful. This box is fragile.", "exampleKo": "조심해 주세요. 이 상자는 깨지기 쉬워요." },
+    { "id": "ad10-w09", "en": "weigh", "ko": "무게를 재다" },
+    { "id": "ad10-w10", "en": "signature", "ko": "서명", "exampleEn": "I need your signature here.", "exampleKo": "여기에 서명이 필요해요." }
+  ],
+  "sentences": [
+    { "id": "ad10-s01", "en": "I need to send this package to Korea.", "ko": "이 소포를 한국으로 보내야 해요." },
+    { "id": "ad10-s02", "en": "How much is the shipping to Canada?", "ko": "캐나다까지 배송비가 얼마예요?" },
+    { "id": "ad10-s03", "en": "Could you weigh this box for me?", "ko": "이 상자의 무게를 재 주시겠어요?" },
+    { "id": "ad10-s04", "en": "Please write the address clearly on the envelope.", "ko": "봉투에 주소를 또렷하게 적어 주세요." },
+    { "id": "ad10-s05", "en": "Can you deliver it by Friday?", "ko": "금요일까지 배달해 줄 수 있어요?" },
+    { "id": "ad10-s06", "en": "Here is your tracking number.", "ko": "여기 운송장 번호예요." }
+  ]
+}

@@ -201,3 +201,85 @@
   font-style: italic;
   overflow-wrap: anywhere;
 }
+
+/* 문장 순서 맞추기: 칩 56px 이상, 오답은 옅은 분홍·점선(벌 표현 없음) */
+.unit-hint-ko {
+  margin: 0;
+  color: var(--t-mute);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.unit-prompt--blank {
+  font-size: var(--text-lg);
+}
+
+.order {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.order-line,
+.order-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.order-line {
+  align-content: flex-start;
+  min-height: 88px;
+  padding: var(--space-3);
+  border: 2px dashed var(--t-mute);
+  border-radius: var(--radius-teen-card);
+  background: var(--t-card);
+}
+
+.order-line--wrong {
+  background: var(--t-blush);
+}
+
+.order-line--correct,
+.order-line--reveal {
+  border-style: solid;
+  border-color: var(--t-ink);
+  background: var(--t-sky);
+}
+
+.order-empty {
+  align-self: center;
+  color: var(--t-mute);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.order-slot {
+  display: block;
+}
+
+.order-chip {
+  min-width: var(--t-touch);
+  min-height: var(--t-touch);
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid var(--t-ink);
+  border-radius: var(--radius-icon);
+  background: var(--t-card);
+  color: var(--t-ink);
+  font-family: "Figtree Variable", "Figtree", var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform var(--dur-base) var(--ease-spring);
+}
+
+.order-chip[data-pressed='true'] {
+  transform: scale(var(--press-scale));
+}
+
+.order-chip[aria-disabled='true'] {
+  cursor: default;
+}

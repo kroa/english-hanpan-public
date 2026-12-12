@@ -1,0 +1,27 @@
+{
+  "id": "ad-u14-fitness",
+  "courseId": "adult-daily",
+  "title": "운동과 건강 습관",
+  "topic": "fitness",
+  "free": true,
+  "words": [
+    { "id": "ad14-w01", "en": "exercise", "ko": "운동하다, 운동" },
+    { "id": "ad14-w02", "en": "gym", "ko": "헬스장", "emoji": "💪" },
+    { "id": "ad14-w03", "en": "stretch", "ko": "스트레칭하다" },
+    { "id": "ad14-w04", "en": "workout", "ko": "운동, 운동 프로그램" },
+    { "id": "ad14-w05", "en": "membership", "ko": "회원권" },
+    { "id": "ad14-w06", "en": "trainer", "ko": "트레이너" },
+    { "id": "ad14-w07", "en": "jog", "ko": "가볍게 달리다" },
+    { "id": "ad14-w08", "en": "weights", "ko": "웨이트, 운동 기구", "exampleEn": "I lift weights twice a week.", "exampleKo": "일주일에 두 번 웨이트를 해요." },
+    { "id": "ad14-w09", "en": "rest", "ko": "쉬다, 휴식" },
+    { "id": "ad14-w10", "en": "habit", "ko": "습관" }
+  ],
+  "sentences": [
+    { "id": "ad14-s01", "en": "I try to exercise three times a week.", "ko": "일주일에 세 번 운동하려고 해요." },
+    { "id": "ad14-s02", "en": "How much is a monthly gym membership?", "ko": "헬스장 월 회원권은 얼마예요?" },
+    { "id": "ad14-s03", "en": "Always stretch before you jog.", "ko": "달리기 전에는 항상 스트레칭하세요." },
+    { "id": "ad14-s04", "en": "My trainer made a new workout plan for me.", "ko": "트레이너가 저를 위해 새 운동 계획을 짜 줬어요." },
+    { "id": "ad14-s05", "en": "You should take a day to rest.", "ko": "하루는 쉬는 게 좋아요." },
+    { "id": "ad14-s06", "en": "Walking every morning is a good habit.", "ko": "매일 아침 걷는 건 좋은 습관이에요." }
+  ]
+}

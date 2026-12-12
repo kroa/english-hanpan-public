@@ -1,0 +1,27 @@
+{
+  "id": "mb-u17-festival",
+  "courseId": "mid-basic",
+  "title": "축제와 명절",
+  "topic": "festivals",
+  "free": true,
+  "words": [
+    { "id": "mb17-w01", "en": "festival", "ko": "축제" },
+    { "id": "mb17-w02", "en": "parade", "ko": "퍼레이드, 행진" },
+    { "id": "mb17-w03", "en": "tradition", "ko": "전통" },
+    { "id": "mb17-w04", "en": "celebrate", "ko": "기념하다, 축하하다" },
+    { "id": "mb17-w05", "en": "costume", "ko": "의상, 분장 옷" },
+    { "id": "mb17-w06", "en": "lantern", "ko": "등, 초롱", "emoji": "🏮", "exampleEn": "She carried a paper lantern to the festival.", "exampleKo": "그 애는 축제에 종이 등을 들고 갔어." },
+    { "id": "mb17-w07", "en": "firework", "ko": "불꽃놀이용 불꽃, 폭죽", "emoji": "🎆" },
+    { "id": "mb17-w08", "en": "ceremony", "ko": "기념식, 의식" },
+    { "id": "mb17-w09", "en": "decorate", "ko": "꾸미다", "exampleEn": "We decorate the room with colorful paper.", "exampleKo": "우리는 색색의 종이로 방을 꾸며." },
+    { "id": "mb17-w10", "en": "holiday", "ko": "휴일, 명절" }
+  ],
+  "sentences": [
+    { "id": "mb17-s01", "en": "Our town holds a festival every autumn.", "ko": "우리 마을은 해마다 가을에 축제를 열어." },
+    { "id": "mb17-s02", "en": "People wore bright costumes in the parade.", "ko": "사람들은 퍼레이드에서 화려한 의상을 입었어." },
+    { "id": "mb17-s03", "en": "Eating rice cake soup is a New Year tradition in Korea.", "ko": "떡국을 먹는 건 한국의 새해 전통이야." },
+    { "id": "mb17-s04", "en": "We celebrate the holiday with our relatives.", "ko": "우리는 친척들과 함께 명절을 보내." },
+    { "id": "mb17-s05", "en": "Fireworks lit up the night sky.", "ko": "불꽃놀이가 밤하늘을 환하게 밝혔어." },
+    { "id": "mb17-s06", "en": "The opening ceremony started at noon.", "ko": "개막식은 정오에 시작했어." }
+  ]
+}

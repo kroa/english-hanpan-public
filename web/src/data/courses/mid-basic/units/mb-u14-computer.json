@@ -1,0 +1,27 @@
+{
+  "id": "mb-u14-computer",
+  "courseId": "mid-basic",
+  "title": "컴퓨터",
+  "topic": "computers",
+  "free": true,
+  "words": [
+    { "id": "mb14-w01", "en": "computer", "ko": "컴퓨터", "emoji": "💻" },
+    { "id": "mb14-w02", "en": "keyboard", "ko": "키보드", "emoji": "⌨️", "exampleEn": "Press the Enter key on the keyboard.", "exampleKo": "키보드에서 엔터 키를 눌러." },
+    { "id": "mb14-w03", "en": "screen", "ko": "화면" },
+    { "id": "mb14-w04", "en": "password", "ko": "비밀번호" },
+    { "id": "mb14-w05", "en": "website", "ko": "웹사이트" },
+    { "id": "mb14-w06", "en": "download", "ko": "내려받다" },
+    { "id": "mb14-w07", "en": "software", "ko": "소프트웨어", "exampleEn": "Update the software to fix the problem.", "exampleKo": "문제를 해결하려면 소프트웨어를 업데이트해." },
+    { "id": "mb14-w08", "en": "online", "ko": "온라인의, 온라인으로", "exampleEn": "We study English online on Fridays.", "exampleKo": "우리는 금요일마다 온라인으로 영어를 공부해." },
+    { "id": "mb14-w09", "en": "file", "ko": "파일" },
+    { "id": "mb14-w10", "en": "program", "ko": "프로그램" }
+  ],
+  "sentences": [
+    { "id": "mb14-s01", "en": "I use a computer to write my school report.", "ko": "나는 컴퓨터로 학교 보고서를 써." },
+    { "id": "mb14-s02", "en": "Never share your password with anyone.", "ko": "비밀번호는 누구와도 공유하면 안 돼." },
+    { "id": "mb14-s03", "en": "This website has free English videos.", "ko": "이 웹사이트에는 무료 영어 영상이 있어." },
+    { "id": "mb14-s04", "en": "Please download the file before class.", "ko": "수업 전에 그 파일을 내려받아 줘." },
+    { "id": "mb14-s05", "en": "The screen suddenly turned black.", "ko": "화면이 갑자기 까맣게 변했어." },
+    { "id": "mb14-s06", "en": "My brother is learning to write a program.", "ko": "우리 형은 프로그램 만드는 법을 배우고 있어." }
+  ]
+}

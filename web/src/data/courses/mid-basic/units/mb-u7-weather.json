@@ -1,0 +1,26 @@
+{
+  "id": "mb-u7-weather",
+  "courseId": "mid-basic",
+  "title": "날씨",
+  "topic": "weather",
+  "free": true,
+  "words": [
+    { "id": "mb7-w01", "en": "weather", "ko": "날씨" },
+    { "id": "mb7-w02", "en": "forecast", "ko": "예보" },
+    { "id": "mb7-w03", "en": "temperature", "ko": "기온, 온도" },
+    { "id": "mb7-w04", "en": "cloudy", "ko": "구름이 낀" },
+    { "id": "mb7-w05", "en": "windy", "ko": "바람이 많이 부는" },
+    { "id": "mb7-w06", "en": "rainy", "ko": "비가 오는" },
+    { "id": "mb7-w07", "en": "sunny", "ko": "화창한" },
+    { "id": "mb7-w08", "en": "umbrella", "ko": "우산", "emoji": "☂️" },
+    { "id": "mb7-w09", "en": "snow", "ko": "눈", "emoji": "❄️", "exampleEn": "We built a snowman after the first snow.", "exampleKo": "우리는 첫눈이 온 뒤에 눈사람을 만들었어." },
+    { "id": "mb7-w10", "en": "freezing", "ko": "몹시 추운" }
+  ],
+  "sentences": [
+    { "id": "mb7-s01", "en": "The weather forecast says it will be sunny tomorrow.", "ko": "일기 예보에서 내일은 화창할 거래." },
+    { "id": "mb7-s02", "en": "It is cloudy and windy this afternoon.", "ko": "오늘 오후는 구름이 끼고 바람이 많이 불어." },
+    { "id": "mb7-s03", "en": "Bring an umbrella because it might rain.", "ko": "비가 올지도 모르니까 우산을 가져가." },
+    { "id": "mb7-s04", "en": "The temperature dropped below zero last night.", "ko": "어젯밤에 기온이 영하로 떨어졌어." },
+    { "id": "mb7-s05", "en": "It was freezing, so we wore thick coats.", "ko": "몹시 추워서 우리는 두꺼운 코트를 입었어." }
+  ]
+}

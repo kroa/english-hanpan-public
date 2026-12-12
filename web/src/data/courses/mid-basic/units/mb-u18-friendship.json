@@ -1,0 +1,27 @@
+{
+  "id": "mb-u18-friendship",
+  "courseId": "mid-basic",
+  "title": "우정",
+  "topic": "friendship",
+  "free": true,
+  "words": [
+    { "id": "mb18-w01", "en": "friendship", "ko": "우정" },
+    { "id": "mb18-w02", "en": "trust", "ko": "믿다, 신뢰" },
+    { "id": "mb18-w03", "en": "honest", "ko": "정직한" },
+    { "id": "mb18-w04", "en": "support", "ko": "지지하다, 돕다" },
+    { "id": "mb18-w05", "en": "apologize", "ko": "사과하다" },
+    { "id": "mb18-w06", "en": "forgive", "ko": "용서하다", "exampleEn": "It is hard to forgive, but it feels good.", "exampleKo": "용서하기는 어렵지만 마음이 편해져." },
+    { "id": "mb18-w07", "en": "respect", "ko": "존중(하다)" },
+    { "id": "mb18-w08", "en": "share", "ko": "나누다, 공유하다" },
+    { "id": "mb18-w09", "en": "encourage", "ko": "격려하다", "exampleEn": "Kind words can encourage a tired friend.", "exampleKo": "다정한 말은 지친 친구를 격려할 수 있어." },
+    { "id": "mb18-w10", "en": "loyal", "ko": "의리 있는, 충실한", "exampleEn": "A loyal friend stays on your side.", "exampleKo": "의리 있는 친구는 네 편에 있어 줘." }
+  ],
+  "sentences": [
+    { "id": "mb18-s01", "en": "True friendship grows with time.", "ko": "진짜 우정은 시간이 지나며 자라." },
+    { "id": "mb18-s02", "en": "I trust her because she is always honest.", "ko": "그 애는 늘 정직해서 나는 그 애를 믿어." },
+    { "id": "mb18-s03", "en": "Friends support each other in hard times.", "ko": "친구들은 힘든 때에 서로를 도와." },
+    { "id": "mb18-s04", "en": "He apologized for being late.", "ko": "그 애는 늦은 것에 대해 사과했어." },
+    { "id": "mb18-s05", "en": "Please respect other people's opinions.", "ko": "다른 사람의 의견을 존중해 줘." },
+    { "id": "mb18-s06", "en": "Good friends share both fun and worries.", "ko": "좋은 친구는 즐거움과 걱정을 함께 나눠." }
+  ]
+}

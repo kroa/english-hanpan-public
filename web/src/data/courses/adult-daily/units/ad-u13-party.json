@@ -1,0 +1,27 @@
+{
+  "id": "ad-u13-party",
+  "courseId": "adult-daily",
+  "title": "파티와 모임",
+  "topic": "party",
+  "free": true,
+  "words": [
+    { "id": "ad13-w01", "en": "guest", "ko": "손님", "exampleEn": "Our guests are arriving soon.", "exampleKo": "손님들이 곧 도착해요." },
+    { "id": "ad13-w02", "en": "host", "ko": "주최자, 집주인" },
+    { "id": "ad13-w03", "en": "gift", "ko": "선물", "emoji": "🎁" },
+    { "id": "ad13-w04", "en": "celebrate", "ko": "축하하다" },
+    { "id": "ad13-w05", "en": "birthday", "ko": "생일", "emoji": "🎂" },
+    { "id": "ad13-w06", "en": "congratulations", "ko": "축하해요" },
+    { "id": "ad13-w07", "en": "anniversary", "ko": "기념일" },
+    { "id": "ad13-w08", "en": "welcome", "ko": "환영하다" },
+    { "id": "ad13-w09", "en": "cheers", "ko": "건배", "exampleEn": "Cheers! Here's to a great year.", "exampleKo": "건배! 멋진 한 해를 위하여." },
+    { "id": "ad13-w10", "en": "bring", "ko": "가져오다" }
+  ],
+  "sentences": [
+    { "id": "ad13-s01", "en": "Thank you for being such a great host.", "ko": "멋진 주최자가 되어 주셔서 고마워요." },
+    { "id": "ad13-s02", "en": "Happy birthday! I hope you like your gift.", "ko": "생일 축하해요! 선물이 마음에 들면 좋겠어요." },
+    { "id": "ad13-s03", "en": "Congratulations on your new job!", "ko": "새 직장 축하해요!" },
+    { "id": "ad13-s04", "en": "Our company will celebrate its tenth anniversary next month.", "ko": "우리 회사는 다음 달에 10주년을 기념해요." },
+    { "id": "ad13-s05", "en": "Welcome! Please come in.", "ko": "어서 오세요! 들어오세요." },
+    { "id": "ad13-s06", "en": "Can I bring anything to the party?", "ko": "파티에 뭐 가져갈까요?" }
+  ]
+}

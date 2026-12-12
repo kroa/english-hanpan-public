@@ -1,0 +1,27 @@
+{
+  "id": "mb-u19-environment",
+  "courseId": "mid-basic",
+  "title": "환경",
+  "topic": "environment",
+  "free": true,
+  "words": [
+    { "id": "mb19-w01", "en": "environment", "ko": "환경" },
+    { "id": "mb19-w02", "en": "pollution", "ko": "오염" },
+    { "id": "mb19-w03", "en": "recycle", "ko": "재활용하다", "emoji": "♻️" },
+    { "id": "mb19-w04", "en": "climate", "ko": "기후" },
+    { "id": "mb19-w05", "en": "energy", "ko": "에너지" },
+    { "id": "mb19-w06", "en": "resource", "ko": "자원" },
+    { "id": "mb19-w07", "en": "waste", "ko": "쓰레기, 낭비" },
+    { "id": "mb19-w08", "en": "solar", "ko": "태양의" },
+    { "id": "mb19-w09", "en": "conserve", "ko": "아끼다, 보존하다", "exampleEn": "Turn off the lights to conserve electricity.", "exampleKo": "전기를 아끼려면 불을 꺼." },
+    { "id": "mb19-w10", "en": "global", "ko": "세계적인, 지구 전체의", "exampleEn": "Global temperatures are rising.", "exampleKo": "지구 전체의 기온이 오르고 있어." }
+  ],
+  "sentences": [
+    { "id": "mb19-s01", "en": "Everyone can help keep the environment clean.", "ko": "누구나 환경을 깨끗하게 지키는 데 도움을 줄 수 있어." },
+    { "id": "mb19-s02", "en": "Air pollution is a serious problem in big cities.", "ko": "대기 오염은 대도시의 심각한 문제야." },
+    { "id": "mb19-s03", "en": "Please recycle plastic bottles and paper.", "ko": "플라스틱 병과 종이는 재활용해 줘." },
+    { "id": "mb19-s04", "en": "Solar panels turn sunlight into energy.", "ko": "태양광 패널은 햇빛을 에너지로 바꿔." },
+    { "id": "mb19-s05", "en": "Climate change affects farms around the world.", "ko": "기후 변화는 전 세계의 농장에 영향을 줘." },
+    { "id": "mb19-s06", "en": "Reducing waste saves natural resources.", "ko": "쓰레기를 줄이면 천연자원을 아낄 수 있어." }
+  ]
+}

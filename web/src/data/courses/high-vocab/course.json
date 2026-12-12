@@ -38,6 +38,90 @@
       "title": "진로와 직업",
       "topic": "career",
       "free": true
+    },
+    {
+      "id": "hv-u7-economy",
+      "title": "경제와 소비",
+      "topic": "economy",
+      "free": true
+    },
+    {
+      "id": "hv-u8-health",
+      "title": "건강과 생활 습관",
+      "topic": "health",
+      "free": true
+    },
+    {
+      "id": "hv-u9-education",
+      "title": "교육과 학습",
+      "topic": "education",
+      "free": true
+    },
+    {
+      "id": "hv-u10-culture",
+      "title": "문화와 전통",
+      "topic": "culture",
+      "free": true
+    },
+    {
+      "id": "hv-u11-art",
+      "title": "예술과 창작",
+      "topic": "art",
+      "free": true
+    },
+    {
+      "id": "hv-u12-history",
+      "title": "역사와 변화",
+      "topic": "history",
+      "free": true
+    },
+    {
+      "id": "hv-u13-global",
+      "title": "국제 관계",
+      "topic": "global",
+      "free": true
+    },
+    {
+      "id": "hv-u14-communication",
+      "title": "의사소통",
+      "topic": "communication",
+      "free": true
+    },
+    {
+      "id": "hv-u15-inquiry",
+      "title": "과학 탐구 방법",
+      "topic": "inquiry",
+      "free": true
+    },
+    {
+      "id": "hv-u16-statistics",
+      "title": "통계와 자료 해석",
+      "topic": "statistics",
+      "free": true
+    },
+    {
+      "id": "hv-u17-law",
+      "title": "법과 정의",
+      "topic": "law",
+      "free": true
+    },
+    {
+      "id": "hv-u18-tech-ethics",
+      "title": "기술과 윤리",
+      "topic": "tech-ethics",
+      "free": true
+    },
+    {
+      "id": "hv-u19-sustainable",
+      "title": "지속 가능한 발전",
+      "topic": "sustainable",
+      "free": true
+    },
+    {
+      "id": "hv-u20-critical",
+      "title": "비판적 사고와 논증",
+      "topic": "critical-thinking",
+      "free": true
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "id": "ad-u15-housing",
+  "courseId": "adult-daily",
+  "title": "집 구하기",
+  "topic": "housing",
+  "free": true,
+  "words": [
+    { "id": "ad15-w01", "en": "apartment", "ko": "아파트, 공동주택", "emoji": "🏢" },
+    { "id": "ad15-w02", "en": "rent", "ko": "월세, 빌리다" },
+    { "id": "ad15-w03", "en": "landlord", "ko": "집주인", "exampleEn": "My landlord lives in the next building.", "exampleKo": "집주인은 옆 건물에 살아요." },
+    { "id": "ad15-w04", "en": "lease", "ko": "임대 계약", "exampleEn": "I signed a one-year lease.", "exampleKo": "1년짜리 임대 계약서에 서명했어요." },
+    { "id": "ad15-w05", "en": "furnished", "ko": "가구가 갖춰진" },
+    { "id": "ad15-w06", "en": "utilities", "ko": "공과금, 공공요금" },
+    { "id": "ad15-w07", "en": "neighborhood", "ko": "동네, 지역" },
+    { "id": "ad15-w08", "en": "roommate", "ko": "룸메이트", "exampleEn": "My roommate cooks dinner on Mondays.", "exampleKo": "룸메이트가 월요일마다 저녁을 해요." },
+    { "id": "ad15-w09", "en": "move in", "ko": "이사 들어가다" },
+    { "id": "ad15-w10", "en": "repair", "ko": "수리하다", "exampleEn": "Could you repair the heater, please?", "exampleKo": "난방기를 수리해 주시겠어요?" }
+  ],
+  "sentences": [
+    { "id": "ad15-s01", "en": "I'm looking for a two-bedroom apartment.", "ko": "침실 두 개짜리 아파트를 찾고 있어요." },
+    { "id": "ad15-s02", "en": "How much is the rent per month?", "ko": "한 달 월세가 얼마예요?" },
+    { "id": "ad15-s03", "en": "Are utilities included in the rent?", "ko": "월세에 공과금이 포함되어 있나요?" },
+    { "id": "ad15-s04", "en": "Is the apartment furnished?", "ko": "가구가 갖춰져 있나요?" },
+    { "id": "ad15-s05", "en": "What is the neighborhood like?", "ko": "동네는 어떤가요?" },
+    { "id": "ad15-s06", "en": "When can I move in?", "ko": "언제 이사 들어갈 수 있나요?" }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ad-u19-news",
+  "courseId": "adult-daily",
+  "title": "뉴스와 세상 이야기",
+  "topic": "news",
+  "free": true,
+  "words": [
+    { "id": "ad19-w01", "en": "headline", "ko": "기사 제목, 주요 뉴스" },
+    { "id": "ad19-w02", "en": "article", "ko": "기사, 글", "emoji": "📰" },
+    { "id": "ad19-w03", "en": "source", "ko": "출처", "exampleEn": "Always check the source of the news.", "exampleKo": "뉴스의 출처는 항상 확인하세요." },
+    { "id": "ad19-w04", "en": "forecast", "ko": "예보, 전망" },
+    { "id": "ad19-w05", "en": "economy", "ko": "경제" },
+    { "id": "ad19-w06", "en": "environment", "ko": "환경", "exampleEn": "We should protect the environment.", "exampleKo": "우리는 환경을 보호해야 해요." },
+    { "id": "ad19-w07", "en": "community", "ko": "지역 사회, 공동체" },
+    { "id": "ad19-w08", "en": "trend", "ko": "유행, 추세", "exampleEn": "Short videos are a growing trend.", "exampleKo": "짧은 영상은 커지는 추세예요." },
+    { "id": "ad19-w09", "en": "announce", "ko": "발표하다, 알리다" },
+    { "id": "ad19-w10", "en": "local", "ko": "지역의, 현지의" }
+  ],
+  "sentences": [
+    { "id": "ad19-s01", "en": "Did you read the headline this morning?", "ko": "오늘 아침 주요 뉴스 읽었어요?" },
+    { "id": "ad19-s02", "en": "The article explains why prices are going up.", "ko": "그 기사는 물가가 오르는 이유를 설명해요." },
+    { "id": "ad19-s03", "en": "The forecast says it will rain all weekend.", "ko": "예보에 따르면 주말 내내 비가 온대요." },
+    { "id": "ad19-s04", "en": "The city will announce plans for a new park next week.", "ko": "시에서 다음 주에 새 공원 계획을 발표할 거예요." },
+    { "id": "ad19-s05", "en": "Local news matters to our community.", "ko": "지역 뉴스는 우리 지역 사회에 중요해요." },
+    { "id": "ad19-s06", "en": "The economy grew slowly last year.", "ko": "작년에 경제는 느리게 성장했어요." }
+  ]
+}

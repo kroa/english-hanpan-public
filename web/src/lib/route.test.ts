@@ -13,6 +13,7 @@ const ROUTES: Route[] = [
   { name: 'dev-showcase' },
   { name: 'check-sound' },
   { name: 'courses' },
+  { name: 'course-review' },
   { name: 'unit', courseId: 'mid-basic', unitId: 'mb-u1-school' },
   { name: 'talk', sceneId: 'g3-hello' },
   { name: 'talk', sceneId: 'g6-at-the-park' },

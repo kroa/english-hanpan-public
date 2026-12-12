@@ -38,6 +38,90 @@
       "title": "약속 잡기",
       "topic": "making-plans",
       "free": true
+    },
+    {
+      "id": "ad-u7-hotel",
+      "title": "호텔 이용",
+      "topic": "hotel",
+      "free": true
+    },
+    {
+      "id": "ad-u8-transit",
+      "title": "대중교통",
+      "topic": "transit",
+      "free": true
+    },
+    {
+      "id": "ad-u9-bank",
+      "title": "은행 업무",
+      "topic": "bank",
+      "free": true
+    },
+    {
+      "id": "ad-u10-post",
+      "title": "우체국과 택배",
+      "topic": "post-office",
+      "free": true
+    },
+    {
+      "id": "ad-u11-phone",
+      "title": "전화 통화",
+      "topic": "phone-call",
+      "free": true
+    },
+    {
+      "id": "ad-u12-cafe",
+      "title": "카페 주문",
+      "topic": "cafe-order",
+      "free": true
+    },
+    {
+      "id": "ad-u13-party",
+      "title": "파티와 모임",
+      "topic": "party",
+      "free": true
+    },
+    {
+      "id": "ad-u14-fitness",
+      "title": "운동과 건강 습관",
+      "topic": "fitness",
+      "free": true
+    },
+    {
+      "id": "ad-u15-housing",
+      "title": "집 구하기",
+      "topic": "housing",
+      "free": true
+    },
+    {
+      "id": "ad-u16-feelings",
+      "title": "감정과 의견 말하기",
+      "topic": "feelings-opinions",
+      "free": true
+    },
+    {
+      "id": "ad-u17-writing",
+      "title": "업무 메시지 쓰기",
+      "topic": "business-writing",
+      "free": true
+    },
+    {
+      "id": "ad-u18-discussion",
+      "title": "회의와 토론",
+      "topic": "discussion",
+      "free": true
+    },
+    {
+      "id": "ad-u19-news",
+      "title": "뉴스와 세상 이야기",
+      "topic": "news",
+      "free": true
+    },
+    {
+      "id": "ad-u20-interview",
+      "title": "면접과 구직",
+      "topic": "job-interview",
+      "free": true
     }
   ]
 }

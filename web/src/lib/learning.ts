@@ -101,6 +101,11 @@ export interface Progress {
   readonly seasonDays?: Readonly<Record<string, SeasonCount>>;
   /** Best stars per finished course unit: courseId -> unitId -> 1..3 (ADR 0021 5절). Optional, no version bump; never sent to a server. */
   readonly courseDone?: CourseDone;
+  /**
+   * Course words answered wrong, newest last, at most COURSE_REVIEW_MAX (ids only, nothing the child typed). Optional field, no
+   * version bump (ADR 0021 5절 rule); a wrong shape drops only this field; never sent to a server.
+   */
+  readonly courseReview?: readonly string[];
 }
 
 /** The only stored dictation input choice besides the default (handwriting = no field). */

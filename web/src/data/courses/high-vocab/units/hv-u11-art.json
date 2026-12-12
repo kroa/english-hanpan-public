@@ -1,0 +1,27 @@
+{
+  "id": "hv-u11-art",
+  "courseId": "high-vocab",
+  "title": "예술과 창작",
+  "topic": "art",
+  "free": true,
+  "words": [
+    { "id": "hv11-w01", "en": "gallery", "ko": "미술관, 화랑" },
+    { "id": "hv11-w02", "en": "exhibition", "ko": "전시회" },
+    { "id": "hv11-w03", "en": "portrait", "ko": "초상화" },
+    { "id": "hv11-w04", "en": "landscape", "ko": "풍경, 풍경화" },
+    { "id": "hv11-w05", "en": "sculpture", "ko": "조각, 조각품" },
+    { "id": "hv11-w06", "en": "aesthetic", "ko": "미적인, 심미적인", "exampleEn": "They chose the painting for its aesthetic value.", "exampleKo": "그들은 미적 가치 때문에 그 그림을 골랐다." },
+    { "id": "hv11-w07", "en": "evoke", "ko": "불러일으키다" },
+    { "id": "hv11-w08", "en": "inspire", "ko": "영감을 주다" },
+    { "id": "hv11-w09", "en": "masterpiece", "ko": "걸작" },
+    { "id": "hv11-w10", "en": "perform", "ko": "공연하다, 수행하다", "exampleEn": "The band will perform at the school festival tomorrow.", "exampleKo": "그 밴드는 내일 학교 축제에서 공연할 것이다." }
+  ],
+  "sentences": [
+    { "id": "hv11-s01", "en": "The gallery opened a new exhibition of modern paintings.", "ko": "그 미술관은 현대 회화의 새 전시회를 열었다." },
+    { "id": "hv11-s02", "en": "Her portrait shows an old man with a kind smile.", "ko": "그녀의 초상화는 다정하게 웃는 노인을 보여 준다." },
+    { "id": "hv11-s03", "en": "The landscape painting shows mountains and a quiet lake.", "ko": "그 풍경화는 산과 고요한 호수를 보여 준다." },
+    { "id": "hv11-s04", "en": "The sculpture was carved from a single block of stone.", "ko": "그 조각품은 하나의 돌덩이를 깎아 만들었다." },
+    { "id": "hv11-s05", "en": "A good painting can evoke strong feelings in viewers.", "ko": "좋은 그림은 관람객에게 강한 감정을 불러일으킬 수 있다." },
+    { "id": "hv11-s06", "en": "The painting inspired many young artists and is now called a masterpiece.", "ko": "그 그림은 많은 젊은 예술가에게 영감을 주었고 지금은 걸작이라고 불린다." }
+  ]
+}

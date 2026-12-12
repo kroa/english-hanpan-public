@@ -1,0 +1,27 @@
+{
+  "id": "mb-u8-shopping",
+  "courseId": "mid-basic",
+  "title": "쇼핑",
+  "topic": "shopping",
+  "free": true,
+  "words": [
+    { "id": "mb8-w01", "en": "price", "ko": "가격" },
+    { "id": "mb8-w02", "en": "cheap", "ko": "싼" },
+    { "id": "mb8-w03", "en": "expensive", "ko": "비싼" },
+    { "id": "mb8-w04", "en": "discount", "ko": "할인" },
+    { "id": "mb8-w05", "en": "customer", "ko": "손님, 고객" },
+    { "id": "mb8-w06", "en": "receipt", "ko": "영수증" },
+    { "id": "mb8-w07", "en": "wallet", "ko": "지갑", "exampleEn": "I left my wallet on the desk.", "exampleKo": "나는 지갑을 책상 위에 두고 왔어." },
+    { "id": "mb8-w08", "en": "market", "ko": "시장" },
+    { "id": "mb8-w09", "en": "change", "ko": "거스름돈, 바꾸다", "exampleEn": "Here is your change, two dollars.", "exampleKo": "여기 거스름돈 2달러야." },
+    { "id": "mb8-w10", "en": "sale", "ko": "할인 판매, 세일" }
+  ],
+  "sentences": [
+    { "id": "mb8-s01", "en": "What is the price of this jacket?", "ko": "이 재킷 가격이 얼마야?" },
+    { "id": "mb8-s02", "en": "This bag is cheap, but that one is expensive.", "ko": "이 가방은 싸지만 저건 비싸." },
+    { "id": "mb8-s03", "en": "The store has a big sale this weekend.", "ko": "그 가게는 이번 주말에 큰 세일을 해." },
+    { "id": "mb8-s04", "en": "Every customer gets a ten percent discount today.", "ko": "오늘은 모든 손님이 10퍼센트 할인을 받아." },
+    { "id": "mb8-s05", "en": "Keep the receipt in case you need to return it.", "ko": "반품해야 할 수도 있으니까 영수증을 챙겨 둬." },
+    { "id": "mb8-s06", "en": "I bought fresh vegetables at the market.", "ko": "나는 시장에서 신선한 채소를 샀어." }
+  ]
+}

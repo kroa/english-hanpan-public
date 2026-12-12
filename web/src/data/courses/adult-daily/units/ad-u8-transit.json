@@ -1,0 +1,27 @@
+{
+  "id": "ad-u8-transit",
+  "courseId": "adult-daily",
+  "title": "대중교통",
+  "topic": "transit",
+  "free": true,
+  "words": [
+    { "id": "ad8-w01", "en": "subway", "ko": "지하철", "emoji": "🚇" },
+    { "id": "ad8-w02", "en": "bus", "ko": "버스", "emoji": "🚌" },
+    { "id": "ad8-w03", "en": "platform", "ko": "승강장" },
+    { "id": "ad8-w04", "en": "transfer", "ko": "갈아타다" },
+    { "id": "ad8-w05", "en": "fare", "ko": "요금" },
+    { "id": "ad8-w06", "en": "schedule", "ko": "시간표, 일정" },
+    { "id": "ad8-w07", "en": "one-way", "ko": "편도의", "exampleEn": "Is this a one-way street?", "exampleKo": "여기는 일방통행 길인가요?" },
+    { "id": "ad8-w08", "en": "round trip", "ko": "왕복" },
+    { "id": "ad8-w09", "en": "stop", "ko": "정류장, 멈추다" },
+    { "id": "ad8-w10", "en": "commute", "ko": "통근하다", "exampleEn": "My commute takes thirty minutes.", "exampleKo": "출근하는 데 30분 걸려요." }
+  ],
+  "sentences": [
+    { "id": "ad8-s01", "en": "Which platform does the train to Boston leave from?", "ko": "보스턴행 기차는 어느 승강장에서 출발하나요?" },
+    { "id": "ad8-s02", "en": "Do I need to transfer to another line?", "ko": "다른 노선으로 갈아타야 하나요?" },
+    { "id": "ad8-s03", "en": "How much is the fare to the airport?", "ko": "공항까지 요금이 얼마예요?" },
+    { "id": "ad8-s04", "en": "I'd like a round trip ticket, please.", "ko": "왕복 표 한 장 주세요." },
+    { "id": "ad8-s05", "en": "Does this bus stop at the museum?", "ko": "이 버스는 박물관에 서나요?" },
+    { "id": "ad8-s06", "en": "Where can I get a subway schedule?", "ko": "지하철 시간표는 어디서 구할 수 있어요?" }
+  ]
+}

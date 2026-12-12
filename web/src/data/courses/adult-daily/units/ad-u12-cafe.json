@@ -1,0 +1,27 @@
+{
+  "id": "ad-u12-cafe",
+  "courseId": "adult-daily",
+  "title": "카페 주문",
+  "topic": "cafe-order",
+  "free": true,
+  "words": [
+    { "id": "ad12-w01", "en": "iced", "ko": "얼음을 넣은" },
+    { "id": "ad12-w02", "en": "decaf", "ko": "카페인을 뺀 커피" },
+    { "id": "ad12-w03", "en": "refill", "ko": "리필, 다시 채움" },
+    { "id": "ad12-w04", "en": "straw", "ko": "빨대", "exampleEn": "Can I have a straw, please?", "exampleKo": "빨대 하나 주실래요?" },
+    { "id": "ad12-w05", "en": "sugar", "ko": "설탕" },
+    { "id": "ad12-w06", "en": "to go", "ko": "포장해 가는" },
+    { "id": "ad12-w07", "en": "for here", "ko": "매장에서 먹는" },
+    { "id": "ad12-w08", "en": "extra", "ko": "추가의" },
+    { "id": "ad12-w09", "en": "cup", "ko": "컵, 잔", "exampleEn": "I need a bigger cup.", "exampleKo": "더 큰 컵이 필요해요." },
+    { "id": "ad12-w10", "en": "milk", "ko": "우유" }
+  ],
+  "sentences": [
+    { "id": "ad12-s01", "en": "Is that for here or to go?", "ko": "매장에서 드시나요, 가져가시나요?" },
+    { "id": "ad12-s02", "en": "I'll have an iced latte, please.", "ko": "아이스 라테 주세요." },
+    { "id": "ad12-s03", "en": "Could I get decaf instead?", "ko": "대신 디카페인으로 받을 수 있을까요?" },
+    { "id": "ad12-s04", "en": "Can I have an extra shot?", "ko": "샷을 추가해도 될까요?" },
+    { "id": "ad12-s05", "en": "Do you have free refills?", "ko": "리필은 무료인가요?" },
+    { "id": "ad12-s06", "en": "Please put the milk and sugar on the side.", "ko": "우유와 설탕은 따로 주세요." }
+  ]
+}

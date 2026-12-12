@@ -1,0 +1,27 @@
+{
+  "id": "hv-u20-critical",
+  "courseId": "high-vocab",
+  "title": "비판적 사고와 논증",
+  "topic": "critical-thinking",
+  "free": true,
+  "words": [
+    { "id": "hv20-w01", "en": "assume", "ko": "가정하다, 추정하다" },
+    { "id": "hv20-w02", "en": "imply", "ko": "암시하다" },
+    { "id": "hv20-w03", "en": "consequence", "ko": "결과" },
+    { "id": "hv20-w04", "en": "contribute", "ko": "기여하다" },
+    { "id": "hv20-w05", "en": "perspective", "ko": "관점" },
+    { "id": "hv20-w06", "en": "distinguish", "ko": "구별하다" },
+    { "id": "hv20-w07", "en": "ambiguous", "ko": "모호한" },
+    { "id": "hv20-w08", "en": "coherent", "ko": "일관성 있는" },
+    { "id": "hv20-w09", "en": "contrast", "ko": "대조, 대비", "exampleEn": "The calm lake was a sharp contrast to the busy city.", "exampleKo": "고요한 호수는 번잡한 도시와 뚜렷한 대조를 이루었다." },
+    { "id": "hv20-w10", "en": "circumstance", "ko": "상황, 환경", "exampleEn": "Under these circumstances, we should change the plan.", "exampleKo": "이런 상황에서는 계획을 바꾸어야 한다." }
+  ],
+  "sentences": [
+    { "id": "hv20-s01", "en": "Do not assume that a claim is true just because many people repeat it.", "ko": "많은 사람이 되풀이한다는 이유만으로 주장이 사실이라고 가정해서는 안 된다." },
+    { "id": "hv20-s02", "en": "Her silence seemed to imply that she disagreed.", "ko": "그녀의 침묵은 반대한다는 뜻을 암시하는 것 같았다." },
+    { "id": "hv20-s03", "en": "Every choice has a consequence, and some effects appear much later.", "ko": "모든 선택에는 결과가 따르며 어떤 영향은 훨씬 나중에 나타난다." },
+    { "id": "hv20-s04", "en": "Each member can contribute a different perspective to the discussion.", "ko": "각 구성원은 토론에 서로 다른 관점으로 기여할 수 있다." },
+    { "id": "hv20-s05", "en": "It is important to distinguish between a fact and an opinion.", "ko": "사실과 의견을 구별하는 것은 중요하다." },
+    { "id": "hv20-s06", "en": "An ambiguous sentence can be read in two ways, so a coherent essay avoids it.", "ko": "모호한 문장은 두 가지로 읽힐 수 있으므로 일관성 있는 글은 그런 문장을 피한다." }
+  ]
+}
