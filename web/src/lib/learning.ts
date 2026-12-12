@@ -10,6 +10,7 @@ import type { GameId } from './game/gameIds';
 import type { TreasureState } from './treasure';
 import type { SeasonCount } from './season';
 import { kstDay } from './time';
+import type { CourseDone } from './course/unlock';
 
 export interface WordStat {
   /** Times answered right. */
@@ -98,6 +99,8 @@ export interface Progress {
   readonly roomGrid?: RoomGrid;
   /** Season study days (ADR 0016 2-1절): seasonId -> { days, last }. Optional, no version bump; wrong shape drops only this field. */
   readonly seasonDays?: Readonly<Record<string, SeasonCount>>;
+  /** Best stars per finished course unit: courseId -> unitId -> 1..3 (ADR 0021 5절). Optional, no version bump; never sent to a server. */
+  readonly courseDone?: CourseDone;
 }
 
 /** The only stored dictation input choice besides the default (handwriting = no field). */

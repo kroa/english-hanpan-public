@@ -59,6 +59,23 @@ export function changeGrade(profile: Profile, grade: Grade): Profile {
   return { id, nickname, grade, ageBand: bandOfGrade(grade), createdAt };
 }
 
+export type NicknameChange =
+  | { readonly ok: true; readonly profile: Profile }
+  | { readonly ok: false; readonly reason: 'empty' | 'too_long' };
+
+/** Changes only the nickname, with the same check as first-run setup (`checkNickname`). Band, grade, id and the rest stay. */
+export function changeNickname(profile: Profile, input: string): NicknameChange {
+  const check = checkNickname(input);
+  if (!check.ok) return check;
+  return { ok: true, profile: { ...profile, nickname: check.value } };
+}
+
+/** Plain words for a refused nickname in the settings screens (the setup screen has its own, child-voiced text). */
+export const NICKNAME_CHANGE_TEXT: Readonly<Record<'empty' | 'too_long', string>> = {
+  empty: '별명을 적어 주세요',
+  too_long: `별명은 ${NICKNAME_MAX}글자까지예요`,
+};
+
 /**
  * The only way to change the age band (T166b, security 2026-12-12): the rule check and the change are one function, so a
  * caller cannot skip `canChangeAgeBand`. Returns null when the change is not allowed (for example elementary -> adult

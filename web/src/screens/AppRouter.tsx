@@ -12,6 +12,8 @@ import { useProfile } from './profileContext';
 import { SetupScreen } from './setup/SetupScreen';
 
 const PlayScreen = lazy(() => import('./play/PlayScreen'));
+const CourseMapScreen = lazy(() => import('./course/CourseMapScreen'));
+const UnitScreen = lazy(() => import('./course/UnitScreen'));
 const TalkScreen = lazy(() => import('./talk/TalkScreen'));
 const StickerBookScreen = lazy(() => import('./stickers/StickerBookScreen'));
 const ClosetScreen = lazy(() => import('./closet/ClosetScreen'));
@@ -76,6 +78,10 @@ function renderScreen(route: Route, onGradePreview: (grade: Grade) => void): Rea
       return <ParentScreen />;
     case 'play':
       return <PlayScreen game={route.game} packId={route.packId} />;
+    case 'courses':
+      return <CourseMapScreen />;
+    case 'unit':
+      return <UnitScreen courseId={route.courseId} unitId={route.unitId} />;
     case 'talk':
       return <TalkScreen sceneId={route.sceneId} />;
     case 'dev-showcase':

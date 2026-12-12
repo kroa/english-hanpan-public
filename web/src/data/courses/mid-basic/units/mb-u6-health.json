@@ -1,0 +1,26 @@
+{
+  "id": "mb-u6-health",
+  "courseId": "mid-basic",
+  "title": "건강과 몸",
+  "topic": "health",
+  "free": true,
+  "words": [
+    { "id": "mb6-w01", "en": "healthy", "ko": "건강한" },
+    { "id": "mb6-w02", "en": "sick", "ko": "아픈", "exampleEn": "He stayed home because he was sick.", "exampleKo": "그 애는 아파서 집에 있었어." },
+    { "id": "mb6-w03", "en": "fever", "ko": "열" },
+    { "id": "mb6-w04", "en": "cough", "ko": "기침" },
+    { "id": "mb6-w05", "en": "medicine", "ko": "약", "emoji": "💊" },
+    { "id": "mb6-w06", "en": "doctor", "ko": "의사" },
+    { "id": "mb6-w07", "en": "rest", "ko": "쉬다, 휴식" },
+    { "id": "mb6-w08", "en": "sleep", "ko": "자다, 잠" },
+    { "id": "mb6-w09", "en": "exercise", "ko": "운동(하다)" },
+    { "id": "mb6-w10", "en": "headache", "ko": "두통", "exampleEn": "I have a headache today.", "exampleKo": "오늘 머리가 아파." }
+  ],
+  "sentences": [
+    { "id": "mb6-s01", "en": "You should get enough sleep every night.", "ko": "너는 매일 밤 충분히 자야 해." },
+    { "id": "mb6-s02", "en": "I have a cough and a slight fever.", "ko": "나는 기침이 나고 열이 조금 있어." },
+    { "id": "mb6-s03", "en": "Take this medicine after dinner.", "ko": "이 약은 저녁 식사 후에 먹어." },
+    { "id": "mb6-s04", "en": "Exercise keeps your body healthy.", "ko": "운동은 몸을 건강하게 유지해 줘." },
+    { "id": "mb6-s05", "en": "The doctor told me to rest for two days.", "ko": "의사 선생님이 이틀 동안 쉬라고 하셨어." }
+  ]
+}

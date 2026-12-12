@@ -1,0 +1,27 @@
+{
+  "id": "ad-u2-dining",
+  "courseId": "adult-daily",
+  "title": "식당에서",
+  "topic": "dining-out",
+  "free": true,
+  "words": [
+    { "id": "ad2-w01", "en": "menu", "ko": "메뉴, 메뉴판" },
+    { "id": "ad2-w02", "en": "order", "ko": "주문하다, 주문", "exampleEn": "I would like to order the chicken salad.", "exampleKo": "치킨 샐러드를 주문하고 싶어요." },
+    { "id": "ad2-w03", "en": "reservation", "ko": "예약" },
+    { "id": "ad2-w04", "en": "bill", "ko": "계산서" },
+    { "id": "ad2-w05", "en": "tip", "ko": "팁", "exampleEn": "Is the tip included in the bill?", "exampleKo": "팁이 계산서에 포함되어 있나요?" },
+    { "id": "ad2-w06", "en": "vegetarian", "ko": "채식주의자, 채식의", "exampleEn": "Do you have any vegetarian dishes?", "exampleKo": "채식 요리가 있나요?" },
+    { "id": "ad2-w07", "en": "allergy", "ko": "알레르기" },
+    { "id": "ad2-w08", "en": "takeout", "ko": "포장 음식", "exampleEn": "Is this for here or takeout?", "exampleKo": "여기서 드실 건가요, 포장이신가요?" },
+    { "id": "ad2-w09", "en": "coffee", "ko": "커피", "emoji": "☕" },
+    { "id": "ad2-w10", "en": "recommend", "ko": "추천하다" }
+  ],
+  "sentences": [
+    { "id": "ad2-s01", "en": "I have a reservation for two at seven.", "ko": "7시에 두 명 예약했어요." },
+    { "id": "ad2-s02", "en": "Could I see the menu, please?", "ko": "메뉴판을 볼 수 있을까요?" },
+    { "id": "ad2-s03", "en": "What do you recommend?", "ko": "어떤 걸 추천하세요?" },
+    { "id": "ad2-s04", "en": "I have a nut allergy.", "ko": "저는 견과류 알레르기가 있어요." },
+    { "id": "ad2-s05", "en": "Can we have the bill, please?", "ko": "계산서 부탁드려요." },
+    { "id": "ad2-s06", "en": "I'd like a coffee to go.", "ko": "커피 한 잔 포장해 주세요." }
+  ]
+}

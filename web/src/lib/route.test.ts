@@ -12,6 +12,8 @@ const ROUTES: Route[] = [
   { name: 'play', game: 'listen', packId: 'g5-places-and-town' },
   { name: 'dev-showcase' },
   { name: 'check-sound' },
+  { name: 'courses' },
+  { name: 'unit', courseId: 'mid-basic', unitId: 'mb-u1-school' },
   { name: 'talk', sceneId: 'g3-hello' },
   { name: 'talk', sceneId: 'g6-at-the-park' },
 ];
@@ -110,6 +112,13 @@ describe('resolveRoute', () => {
     expect(resolveRoute({ name: 'parent' }, { hasProfile: true, dev: false })).toEqual({ name: 'parent' });
     expect(needsCanonicalReplace('/parent')).toBe(false);
     expect(needsCanonicalReplace('/parent/')).toBe(true);
+  });
+  it('course routes need a profile and reject malformed ids', () => {
+    expect(resolveRoute({ name: 'courses' }, { hasProfile: false, dev: false })).toEqual({ name: 'start' });
+    expect(resolveRoute({ name: 'unit', courseId: 'a', unitId: 'b' }, { hasProfile: true, dev: false })).toEqual({ name: 'unit', courseId: 'a', unitId: 'b' });
+    expect(parseRoute('/course/Mid/u1')).toEqual({ name: 'start' });
+    expect(parseRoute('/course/mid-basic')).toEqual({ name: 'start' });
+    expect(parseRoute('/courses/x')).toEqual({ name: 'start' });
   });
   it('/check-sound opens in production with or without a profile', () => {
     expect(parseRoute('/check-sound')).toEqual({ name: 'check-sound' });

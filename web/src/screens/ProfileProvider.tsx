@@ -8,6 +8,7 @@ import { ProfileContext, type ProfileContextValue } from './profileContext';
 export function ProfileProvider({ store, children }: { store: ProfileStore; children: ReactNode }) {
   const [profile, setProfile] = useState<Profile | null>(() => store.loadProfile());
   const persistProfile = useCallback((p: Profile) => store.saveProfile(p), [store]);
+  const createProfile = useCallback((p: Profile, parentConfirmed: boolean) => store.createProfile(p, parentConfirmed), [store]);
   const enterProfile = useCallback((p: Profile) => {
     setProfile(p);
   }, []);
@@ -21,8 +22,8 @@ export function ProfileProvider({ store, children }: { store: ProfileStore; chil
     [store],
   );
   const value = useMemo<ProfileContextValue>(
-    () => ({ profile, persistProfile, enterProfile, changeBand }),
-    [profile, persistProfile, enterProfile, changeBand],
+    () => ({ profile, persistProfile, createProfile, enterProfile, changeBand }),
+    [profile, persistProfile, createProfile, enterProfile, changeBand],
   );
   return <ProfileContext.Provider value={value}>{children}</ProfileContext.Provider>;
 }

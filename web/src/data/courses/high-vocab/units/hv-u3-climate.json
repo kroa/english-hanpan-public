@@ -1,0 +1,26 @@
+{
+  "id": "hv-u3-climate",
+  "courseId": "high-vocab",
+  "title": "기후와 지구",
+  "topic": "climate-earth",
+  "free": true,
+  "words": [
+    { "id": "hv3-w01", "en": "climate", "ko": "기후" },
+    { "id": "hv3-w02", "en": "pollution", "ko": "오염" },
+    { "id": "hv3-w03", "en": "energy", "ko": "에너지" },
+    { "id": "hv3-w04", "en": "recycle", "ko": "재활용하다" },
+    { "id": "hv3-w05", "en": "protect", "ko": "보호하다", "exampleEn": "Laws protect rare animals from hunting.", "exampleKo": "법은 희귀 동물을 사냥으로부터 보호한다." },
+    { "id": "hv3-w06", "en": "species", "ko": "(생물의) 종" },
+    { "id": "hv3-w07", "en": "ecosystem", "ko": "생태계", "exampleEn": "A forest is a complex ecosystem.", "exampleKo": "숲은 복잡한 생태계이다." },
+    { "id": "hv3-w08", "en": "renewable", "ko": "재생 가능한" },
+    { "id": "hv3-w09", "en": "waste", "ko": "쓰레기, 낭비(하다)", "exampleEn": "Throwing away food is a waste of money.", "exampleKo": "음식을 버리는 것은 돈 낭비이다." },
+    { "id": "hv3-w10", "en": "habitat", "ko": "서식지" }
+  ],
+  "sentences": [
+    { "id": "hv3-s01", "en": "Climate change affects farming around the world.", "ko": "기후 변화는 전 세계의 농업에 영향을 준다." },
+    { "id": "hv3-s02", "en": "Air pollution is a serious problem in large cities.", "ko": "대기 오염은 대도시의 심각한 문제이다." },
+    { "id": "hv3-s03", "en": "Solar and wind power are renewable sources of energy.", "ko": "태양광과 풍력은 재생 가능한 에너지원이다." },
+    { "id": "hv3-s04", "en": "Many species are in danger because their habitats are disappearing.", "ko": "서식지가 사라지고 있어서 많은 종이 위험에 처해 있다." },
+    { "id": "hv3-s05", "en": "We should recycle paper and use less plastic.", "ko": "우리는 종이를 재활용하고 플라스틱을 덜 써야 한다." }
+  ]
+}

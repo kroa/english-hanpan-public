@@ -1,0 +1,27 @@
+{
+  "id": "mb-u5-travel",
+  "courseId": "mid-basic",
+  "title": "여행",
+  "topic": "travel",
+  "free": true,
+  "words": [
+    { "id": "mb5-w01", "en": "trip", "ko": "여행" },
+    { "id": "mb5-w02", "en": "visit", "ko": "방문하다", "exampleEn": "We will visit my grandmother tomorrow.", "exampleKo": "우리는 내일 할머니 댁을 방문할 거야." },
+    { "id": "mb5-w03", "en": "station", "ko": "역" },
+    { "id": "mb5-w04", "en": "train", "ko": "기차", "emoji": "🚆" },
+    { "id": "mb5-w05", "en": "hotel", "ko": "호텔", "emoji": "🏨" },
+    { "id": "mb5-w06", "en": "beach", "ko": "해변", "emoji": "🏖️" },
+    { "id": "mb5-w07", "en": "photo", "ko": "사진", "emoji": "📷" },
+    { "id": "mb5-w08", "en": "souvenir", "ko": "기념품" },
+    { "id": "mb5-w09", "en": "pack", "ko": "짐을 싸다" },
+    { "id": "mb5-w10", "en": "return", "ko": "돌아오다, 돌아가다" }
+  ],
+  "sentences": [
+    { "id": "mb5-s01", "en": "We took a trip to Jeju last summer.", "ko": "우리는 지난여름 제주로 여행을 갔어." },
+    { "id": "mb5-s02", "en": "The train station is near the hotel.", "ko": "기차역은 호텔 근처에 있어." },
+    { "id": "mb5-s03", "en": "I packed my bag the night before.", "ko": "나는 전날 밤에 가방을 쌌어." },
+    { "id": "mb5-s04", "en": "She took many photos on the beach.", "ko": "그 애는 해변에서 사진을 많이 찍었어." },
+    { "id": "mb5-s05", "en": "I bought a small souvenir for my friend.", "ko": "나는 친구에게 줄 작은 기념품을 샀어." },
+    { "id": "mb5-s06", "en": "We return home on Sunday.", "ko": "우리는 일요일에 집으로 돌아가." }
+  ]
+}

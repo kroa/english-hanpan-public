@@ -8,6 +8,8 @@ export interface ProfileContextValue {
   readonly profile: Profile | null;
   /** Writes the profile to the device without making it current yet (setup shows a welcome first). */
   readonly persistProfile: (profile: Profile) => SaveResult;
+  /** Writes a NEW profile (first-run setup) through the rule check: see `ProfileStore.createProfile`. */
+  readonly createProfile: (profile: Profile, parentConfirmed: boolean) => SaveResult;
   /** Makes a profile current. The router then moves on to /home. */
   readonly enterProfile: (profile: Profile) => void;
   /** Changes the age band through the rule check (T166b). Only the unlocked parent screen passes `true`. */

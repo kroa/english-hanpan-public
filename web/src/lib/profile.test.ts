@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkNickname, changeGrade, confirmCurrentGrade, createProfile, needsGradeConfirm, nicknameLength, setupProblems, SETUP_PROBLEM_TEXT } from './profile';
+import { changeNickname, checkNickname, changeGrade, confirmCurrentGrade, createProfile, needsGradeConfirm, nicknameLength, setupProblems, SETUP_PROBLEM_TEXT } from './profile';
 
 describe('checkNickname', () => {
   it.each([
@@ -77,5 +77,23 @@ describe('grade confirmation (T84)', () => {
     expect(changeGrade({ ...base, confirmGrade: true }, 1)).toEqual({ ...base, grade: 1, ageBand: 'elem-1' });
     expect(changeGrade(base, 6)).toEqual({ ...base, grade: 6, ageBand: 'elem-6' });
     expect(changeGrade({ ...base, confirmGrade: true }, 4)).toEqual(base);
+  });
+});
+
+describe('changeNickname', () => {
+  const p = { id: 'a', nickname: '콩이', grade: 4, ageBand: 'elem-4', createdAt: '2026-11-22T00:00:00.000Z' } as const;
+  it('changes only the nickname (trimmed) and keeps id, band, grade and time', () => {
+    expect(changeNickname(p, '  별  ')).toEqual({ ok: true, profile: { ...p, nickname: '별' } });
+  });
+  it('accepts 1 and 8 characters (code points) and refuses 0 and 9', () => {
+    expect(changeNickname(p, 'ㄱ').ok).toBe(true);
+    expect(changeNickname(p, '가나다라마바사아').ok).toBe(true);
+    expect(changeNickname(p, '😀😀😀😀😀😀😀😀').ok).toBe(true);
+    expect(changeNickname(p, '')).toEqual({ ok: false, reason: 'empty' });
+    expect(changeNickname(p, '   ')).toEqual({ ok: false, reason: 'empty' });
+    expect(changeNickname(p, '가나다라마바사아자')).toEqual({ ok: false, reason: 'too_long' });
+  });
+  it('keeps the confirmation flag and other fields of a migrated profile', () => {
+    expect(changeNickname({ ...p, confirmGrade: true }, '별')).toEqual({ ok: true, profile: { ...p, nickname: '별', confirmGrade: true } });
   });
 });
