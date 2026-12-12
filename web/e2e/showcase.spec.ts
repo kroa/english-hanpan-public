@@ -126,7 +126,7 @@ test.describe('tokens in use', () => {
     expect(small).toEqual([]);
   });
 
-  test('buttons are pills and cards have 24px corners', async ({ page }) => {
+  test('buttons are pills and cards have 28px corners (3~4학년, the showcase default)', async ({ page }) => {
     const buttons = await page.locator('.btn, .grade-chip').evaluateAll((els) =>
       els.map((el) => ({
         radius: Number.parseFloat(getComputedStyle(el).borderTopLeftRadius),
@@ -140,13 +140,14 @@ test.describe('tokens in use', () => {
     const cardRadii = await page
       .locator('.card, .panel')
       .evaluateAll((els) => els.map((el) => getComputedStyle(el).borderTopLeftRadius));
-    expect(new Set(cardRadii)).toEqual(new Set(['24px']));
+    expect(new Set(cardRadii)).toEqual(new Set(['28px']));
   });
 
-  test('grade theme switch applies [data-grade] tokens; corners stay 24px in every grade (3안)', async ({ page }) => {
+  test('grade theme switch applies [data-grade] tokens; card corners follow the grade: 3~4 = 28px, 5~6 = 24px, 1~2 = 32px', async ({ page }) => {
     const pressScale = () =>
       page.evaluate(() => Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--press-scale')));
     await expect(page.locator('html')).toHaveAttribute('data-grade', '3-4');
+    await expect(page.locator('.card').first()).toHaveCSS('border-top-left-radius', '28px');
     expect(await pressScale()).toBe(0.98);
     await page.getByRole('button', { name: '5~6학년' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-grade', '5-6');
