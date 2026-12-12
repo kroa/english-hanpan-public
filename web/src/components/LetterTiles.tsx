@@ -18,8 +18,8 @@ type Bezier = [number, number, number, number];
 const SPRING: Bezier = [0.34, 1.56, 0.64, 1];
 
 /**
- * The letter tiles (spelling-game.md 4절). Props only. A wrong tile sways and turns lavender, then goes back; a hint glows
- * mint. Keys are 56px+ wide and 64px+ high (touch). Reduced motion: no sway, a colour change only.
+ * The letter tiles (spelling-game.md 4절). Props only. A wrong tile sways and turns blush, then goes back; a hint glows
+ * sky. Keys are 56px+ wide and 64px+ high (touch). Reduced motion: no sway, a colour change only.
  */
 export function LetterTiles({ tiles, usedIds, glowId, wrong, disabled, onTile }: LetterTilesProps) {
   const reduceMotion = useReducedMotion() ?? false;

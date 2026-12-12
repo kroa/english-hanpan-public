@@ -76,7 +76,7 @@ export function SettingsCard({
       <div className="pset-block pset-danger">
         <p className="pset-label">학습 기록 지우기</p>
         <p className="pcard-note-inline">별, 스티커, 꾸미기 아이템과 단어 기록이 모두 지워져요. 닉네임과 학년은 그대로예요.</p>
-        <Button variant="coral" data-testid="clear-records" onClick={onClearRecords}>
+        <Button variant="blush" data-testid="clear-records" onClick={onClearRecords}>
           기록 지우기
         </Button>
       </div>

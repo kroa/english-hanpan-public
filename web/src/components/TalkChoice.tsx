@@ -25,8 +25,8 @@ const REVEAL_KEYFRAMES: Keyframe[] = [1, 1.06, 1, 1.06, 1].map((s) => ({ transfo
 
 /**
  * Sentence choice of the conversation screen (conversation-screens.md 3-1, ChoiceCard widened for text).
- * States: idle, correct (mint + check), wrong (lavender, picture dimmed, no longer tappable),
- * reveal (mint + bulb, a hint not a win), faded (another choice moved the talk on).
+ * States: idle, correct (sky + check), wrong (blush, picture dimmed, no longer tappable),
+ * reveal (sky + bulb, a hint not a win), faded (another choice moved the talk on).
  */
 export function TalkChoice({ text, meaning = null, emoji, state, index, locked, moved = false, onPress }: TalkChoiceProps) {
   const ref = useRef<HTMLButtonElement>(null);

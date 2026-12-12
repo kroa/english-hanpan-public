@@ -162,7 +162,7 @@
 }
 
 .dictation-bubble--soft {
-  background: var(--color-lavender-tint);
+  background: var(--color-blush-tint);
 }
 
 /* 재생 중 이퀄라이저 막대 4개 */
@@ -179,7 +179,7 @@
   width: 4px;
   height: 20px;
   border-radius: var(--radius-button);
-  background: var(--color-mint-edge);
+  background: var(--color-ink);
   transform-origin: center;
   animation: dictation-eq 0.8s var(--ease-in-out) infinite;
 }
@@ -290,12 +290,12 @@
 }
 
 .dictation-tag--answer {
-  background: var(--color-mint-tint);
-  color: var(--color-mint-text);
+  background: var(--color-sky-tint);
+  color: var(--color-sky-text);
 }
 
 .dictation-tag--mine {
-  background: var(--color-lavender-tint);
+  background: var(--color-blush-tint);
   color: var(--color-ink);
 }
 
@@ -348,7 +348,7 @@
   width: 48px;
   height: 28px;
   border-radius: var(--radius-button);
-  background: var(--color-lavender-tint);
+  background: var(--color-blush-tint);
   transition: background-color var(--dur-fast) var(--ease-out);
 }
 
@@ -365,7 +365,7 @@
 }
 
 .dictation-switch[aria-checked='true'] .dictation-switch-track {
-  background: var(--color-mint-edge);
+  background: var(--color-ink);
 }
 
 .dictation-switch[aria-checked='true'] .dictation-switch-knob {
@@ -405,7 +405,7 @@
 }
 
 .dictation-check:active {
-  background: var(--color-mint-tint);
+  background: var(--color-sky-tint);
   transform: translateY(var(--button-press-y)) scale(0.97);
 }
 
@@ -447,15 +447,15 @@
 .icon-btn.dictation-mode-chip {
   flex: none;
   margin-left: auto;
-  border-color: var(--color-lavender);
-  background: var(--color-lavender-tint);
+  border-color: var(--color-blush);
+  background: var(--color-blush-tint);
   color: var(--color-ink);
 }
 
 /* 끊어 듣기 중: 민트 틴트 + 민트 테두리 */
 .dictation-pill.btn[data-active='true'] {
-  border-color: var(--color-mint-edge);
-  background: var(--color-mint-tint);
+  border-color: var(--color-ink);
+  background: var(--color-sky-tint);
 }
 
 .dictation-sheet--keys .dictation-holes {
@@ -491,15 +491,15 @@
 }
 
 .notebook-typed-hint {
-  stroke: var(--color-mint);
+  stroke: var(--color-sky);
   stroke-width: 4;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
 }
 
 .notebook-typed-wrong {
-  fill: var(--color-lavender-tint);
-  stroke: var(--color-lavender);
+  fill: var(--color-blush-tint);
+  stroke: var(--color-blush);
   stroke-width: 2;
   vector-effect: non-scaling-stroke;
 }
@@ -509,7 +509,7 @@
 }
 
 .notebook-caret {
-  fill: var(--color-mint-edge);
+  fill: var(--color-ink);
   animation: notebook-caret 1s steps(1, end) infinite;
 }
 

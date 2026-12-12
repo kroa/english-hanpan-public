@@ -3,7 +3,7 @@ import { createAppStore, MAX_CORRUPT_BACKUP_CHARS } from './index';
 import { changeGrade, confirmCurrentGrade } from '../lib/profile';
 import { backupKey, migrationBackupKey, PROFILE_KEY, serializeProfile } from './schema';
 
-const profile = { id: 'a1', nickname: '콩이', grade: 4, createdAt: '2026-11-22T00:00:00.000Z' } as const;
+const profile = { id: 'a1', nickname: '콩이', grade: 4, ageBand: 'elem-4', createdAt: '2026-11-22T00:00:00.000Z' } as const;
 
 function fakeStorage(initial: Record<string, string> = {}) {
   const data = new Map(Object.entries(initial));
@@ -26,7 +26,7 @@ describe('createAppStore', () => {
     const store = createAppStore(storage, { requestPersist: persist });
     expect(store.loadProfile()).toBeNull();
     expect(store.saveProfile(profile)).toEqual({ ok: true });
-    expect(JSON.parse(storage.data.get(PROFILE_KEY) ?? '')).toEqual({ v: 2, profile });
+    expect(JSON.parse(storage.data.get(PROFILE_KEY) ?? '')).toEqual({ v: 3, profile: { id: 'a1', nickname: '콩이', ageBand: 'elem-4', createdAt: '2026-11-22T00:00:00.000Z' } });
     expect(store.loadProfile()).toEqual(profile);
     expect(createAppStore(storage).loadProfile()).toEqual(profile);
   });
@@ -63,7 +63,7 @@ describe('createAppStore', () => {
   });
 
   it('keeps newer-version data untouched and runs from memory', () => {
-    const newer = JSON.stringify({ v: 3, profile: { id: 'z' } });
+    const newer = JSON.stringify({ v: 4, profile: { id: 'z' } });
     const storage = fakeStorage({ [PROFILE_KEY]: newer });
     const store = createAppStore(storage);
     expect(store.loadProfile()).toBeNull();
@@ -122,13 +122,13 @@ describe('profile v1 -> v2 on device', () => {
     stickers: { 'first-star': '2026-11-23' },
   });
 
-  it('converts, keeps the validated old fields once under the migration key and rewrites as v2', () => {
+  it('converts, keeps the validated old fields once under the migration key and rewrites as v3', () => {
     const storage = fakeStorage({ [PROFILE_KEY]: v1raw });
     const store = createAppStore(storage);
-    expect(store.loadProfile()).toEqual({ id: 'a1', nickname: '콩이', grade: 6, createdAt: '2026-11-22T00:00:00.000Z', confirmGrade: true });
+    expect(store.loadProfile()).toEqual({ id: 'a1', nickname: '콩이', grade: 6, ageBand: 'elem-6', createdAt: '2026-11-22T00:00:00.000Z', confirmGrade: true });
     expect(storage.data.get(BACKUP)).toBe(v1backup);
     expect(storage.data.has(CORRUPT_BACKUP)).toBe(false);
-    expect(JSON.parse(storage.data.get(PROFILE_KEY) ?? '')).toMatchObject({ v: 2, profile: { grade: 6, confirmGrade: true } });
+    expect(JSON.parse(storage.data.get(PROFILE_KEY) ?? '')).toMatchObject({ v: 3, profile: { ageBand: 'elem-6', confirmGrade: true } });
   });
 
   it('does not migrate or back up again on the next start', () => {
@@ -189,7 +189,7 @@ describe('profile v1 -> v2 on device', () => {
     const storage = fakeStorage({ [PROFILE_KEY]: v1raw, [BACKUP]: 'first-backup' });
     expect(createAppStore(storage).loadProfile()?.grade).toBe(6);
     expect(storage.data.get(BACKUP)).toBe('first-backup');
-    expect(JSON.parse(storage.data.get(PROFILE_KEY) ?? '')).toMatchObject({ v: 2 });
+    expect(JSON.parse(storage.data.get(PROFILE_KEY) ?? '')).toMatchObject({ v: 3 });
   });
 
   it('a later corrupt value goes to the corrupt-copy key and leaves the migration backup alone', () => {
@@ -216,8 +216,8 @@ describe('profile v1 -> v2 on device', () => {
       expect(store.saveProfile(confirmCurrentGrade(loaded))).toEqual({ ok: true });
       expect(storage.data.has(BACKUP)).toBe(false);
       expect(JSON.parse(storage.data.get(PROFILE_KEY) ?? '')).toEqual({
-        v: 2,
-        profile: { id: 'a1', nickname: '콩이', grade: 6, createdAt: '2026-11-22T00:00:00.000Z' },
+        v: 3,
+        profile: { id: 'a1', nickname: '콩이', ageBand: 'elem-6', createdAt: '2026-11-22T00:00:00.000Z' },
       });
     });
 
@@ -255,8 +255,8 @@ describe('profile v1 -> v2 on device', () => {
     it('a profile that never was migrated never touches storage removal', () => {
       const storage = fakeStorage();
       const store = createAppStore(storage);
-      store.saveProfile({ id: 'b1', nickname: '별', grade: 3, createdAt: '2026-11-25T00:00:00.000Z' });
-      store.saveProfile({ id: 'b1', nickname: '별이', grade: 3, createdAt: '2026-11-25T00:00:00.000Z' });
+      store.saveProfile({ id: 'b1', nickname: '별', grade: 3, ageBand: 'elem-3', createdAt: '2026-11-25T00:00:00.000Z' });
+      store.saveProfile({ id: 'b1', nickname: '별이', grade: 3, ageBand: 'elem-3', createdAt: '2026-11-25T00:00:00.000Z' });
       expect(storage.removeItem).not.toHaveBeenCalled();
     });
 

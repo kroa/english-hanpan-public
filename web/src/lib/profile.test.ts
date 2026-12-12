@@ -39,6 +39,7 @@ describe('createProfile', () => {
       id: 'id-1',
       nickname: '콩',
       grade: 2,
+      ageBand: 'elem-2',
       createdAt: '2026-11-22T01:02:03.000Z',
     });
   });
@@ -63,7 +64,7 @@ describe('setupProblems', () => {
 });
 
 describe('grade confirmation (T84)', () => {
-  const base = { id: 'a', nickname: '콩', grade: 4 as const, createdAt: '2026-11-22T00:00:00.000Z' };
+  const base = { id: 'a', nickname: '콩', grade: 4 as const, ageBand: 'elem-4' as const, createdAt: '2026-11-22T00:00:00.000Z' };
   it('needsGradeConfirm is true only with the flag', () => {
     expect(needsGradeConfirm(base)).toBe(false);
     expect(needsGradeConfirm({ ...base, confirmGrade: true })).toBe(true);
@@ -73,8 +74,8 @@ describe('grade confirmation (T84)', () => {
     expect(confirmCurrentGrade(base)).toEqual(base);
   });
   it('changeGrade replaces the grade, drops the flag, keeps the rest', () => {
-    expect(changeGrade({ ...base, confirmGrade: true }, 1)).toEqual({ ...base, grade: 1 });
-    expect(changeGrade(base, 6)).toEqual({ ...base, grade: 6 });
+    expect(changeGrade({ ...base, confirmGrade: true }, 1)).toEqual({ ...base, grade: 1, ageBand: 'elem-1' });
+    expect(changeGrade(base, 6)).toEqual({ ...base, grade: 6, ageBand: 'elem-6' });
     expect(changeGrade({ ...base, confirmGrade: true }, 4)).toEqual(base);
   });
 });

@@ -5,7 +5,7 @@ import type { Profile } from '../lib/profile';
 import { createAppStore } from './index';
 import { PARENT_KEY, PROFILE_KEY, progressKey, serializeParent, serializeProfile, serializeProgress, serializeUsage, usageKey } from './schema';
 
-const profile: Profile = { id: 'p1', nickname: '콩이', grade: 3, createdAt: '2026-11-22T00:00:00.000Z' };
+const profile: Profile = { id: 'p1', nickname: '콩이', grade: 3, ageBand: 'elem-3', createdAt: '2026-11-22T00:00:00.000Z' };
 const rich: Progress = {
   ...emptyProgress(),
   stars: 40,

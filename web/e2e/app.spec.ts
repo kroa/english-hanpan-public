@@ -119,8 +119,8 @@ test.describe('first-run setup', () => {
     await completeSetup(page, ' 콩 ', '4학년');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('콩');
     const stored = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null') as unknown, PROFILE_KEY);
-    expect(stored).toMatchObject({ v: 2, profile: { nickname: '콩', grade: 4 } });
-    expect(Object.keys((stored as { profile: object }).profile).sort()).toEqual(['createdAt', 'grade', 'id', 'nickname']);
+    expect(stored).toMatchObject({ v: 3, profile: { nickname: '콩', ageBand: 'elem-4' } });
+    expect(Object.keys((stored as { profile: object }).profile).sort()).toEqual(['ageBand', 'createdAt', 'id', 'nickname']);
 
     await page.reload();
     await expect(page).toHaveURL(/\/home$/);
@@ -201,14 +201,14 @@ test.describe('first-run setup', () => {
     await startButton(page).click();
     await finishPinSetup(page);
     await expect(page).toHaveURL(/\/home$/);
-    expect(await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null') as unknown, PROFILE_KEY)).toMatchObject({ profile: { grade: 1 } });
+    expect(await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null') as unknown, PROFILE_KEY)).toMatchObject({ v: 3, profile: { ageBand: 'elem-1' } });
     await expect(page.getByTestId('grade-chip')).toHaveAccessibleName('1학년, 학년 바꾸기');
   });
 
   test('H2: 6학년 starts and is saved as 6', async ({ page }) => {
     await openSetup(page);
     await completeSetup(page, '별', '6학년');
-    expect(await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null') as unknown, PROFILE_KEY)).toMatchObject({ profile: { grade: 6 } });
+    expect(await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null') as unknown, PROFILE_KEY)).toMatchObject({ v: 3, profile: { ageBand: 'elem-6' } });
     await expect(page.locator('html')).toHaveAttribute('data-grade', '5-6');
     await expect(page.getByTestId('grade-chip')).toHaveAccessibleName('6학년, 학년 바꾸기');
   });
@@ -269,7 +269,7 @@ test.describe('profile saved by the older app (storage v1)', () => {
   const progress = JSON.stringify({ v: 1, stars: 42, attendance: { lastDay: '2026-11-21', streak: 4, best: 6 }, words: {}, days: {}, stickers: { 'first-star': '2026-11-20' } });
 
   for (const [band, grade, theme] of [['1-2', 2, '1-2'], ['3-4', 4, '3-4'], ['5-6', 6, '5-6']] as const) {
-    test(`band ${band} opens straight home as grade ${String(grade)}, keeps the data and rewrites as v2`, async ({ page }) => {
+    test(`band ${band} opens straight home as grade ${String(grade)}, keeps the data and rewrites as v3 (v1 -> v2 -> v3)`, async ({ page }) => {
       const v1 = profileJsonV1(band);
       await seed(page, { [PROFILE_KEY]: v1, [PROGRESS_KEY]: progress });
       await page.goto('/');
@@ -280,7 +280,7 @@ test.describe('profile saved by the older app (storage v1)', () => {
         ([k, b, p]) => ({ profile: localStorage.getItem(k), backup: localStorage.getItem(b), progress: localStorage.getItem(p) }),
         [PROFILE_KEY, `hanpan:backup:migrated:${PROFILE_KEY}`, PROGRESS_KEY] as const,
       );
-      expect(JSON.parse(saved.profile ?? 'null')).toMatchObject({ v: 2, profile: { grade, confirmGrade: true } });
+      expect(JSON.parse(saved.profile ?? 'null')).toMatchObject({ v: 3, profile: { ageBand: `elem-${String(grade)}`, confirmGrade: true } });
       expect(saved.backup).toBe(v1);
       // The home visit also grants the decor items 42 stars qualify for (retroactive grant, ADR 0014); the rest of the record is kept as it was.
       const { items, unseenItems, ...rest } = JSON.parse(saved.progress ?? 'null') as Record<string, unknown>;

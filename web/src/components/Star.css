@@ -9,13 +9,13 @@
 }
 
 .star-icon--filled path {
-  fill: var(--color-sun);
-  stroke: var(--color-sun-edge);
+  fill: var(--color-butter);
+  stroke: var(--color-ink);
 }
 
 .star-icon--empty path {
-  fill: var(--color-sun-tint);
-  stroke: var(--color-sun-edge);
+  fill: var(--color-butter-tint);
+  stroke: var(--color-ink);
   stroke-dasharray: 2 2;
 }
 
@@ -31,7 +31,7 @@
   gap: var(--space-2);
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-button);
-  background: var(--color-sun-tint);
+  background: var(--color-butter-tint);
   font-family: var(--font-display);
   font-size: var(--text-lg);
 }

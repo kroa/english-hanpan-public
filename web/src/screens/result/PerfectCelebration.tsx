@@ -40,8 +40,8 @@ export function PerfectCelebration({ band, total, onDone }: PerfectCelebrationPr
   useEffect(() => {
     done.current = onDone;
   }, [onDone]);
-  // Confetti in mint, coral and white only (the page's own palette keeps it calm).
-  const confetti = useMemo(() => makeConfetti(CONFETTI_COUNT[band], Math.random, 150, ['mint', 'coral']), [band]);
+  // Confetti in sky, blush and white only (the page's own palette keeps it calm).
+  const confetti = useMemo(() => makeConfetti(CONFETTI_COUNT[band], Math.random, 150, ['sky', 'blush']), [band]);
 
   // The cleanup keeps StrictMode from playing the sound twice.
   useEffect(() => {

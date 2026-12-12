@@ -10,13 +10,13 @@
 }
 
 .chip--known {
-  border: 1.5px solid var(--color-mint-edge);
-  background: var(--color-mint-tint);
+  border: 1.5px solid var(--color-ink);
+  background: var(--color-sky-tint);
 }
 
 .chip--review {
-  border: 1.5px solid var(--color-coral);
-  background: var(--color-coral-tint);
+  border: 1.5px solid var(--color-blush);
+  background: var(--color-blush-tint);
 }
 
 .chip-emoji {

@@ -1,4 +1,4 @@
-/* Sticker book (docs/design/sticker-screens.md 3절). Points: sun (stickers, dot) + mint (progress). transform/opacity only. */
+/* Sticker book (docs/design/sticker-screens.md 3절). Points: sun (stickers, dot) + sky (progress). transform/opacity only. */
 .book {
   max-width: 560px;
   margin: 0 auto;
@@ -84,13 +84,13 @@
   position: absolute;
   inset: 0;
   border-radius: var(--radius-button);
-  background: var(--color-mint);
+  background: var(--color-sky);
   transform-origin: left center;
 }
 
 .book-progress-trophy {
   display: inline-flex;
-  color: var(--color-sun-edge);
+  color: var(--color-ink);
 }
 
 .book-complete {
@@ -174,7 +174,7 @@
   height: var(--sticker-dot-size);
   border: 1.5px solid var(--color-surface);
   border-radius: var(--radius-button);
-  background: var(--color-sun);
+  background: var(--color-butter);
 }
 
 .book-dot-sparkle {
@@ -185,7 +185,7 @@
   width: 12px;
   height: 12px;
   margin-left: -6px;
-  color: var(--color-sun-edge);
+  color: var(--color-ink);
 }
 .book-dot-sparkle .icon {
   width: 12px;
@@ -395,5 +395,10 @@
 }
 .book-tab[aria-selected='true'] {
   border: var(--border-card-strong);
-  background: var(--color-mint-tint);
+  background: var(--color-sky-tint);
+}
+
+/* 도감은 스티커 원이 줄지어 있어 배경 도형이 겹쳐 보인다: 도형을 숨긴다 */
+body:has(.book) .shapes {
+  display: none;
 }

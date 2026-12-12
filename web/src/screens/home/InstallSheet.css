@@ -68,7 +68,7 @@
   width: 32px;
   height: 32px;
   border-radius: var(--radius-button);
-  background: var(--color-mint);
+  background: var(--color-sky);
   color: var(--color-ink);
   font-family: var(--font-display);
 }

@@ -28,18 +28,20 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Primary: mint face + solid 5px edge below. Press sinks by --button-press-y. */
+/* Primary: peach face + ink 2px border + solid ink depth below (flat ink button for grades 5-6). Press sinks by --button-press-y. */
 .btn--primary {
-  --btn-face: var(--color-mint);
-  box-shadow: 0 var(--button-depth) 0 var(--color-mint-edge);
+  --btn-face: var(--btn-primary-face);
+  color: var(--btn-primary-ink);
+  border: var(--btn-primary-border);
+  box-shadow: 0 var(--button-depth) 0 var(--color-ink);
 }
 
 .btn--secondary {
-  border: var(--border-card);
+  border: 2px solid var(--color-ink);
 }
 
-.btn--coral {
-  --btn-face: var(--color-coral);
+.btn--blush {
+  --btn-face: var(--color-blush);
 }
 
 .btn--text {
@@ -67,13 +69,13 @@
 .btn--primary:not(:disabled)[data-pressed='true'],
 .btn--primary:not(:disabled):active {
   transform: translateY(var(--button-press-y)) scale(var(--press-scale));
-  box-shadow: 0 var(--button-depth-pressed) 0 var(--color-mint-edge);
+  box-shadow: 0 var(--button-depth-pressed) 0 var(--color-ink);
 }
 
 .btn:disabled {
   --btn-face: var(--color-disabled);
   color: var(--color-disabled-ink);
-  border: 0;
+  border: 2px solid transparent;
   box-shadow: var(--shadow-card);
   text-decoration: none;
   cursor: not-allowed;

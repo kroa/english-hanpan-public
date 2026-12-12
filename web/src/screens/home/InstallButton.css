@@ -14,7 +14,7 @@
   min-width: var(--touch-min);
   min-height: var(--touch-min);
   padding: 0 var(--space-5);
-  border: var(--border-card);
+  border: 2px solid var(--color-ink); /* 스칸디: 보조 버튼은 ink 2px */
   border-radius: var(--radius-button);
   background: var(--color-surface);
   color: var(--color-ink-soft);

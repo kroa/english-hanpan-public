@@ -38,7 +38,7 @@
   margin: 0;
   padding: var(--space-3);
   border-radius: var(--radius-chip);
-  background: var(--color-mint-tint);
+  background: var(--color-sky-tint);
   color: var(--color-ink);
   line-height: 1.45;
   word-break: keep-all;

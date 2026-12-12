@@ -9,17 +9,17 @@
   will-change: transform, opacity;
 }
 
-.confetti-piece--coral {
-  background: var(--color-coral);
+.confetti-piece--blush {
+  background: var(--color-blush);
 }
-.confetti-piece--mint {
-  background: var(--color-mint);
+.confetti-piece--sky {
+  background: var(--color-sky);
 }
-.confetti-piece--sun {
-  background: var(--color-sun);
+.confetti-piece--butter {
+  background: var(--color-butter);
 }
-.confetti-piece--lavender {
-  background: var(--color-lavender);
+.confetti-piece--peach {
+  background: var(--color-peach);
 }
 
 .confetti-burst {

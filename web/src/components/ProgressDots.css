@@ -25,13 +25,13 @@
 }
 
 .progress-dot--correct {
-  border: 2px solid var(--color-sun-edge);
-  background: var(--color-sun);
+  border: 2px solid var(--color-ink);
+  background: var(--color-butter);
 }
 
 .progress-dot--revealed {
-  border: 2px solid var(--color-mint-edge);
-  background: var(--color-mint);
+  border: 2px solid var(--color-ink);
+  background: var(--color-sky);
 }
 
 .progress-dot[data-landed='true'] {

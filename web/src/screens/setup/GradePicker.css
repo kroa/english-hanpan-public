@@ -34,7 +34,7 @@
 
 .grade-option[aria-checked='true'] {
   border: 2px solid var(--color-ink);
-  background: var(--color-mint-tint);
+  background: var(--color-sky-tint);
 }
 
 .grade-option-check {

@@ -50,7 +50,7 @@ export function PastBubble({ en, ko }: { en: string; ko: string | null }) {
   );
 }
 
-/** The child's line: coral bubble on the right. */
+/** The child's line: blush bubble on the right. */
 export function KidBubble({ en, ko, testId }: { en: string; ko: string | null; testId?: string }) {
   return (
     <p className="talk-kid-bubble" data-testid={testId}>

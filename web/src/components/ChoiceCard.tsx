@@ -6,8 +6,8 @@ import { Icon } from './Icon';
 import './ChoiceCard.css';
 
 /**
- * idle: tappable. correct: mint + check. wrong: lavender, dimmed picture, no longer tappable.
- * reveal: mint + bulb (a hint, not a win). faded: another card won this turn, picture steps back.
+ * idle: tappable. correct: sky + check. wrong: blush, dimmed picture, no longer tappable.
+ * reveal: sky + bulb (a hint, not a win). faded: another card won this turn, picture steps back.
  */
 export type ChoiceState = 'idle' | 'correct' | 'wrong' | 'reveal' | 'faded';
 

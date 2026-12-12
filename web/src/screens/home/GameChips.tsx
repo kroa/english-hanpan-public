@@ -7,8 +7,8 @@ import './GameChips.css';
 
 const ICON: Readonly<Record<GameId, IconName>> = { listen: 'game-pick', spelling: 'game-spell', dictation: 'game-dictation' };
 
-/** Icon box colours in order (mint, coral, sun): the game's position decides, so a new game gets the next colour. */
-const TONES = ['mint', 'coral', 'sun'] as const;
+/** Icon box colours in order (sky, blush, butter): the game's position decides, so a new game gets the next colour. */
+const TONES = ['sky', 'blush', 'butter'] as const;
 
 /** Chip names by grade group (spelling-dictation.md 1절): 1~2학년 shortest. */
 const GAME_NAMES: Readonly<Record<GradeBand, Readonly<Record<GameId, string>>>> = {

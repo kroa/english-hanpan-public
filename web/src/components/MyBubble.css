@@ -4,9 +4,9 @@
   max-width: 80%;
   margin: 0 0 0 auto;
   padding: var(--space-2) var(--space-4);
-  border: 1.5px solid var(--color-mint-edge);
+  border: 1.5px solid var(--color-ink);
   border-radius: var(--radius-chip);
-  background: var(--color-mint-tint);
+  background: var(--color-sky-tint);
   color: var(--color-ink);
 }
 

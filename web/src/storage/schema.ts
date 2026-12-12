@@ -2,6 +2,7 @@
 import type { Usage } from '../lib/access/dailyPlays';
 import { gradeFromLegacyBand, isGrade } from '../lib/grade';
 import { isDictMode, type DayStat, type GameDayStat, type Progress, type TalkStat, type WordStat } from '../lib/learning';
+import { bandOfGrade, gradeOfBand, parseAgeBand } from '../lib/ageBand';
 import type { Profile } from '../lib/profile';
 import { checkNickname } from '../lib/profile';
 import { UNSEEN_MAX } from '../lib/stickers';
@@ -18,7 +19,7 @@ import { GRID_CAP, GRID_VERSION, isValidCell, type GridCell, type RoomGrid, type
 import { SEASON_DAYS_MAX, type SeasonCount } from '../lib/season';
 
 export const PROFILE_KEY = 'hanpan:v1:profile';
-export const PROFILE_VERSION = 2;
+export const PROFILE_VERSION = 3;
 /** Copy of a corrupt value (inspection only, one per key). */
 export const backupKey = (key: string) => `hanpan:backup:${key}`;
 /**
@@ -49,15 +50,17 @@ const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'obj
 
 function parseProfileFields(raw: unknown): Profile | null {
   if (!isRecord(raw)) return null;
-  const { id, nickname, grade, createdAt, confirmGrade } = raw;
+  const { id, nickname, ageBand: storedBand, grade, createdAt, confirmGrade } = raw;
   if (typeof id !== 'string' || id.length === 0 || id.length > 64) return null;
   if (typeof nickname !== 'string') return null;
   const check = checkNickname(nickname);
   if (!check.ok || check.value !== nickname) return null;
-  if (!isGrade(grade)) return null;
   if (typeof createdAt !== 'string' || createdAt.length > CREATED_AT_MAX_CHARS || Number.isNaN(Date.parse(createdAt))) return null;
   if (confirmGrade !== undefined && confirmGrade !== true) return null;
-  return { id, nickname, grade, createdAt, ...(confirmGrade === true ? { confirmGrade } : {}) };
+  // The band is the only stored truth; `grade` is derived. A damaged band falls back to elementary (a stray old grade
+  // is used if valid, otherwise the default grade), never to a higher band.
+  const ageBand = parseAgeBand(storedBand, grade);
+  return { id, nickname, grade: gradeOfBand(ageBand), ageBand, createdAt, ...(confirmGrade === true ? { confirmGrade } : {}) };
 }
 
 /**
@@ -85,11 +88,26 @@ export function migrate1to2(raw: unknown): unknown {
   return { ...raw, grade: gradeFromLegacyBand(raw.grade), confirmGrade: true };
 }
 
+/** v2 -> v3: the stored grade becomes `elem-<grade>` and is no longer stored itself (everyone so far is elementary). */
+export function migrate2to3(raw: unknown): unknown {
+  if (!isRecord(raw)) return raw;
+  if (!isGrade(raw.grade)) return null; // a damaged v2 record stays corrupt (unchanged behaviour)
+  const { grade, ...rest } = raw;
+  return { ...rest, ageBand: bandOfGrade(grade) };
+}
+
 /**
  * The migration backup of an old (v1) profile: only the four validated fields, never the raw string, so extra or
  * oversized fields in a damaged or tampered value cannot be copied into a second key. null when it would exceed the cap.
  */
-export function buildMigrationBackup(old: unknown, profile: Profile): string | null {
+export function buildMigrationBackup(old: unknown, profile: Profile, fromVersion: 1 | 2 = 1): string | null {
+  if (fromVersion === 2) {
+    const text = JSON.stringify({
+      v: 2,
+      profile: { id: profile.id, nickname: profile.nickname, grade: isRecord(old) && isGrade(old.grade) ? old.grade : null, createdAt: profile.createdAt },
+    });
+    return text.length <= MIGRATION_BACKUP_MAX_CHARS ? text : null;
+  }
   const band = isRecord(old) && typeof old.grade === 'string' && ['1-2', '3-4', '5-6'].includes(old.grade) ? old.grade : null;
   const text = JSON.stringify({
     v: 1,
@@ -103,18 +121,21 @@ export function parseProfile(raw: string | null): ParseResult<ParsedProfile> {
   const envelope = readEnvelope(raw, PROFILE_VERSION);
   if (!envelope.ok) return envelope;
   const json = envelope.value;
-  const migrated = json.v === 1;
-  const profile = parseProfileFields(migrated ? migrate1to2(json.profile) : json.profile);
+  const from = json.v as number;
+  const migrated = from < PROFILE_VERSION;
+  let fields: unknown = json.profile;
+  if (from === 1) fields = migrate1to2(fields);
+  if (migrated) fields = migrate2to3(fields);
+  const profile = parseProfileFields(fields);
   if (!profile) return { ok: false, reason: 'corrupt' };
-  return {
-    ok: true,
-    value: { v: PROFILE_VERSION, profile, migrated, backup: migrated ? buildMigrationBackup(json.profile, profile) : null },
-  };
+  const backup = !migrated ? null : from === 1 ? buildMigrationBackup(json.profile, profile, 1) : buildMigrationBackup(json.profile, profile, 2);
+  return { ok: true, value: { v: PROFILE_VERSION, profile, migrated, backup } };
 }
 
 export function serializeProfile(profile: Profile): string {
-  const data: ProfileData = { v: PROFILE_VERSION, profile };
-  return JSON.stringify(data);
+  // `grade` is derived and never written (ADR 0019 1절); only these keys are stored.
+  const { id, nickname, ageBand, createdAt, confirmGrade } = profile;
+  return JSON.stringify({ v: PROFILE_VERSION, profile: { id, nickname, ageBand, createdAt, ...(confirmGrade === true ? { confirmGrade } : {}) } });
 }
 
 /* ---------- progress: hanpan:v1:progress:<profileId> ---------- */

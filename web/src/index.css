@@ -48,3 +48,14 @@ body {
   line-height: 1.1;
   letter-spacing: -0.01em;
 }
+
+/* 5~6학년: 제목·버튼 글꼴은 Pretendard 800 (스칸디 초등, docs/design/scandi-elementary.md 2절) */
+[data-grade='5-6'] {
+  --font-display: var(--font-title);
+}
+
+[data-grade='5-6'] :is(h1, h2, h3, .btn, .info-card-value) {
+  font-weight: 800;
+  letter-spacing: 0;
+  word-spacing: normal;
+}

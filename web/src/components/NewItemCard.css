@@ -32,7 +32,7 @@
   display: grid;
   place-items: center;
   width: 100%;
-  background: var(--color-mint-tint);
+  background: var(--color-sky-tint);
   border-radius: var(--radius-card);
   padding: var(--space-3) 0;
 }

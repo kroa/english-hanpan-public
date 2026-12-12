@@ -382,7 +382,7 @@ test.describe('denied', () => {
       await expect(page.getByTestId('voice-record')).toHaveCount(0);
       await expect(area(page)).toHaveAttribute('data-state', 'unavailable');
       const colour = await line.evaluate((el) => getComputedStyle(el).color);
-      expect(colour).toBe('rgb(75, 69, 96)'); // ink-soft, no warning colour
+      expect(colour).toBe('rgb(90, 101, 115)'); // ink-soft, no warning colour
       await expectTouchTargets(page);
       await expectNoSeriousA11yViolations(page);
       for (let i = 0; i < 3; i++) {

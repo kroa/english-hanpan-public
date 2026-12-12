@@ -46,7 +46,7 @@ export const LINE_HEIGHT: Readonly<Record<NotebookSize, { readonly boxed: number
  */
 export const WIDE_TALL_PLAIN = 240;
 
-/** The four rules of a set, as a share of its height: top, dotted middle, coral base line, bottom. */
+/** The four rules of a set, as a share of its height: top, dotted middle, blush base line, bottom. */
 export const RULES = { top: 0.12, mid: 0.38, base: 0.64, bottom: 0.9 } as const;
 /** One letter cell = this share of the set height (mockup `metrics`: H x 0.288). */
 export const LETTER_CELL = 0.288;

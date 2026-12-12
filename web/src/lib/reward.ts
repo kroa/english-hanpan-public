@@ -3,7 +3,7 @@
 /** Must match --dur-reward in tokens.css. Spec: auto close within 2 seconds. */
 export const REWARD_AUTO_CLOSE_MS = 1600;
 export const CONFETTI_MAX = 12;
-export const CONFETTI_COLORS = ['coral', 'mint', 'sun', 'lavender'] as const;
+export const CONFETTI_COLORS = ['blush', 'sky', 'butter', 'peach'] as const;
 export type ConfettiColor = (typeof CONFETTI_COLORS)[number];
 
 export interface ConfettiPiece {
@@ -40,7 +40,7 @@ export function makeConfetti(
       dy: Math.round(Math.sin(angle) * dist),
       rotate: Math.round((random() - 0.5) * 540),
       delay: Math.round(random() * 80) / 1000,
-      color: colors[i % colors.length] ?? 'coral',
+      color: colors[i % colors.length] ?? 'blush',
     });
   }
   return pieces;

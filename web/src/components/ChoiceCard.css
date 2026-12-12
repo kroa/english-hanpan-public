@@ -42,13 +42,13 @@
 
 .choice--correct,
 .choice--reveal {
-  border: 2px solid var(--color-mint-edge);
-  background: var(--color-mint-tint);
+  border: 2px solid var(--color-ink);
+  background: var(--color-sky-tint);
 }
 
 .choice--wrong {
-  border: 2px solid var(--color-lavender-edge);
-  background: var(--color-lavender-tint);
+  border: 2px solid var(--color-ink);
+  background: var(--color-blush-tint);
   cursor: default;
 }
 
@@ -74,11 +74,11 @@
 }
 
 .choice-mark--check {
-  background: var(--color-mint);
+  background: var(--color-sky);
 }
 
 .choice-mark--hint {
-  background: var(--color-sun);
+  background: var(--color-butter);
   animation-delay: 400ms;
 }
 

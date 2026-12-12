@@ -8,7 +8,7 @@ import { Button } from './Button';
 afterEach(cleanup);
 
 describe('Button', () => {
-  it('defaults to the primary (mint, edged) variant and plays a tap', () => {
+  it('defaults to the primary (sky, edged) variant and plays a tap', () => {
     const onClick = vi.fn();
     const { play } = renderWithSound(<Button onClick={onClick}>시작하기</Button>);
     const button = screen.getByRole('button', { name: '시작하기' });
@@ -19,7 +19,7 @@ describe('Button', () => {
     expect(play).toHaveBeenCalledWith('tap');
   });
 
-  it.each(['secondary', 'coral', 'text'] as const)('renders the flat %s variant', (variant) => {
+  it.each(['secondary', 'blush', 'text'] as const)('renders the flat %s variant', (variant) => {
     renderWithSound(<Button variant={variant}>보조</Button>);
     expect(screen.getByRole('button').classList.contains(`btn--${variant}`)).toBe(true);
     expect(screen.getByRole('button').classList.contains('btn--primary')).toBe(false);

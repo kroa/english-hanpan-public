@@ -46,8 +46,8 @@
   height: 28px;
   padding: 0 10px;
   border-radius: var(--radius-button);
-  background: var(--color-mint-tint);
-  color: var(--color-mint-text);
+  background: var(--color-sky-tint);
+  color: var(--color-sky-text);
   font-size: 14px;
   font-weight: var(--font-weight-strong);
 }

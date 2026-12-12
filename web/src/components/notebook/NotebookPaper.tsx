@@ -7,7 +7,7 @@ export type AnswerStyle = 'print' | 'dash' | 'faint' | 'overlay';
 export interface PaperAnswer {
   readonly letters: readonly PlacedLetter[];
   readonly style: AnswerStyle;
-  /** Grade 6: the capital and the end mark get a coral box (dictation-game.md 6-1). */
+  /** Grade 6: the capital and the end mark get a blush box (dictation-game.md 6-1). */
   readonly emphasize?: boolean;
 }
 

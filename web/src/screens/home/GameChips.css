@@ -44,7 +44,7 @@
 
 .game-chip[data-on='true'] .game-chip-face {
   border-color: var(--color-ink);
-  background: var(--color-mint-tint);
+  background: var(--color-sky-tint);
 }
 
 .game-chip-icon {
@@ -53,8 +53,8 @@
   width: 64px;
   height: 64px;
   border-radius: var(--radius-icon);
-  background: var(--color-mint-tint);
-  color: var(--color-mint-text);
+  background: var(--color-sky-tint);
+  color: var(--color-sky-text);
 }
 
 .game-chips[data-count='2'] .game-chip-icon {
@@ -62,13 +62,13 @@
   height: 76px;
 }
 
-.game-chip-icon[data-tone='coral'] {
-  background: var(--color-coral-tint);
-  color: var(--color-coral-edge);
+.game-chip-icon[data-tone='blush'] {
+  background: var(--color-blush-tint);
+  color: var(--color-ink);
 }
 
-.game-chip-icon[data-tone='sun'] {
-  background: var(--color-sun-tint);
+.game-chip-icon[data-tone='butter'] {
+  background: var(--color-butter-tint);
   color: var(--color-ink);
 }
 
@@ -87,6 +87,7 @@
 .game-chips[data-band='5-6'][data-count='2'] .game-chip-face {
   min-height: 104px;
   gap: 6px;
+  border-bottom-width: 2px; /* 5~6학년: 평면, 깊이 없음 */
   border-radius: var(--radius-chip);
 }
 
@@ -113,7 +114,7 @@
   height: 28px;
   border: 2px solid var(--color-ink);
   border-radius: var(--radius-button);
-  background: var(--color-mint);
+  background: var(--color-sky);
   color: var(--color-ink);
 }
 

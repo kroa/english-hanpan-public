@@ -150,7 +150,7 @@ test.describe('in a round (seeded profile)', () => {
     await expect(listen(page)).toHaveAttribute('data-phase', 'asking');
     await expect(page.locator('[data-state="wrong"]')).toHaveCount(1);
 
-    // C4: right after a retry → check + mint, then the next question
+    // C4: right after a retry → check + sky, then the next question
     const right = await answerCard(page);
     await right.click();
     await expect(right).toHaveAttribute('data-state', 'correct');

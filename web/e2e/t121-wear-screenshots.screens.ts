@@ -40,7 +40,7 @@ test('wear fit sheet: 6 faces x 3 outfits', async ({ page }) => {
   ).join('');
   await page.setViewportSize({ width: 1200, height: 640 });
   await page.setContent(
-    `<style>${css}body{margin:0;background:#d7f6ec}.row{display:flex}.mascot{width:200px;height:200px}</style>${rows}`,
+    `<style>${css}body{margin:0;background:#e3eef6}.row{display:flex}.mascot{width:200px;height:200px}</style>${rows}`,
   );
   await expect(page.locator('.mascot')).toHaveCount(18);
   await page.screenshot({ path: `${out}/wear-fit-expressions.png`, animations: 'disabled' });

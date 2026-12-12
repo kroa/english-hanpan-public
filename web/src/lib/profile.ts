@@ -1,10 +1,14 @@
-/** The single child profile: nickname + grade only. Pure. */
+/** The single child profile: nickname + age band only. Pure. */
+import { bandOfGrade, gradeOfBand, type AgeBand } from './ageBand';
 import type { Grade } from './grade';
 
 export interface Profile {
   readonly id: string;
   readonly nickname: string;
+  /** Derived from `ageBand` (never stored): elem-N -> N, other bands -> 6. */
   readonly grade: Grade;
+  /** The one stored value (ADR 0019). Never sent to a server. */
+  readonly ageBand: AgeBand;
   /** ISO 8601 timestamp. */
   readonly createdAt: string;
   /** Present only after a storage migration set the grade and the child has not answered "is this your grade?" yet. */
@@ -43,13 +47,22 @@ export function createProfile(input: {
 }): Profile | null {
   const check = checkNickname(input.nickname);
   if (!check.ok) return null;
-  return { id: input.id, nickname: check.value, grade: input.grade, createdAt: input.now.toISOString() };
+  return { id: input.id, nickname: check.value, grade: input.grade, ageBand: bandOfGrade(input.grade), createdAt: input.now.toISOString() };
 }
 
 /** Changes the grade and clears the one-time confirmation. Same grade: only clears the confirmation. */
 export function changeGrade(profile: Profile, grade: Grade): Profile {
   const { id, nickname, createdAt } = profile;
-  return { id, nickname, grade, createdAt };
+  return { id, nickname, grade, ageBand: bandOfGrade(grade), createdAt };
+}
+
+/**
+ * Changes the age band; the grade follows (`gradeOfBand`). Stars, stickers and items live in progress and are untouched.
+ * The caller checks `canChangeAgeBand` first (the parent screen unlock).
+ */
+export function changeAgeBand(profile: Profile, ageBand: AgeBand): Profile {
+  const { id, nickname, createdAt } = profile;
+  return { id, nickname, grade: gradeOfBand(ageBand), ageBand, createdAt };
 }
 
 /**

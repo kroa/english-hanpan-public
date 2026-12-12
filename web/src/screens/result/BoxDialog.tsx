@@ -253,7 +253,7 @@ export function BoxDialog({ band, count, kinds, onOpen, onClose, onBook, onWear,
                   >
                     <StickerArt def={sticker} band={band} owned />
                     <span className="box-confetti">
-                      <ConfettiBurst count={8} radius={110} palette={['mint', 'sun']} max={8} />
+                      <ConfettiBurst count={8} radius={110} palette={['sky', 'butter']} max={8} />
                     </span>
                   </motion.span>
                   <h2 id={titleId} className="box-title">
