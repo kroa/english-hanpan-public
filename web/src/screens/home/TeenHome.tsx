@@ -126,7 +126,7 @@ export function TeenHome({ profile }: { profile: Profile }) {
           <p className="teen-big" data-testid="teen-review">
             {review}
           </p>
-          <p className="teen-sub">{review > 0 ? '단원에서 틀린 단어예요' : '아직 없어요'}</p>
+          <p className="teen-sub">{review > 0 ? '틀린 단어예요' : '아직 없어요'}</p>
           {review > 0 ? (
             <Button
               variant="secondary"

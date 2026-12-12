@@ -135,6 +135,11 @@
   font-size: var(--text-xs);
 }
 
+.teen-review .btn {
+  width: 100%;
+  margin-top: var(--space-3);
+}
+
 .teen-note {
   margin-bottom: var(--space-3);
   color: var(--t-mute);
@@ -181,7 +186,8 @@
   border-style: dashed;
 }
 
-.teen-continue-btn.btn {
+.teen-continue-btn.btn,
+.teen-course-link .btn {
   width: 100%;
   min-height: 64px;
 }
