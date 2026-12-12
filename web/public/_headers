@@ -1,7 +1,0 @@
-# Workers Static Assets response headers (보안 정책, ADR 0011 10절, T98).
-# Applies to every static file and to the SPA fallback (index.html). /api/* is answered by the Worker itself.
-# Microphone only for this origin (따라 말하기 녹음); no camera, no location.
-# blob: is allowed for media only (my-voice playback); everything else stays same-origin.
-/*
-  Permissions-Policy: microphone=(self), camera=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self'; connect-src 'self'; media-src 'self' blob:; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
