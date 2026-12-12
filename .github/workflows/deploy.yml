@@ -57,7 +57,7 @@ jobs:
             echo "::notice::Cloudflare secrets are not available; skipping PR preview."
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.secrets.outputs.available == 'true'
         with:
           persist-credentials: false
