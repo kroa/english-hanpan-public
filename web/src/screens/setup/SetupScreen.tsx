@@ -3,7 +3,7 @@ import { useEffect, useId, useRef, useState, type SyntheticEvent } from 'react';
 import { Button } from '../../components/Button';
 import { ConfettiBurst } from '../../components/ConfettiBurst';
 import { Mascot } from '../../components/Mascot';
-import { gradeToBand, type Grade } from '../../lib/grade';
+import { DEFAULT_GRADE, gradeToBand, type Grade } from '../../lib/grade';
 import {
   BOUNCE_TIMING,
   RISE_IN,
@@ -24,6 +24,7 @@ import {
   setupProblems,
   SETUP_PROBLEM_TEXT,
   type Profile,
+  type SetupProblem,
 } from '../../lib/profile';
 import { useSound } from '../../sound/soundContext';
 import { browserPinCrypto, createPinRecord } from '../../lib/parentPin';
@@ -31,8 +32,17 @@ import { kstDay } from '../../lib/time';
 import { useAppStore } from '../dataContext';
 import { PinSetup } from '../parent/PinSetup';
 import { useProfile } from '../profileContext';
+import type { BandChoice } from '../../lib/bandChoice';
+import { BandPicker } from './BandPicker';
 import { GradePicker } from './GradePicker';
 import './SetupScreen.css';
+
+/** Why "시작하기" is off, in plain words (wide screens). Worded differently from the reasons shown after a tap. */
+const START_HINT: Readonly<Record<SetupProblem, string>> = {
+  nickname_empty: '별명을 적어 주세요',
+  nickname_too_long: '별명을 8글자 이하로 해 주세요',
+  grade_missing: '학년을 골라 주세요',
+};
 
 /** Hard cap on typing so the field stays sane; 9+ characters are still shown and explained (A3). */
 const INPUT_CAP = 20;
@@ -51,6 +61,8 @@ export function SetupScreen({ onGradePreview }: { onGradePreview: (grade: Grade)
   const reduceMotion = useReducedMotion() ?? false;
   const [nickname, setNickname] = useState('');
   const [grade, setGrade] = useState<Grade | null>(null);
+  /** 나이대 one-button choice; elementary (grades 1~6) is the default, the others skip the grade buttons. */
+  const [choice, setChoice] = useState<BandChoice>('elem');
   const [touched, setTouched] = useState(false);
   const [attempted, setAttempted] = useState(false);
   const [welcome, setWelcome] = useState<Profile | null>(null);
@@ -60,10 +72,13 @@ export function SetupScreen({ onGradePreview }: { onGradePreview: (grade: Grade)
   const [pinError, setPinError] = useState<string | null>(null);
   const [cardScope, animateCard] = useAnimate<HTMLDivElement>();
   const [mascotScope, animateMascot] = useAnimate<HTMLDivElement>();
-  const ids = { nickname: useId(), hint: useId(), problems: useId(), gradeLabel: useId() };
+  const ids = { nickname: useId(), hint: useId(), problems: useId(), gradeLabel: useId(), bandLabel: useId(), startHint: useId() };
   const typedOnce = useRef(false);
 
-  const problems = setupProblems(nickname, grade);
+  const elementary = choice === 'elem';
+  // Middle, high and adult have no grade buttons: the grade is the upper limit (6) that the elementary tables read.
+  const effectiveGrade: Grade | null = elementary ? grade : 6;
+  const problems = setupProblems(nickname, effectiveGrade);
   const ready = problems.length === 0;
   const visible = problems.filter((p) =>
     p === 'nickname_too_long' ? true : p === 'nickname_empty' ? touched || attempted : attempted,
@@ -89,14 +104,14 @@ export function SetupScreen({ onGradePreview }: { onGradePreview: (grade: Grade)
 
   const submit = () => {
     if (welcome) return;
-    if (!ready || grade === null) {
+    if (!ready || effectiveGrade === null) {
       setAttempted(true);
       if (!reduceMotion) {
         void animateCard(cardScope.current, { x: SETUP_SHAKE_X }, SETUP_SHAKE_TIMING);
       }
       return;
     }
-    const profile = createProfile({ nickname, grade, now: new Date(), id: newId() });
+    const profile = createProfile({ nickname, grade: effectiveGrade, now: new Date(), id: newId(), ...(elementary ? {} : { ageBand: choice }) });
     if (!profile) return;
     // Without Web Crypto (not a secure page) no password can be made; the parent corner explains that when it is opened.
     if (browserPinCrypto()) {
@@ -147,8 +162,8 @@ export function SetupScreen({ onGradePreview }: { onGradePreview: (grade: Grade)
         >
           {/* Keyed by mood group: the fixed-size box swaps size instantly, the pop is transform-only (1<->2: no change). */}
           <motion.div
-            key={grade === null ? 'none' : gradeToBand(grade)}
-            initial={grade && !reduceMotion ? { scale: 0.85 } : false}
+            key={effectiveGrade === null ? 'none' : gradeToBand(effectiveGrade)}
+            initial={effectiveGrade && !reduceMotion ? { scale: 0.85 } : false}
             animate={{ scale: 1 }}
             transition={BOUNCE_TIMING}
           >
@@ -213,18 +228,34 @@ export function SetupScreen({ onGradePreview }: { onGradePreview: (grade: Grade)
               진짜 이름 말고 별명으로 해요
             </p>
 
-            <p id={ids.gradeLabel} className="setup-label setup-label--grade">
-              몇 학년이야?
+            <p id={ids.bandLabel} className="setup-label setup-label--grade">
+              나이대
             </p>
-            <GradePicker
-              value={grade}
-              labelledBy={ids.gradeLabel}
-              describedBy={ids.problems}
-              onChange={(g) => {
-                setGrade(g);
-                onGradePreview(g);
+            <BandPicker
+              value={choice}
+              labelledBy={ids.bandLabel}
+              onChange={(next) => {
+                setChoice(next);
+                onGradePreview(next === 'elem' ? (grade ?? DEFAULT_GRADE) : 6);
               }}
             />
+
+            {elementary ? (
+              <>
+                <p id={ids.gradeLabel} className="setup-label setup-label--grade">
+                  몇 학년이야?
+                </p>
+                <GradePicker
+                  value={grade}
+                  labelledBy={ids.gradeLabel}
+                  describedBy={ids.problems}
+                  onChange={(g) => {
+                    setGrade(g);
+                    onGradePreview(g);
+                  }}
+                />
+              </>
+            ) : null}
 
             <div id={ids.problems} className="setup-problems" aria-live="polite" data-testid="setup-problems">
               {visible.map((p) => (
@@ -250,6 +281,7 @@ export function SetupScreen({ onGradePreview }: { onGradePreview: (grade: Grade)
             <Button
               className="setup-start-button"
               aria-disabled={!ready || welcome !== null}
+              aria-describedby={ready ? undefined : ids.startHint}
               data-ready={ready ? 'true' : 'false'}
               sound={null}
               onClick={submit}
@@ -257,6 +289,10 @@ export function SetupScreen({ onGradePreview }: { onGradePreview: (grade: Grade)
               시작하기!
             </Button>
           </motion.div>
+          {/* Wide screens only (CSS): says why the button is off. Phones show the reasons after a tap, as before. */}
+          <p id={ids.startHint} className="setup-start-hint" data-testid="setup-start-hint">
+            {!ready && problems[0] !== undefined ? START_HINT[problems[0]] : ''}
+          </p>
         </motion.div>
       </form>
 

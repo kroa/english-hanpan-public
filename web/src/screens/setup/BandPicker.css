@@ -1,0 +1,37 @@
+/* 나이대 4버튼: 초등 / 중학 / 고등 / 성인. 높이 56px(터치 최소), 선택은 ink 2px + 스카이 면 */
+.band-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.band-option {
+  min-height: var(--touch-min);
+  padding: 0 var(--space-1);
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-chip);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-base) var(--ease-spring);
+}
+
+.band-option:active {
+  transform: scale(var(--press-scale));
+}
+
+.band-option[aria-pressed='true'] {
+  border: 2px solid var(--color-ink);
+  background: var(--color-sky-tint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band-option:active {
+    transform: none;
+  }
+}

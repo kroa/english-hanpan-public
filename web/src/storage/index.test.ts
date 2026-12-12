@@ -270,3 +270,51 @@ describe('profile v1 -> v2 on device', () => {
     });
   });
 });
+
+describe('age band door (T166b)', () => {
+  const stored = (storage: ReturnType<typeof fakeStorage>) => (JSON.parse(storage.data.get(PROFILE_KEY) ?? 'null') as { profile: { ageBand: string } }).profile.ageBand;
+
+  it('saveProfile refuses a band that needs the parent screen, and nothing is written', () => {
+    const storage = fakeStorage();
+    const store = createAppStore(storage);
+    store.saveProfile(profile);
+    for (const band of ['middle', 'high', 'adult'] as const) {
+      expect(store.saveProfile({ ...profile, ageBand: band, grade: 6 })).toEqual({ ok: false, reason: 'not_allowed' });
+    }
+    expect(stored(storage)).toBe('elem-4');
+    expect(store.loadProfile()?.ageBand).toBe('elem-4');
+  });
+
+  it('saveProfile still allows elementary grade changes and a move back to elementary', () => {
+    const storage = fakeStorage();
+    const store = createAppStore(storage);
+    store.saveProfile(profile);
+    expect(store.saveProfile(changeGrade(profile, 6))).toEqual({ ok: true });
+    expect(stored(storage)).toBe('elem-6');
+  });
+
+  it('changeAgeBand without the unlock is refused; with it only the band changes', () => {
+    const storage = fakeStorage();
+    const store = createAppStore(storage);
+    store.saveProfile(profile);
+    expect(store.changeAgeBand('adult', false)).toEqual({ ok: false, reason: 'not_allowed' });
+    expect(stored(storage)).toBe('elem-4');
+    const done = store.changeAgeBand('adult', true);
+    expect(done).toEqual({ ok: true, profile: { id: 'a1', nickname: '콩이', grade: 6, ageBand: 'adult', createdAt: profile.createdAt } });
+    expect(JSON.parse(storage.data.get(PROFILE_KEY) ?? '')).toEqual({ v: 3, profile: { id: 'a1', nickname: '콩이', ageBand: 'adult', createdAt: profile.createdAt } });
+  });
+
+  it('changeAgeBand with no saved profile is refused', () => {
+    expect(createAppStore(fakeStorage()).changeAgeBand('middle', true)).toEqual({ ok: false, reason: 'not_allowed' });
+  });
+
+  it('once on a higher band, saveProfile may keep it or go back down, but not jump to another locked move', () => {
+    const storage = fakeStorage();
+    const store = createAppStore(storage);
+    store.saveProfile(profile);
+    store.changeAgeBand('middle', true);
+    expect(store.saveProfile({ ...profile, ageBand: 'middle', grade: 6, nickname: '별' })).toEqual({ ok: true });
+    expect(store.saveProfile({ ...profile, ageBand: 'adult', grade: 6 })).toEqual({ ok: false, reason: 'not_allowed' });
+    expect(store.saveProfile(profile)).toEqual({ ok: true });
+  });
+});

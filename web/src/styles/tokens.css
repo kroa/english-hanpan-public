@@ -211,6 +211,20 @@
   --jump-y: -8px;
 }
 
+/* 중·고·성인 테마 (docs/design/scandi-detail.md 2절). 이 범위에서만 유효하다. */
+.theme-teen {
+  --t-bg: #f6efe6;
+  --t-card: #ffffff;
+  --t-ink: #2d3a4a;
+  --t-mute: #5a6573;
+  --t-peach: #f2b8a2;
+  --t-sky: #b9d3e6;
+  --t-butter: #f3d98b;
+  --t-blush: #e8b4bc;
+  --radius-teen-card: 28px;
+  --t-touch: 56px;
+}
+
 /* 연속 출석 학년별 값 (위 학년 블록과 따로 둔다) */
 [data-grade="1-2"] {
   --streak-flame-size: 40px;

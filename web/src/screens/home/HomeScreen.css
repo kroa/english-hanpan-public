@@ -13,6 +13,10 @@
   .home {
     padding-top: var(--space-8);
   }
+  /* The column is centred and the mute button sits at the screen corner above it: icons end at the column edge. */
+  .home-greet {
+    padding-right: 0;
+  }
 }
 
 /* 1~2학년: sky band behind the top of the screen, full width, with two drifting clouds. */

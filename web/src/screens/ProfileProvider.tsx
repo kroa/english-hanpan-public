@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
+import type { AgeBand } from '../lib/ageBand';
 import type { Profile } from '../lib/profile';
 import type { ProfileStore } from '../storage';
 import { ProfileContext, type ProfileContextValue } from './profileContext';
@@ -10,9 +11,18 @@ export function ProfileProvider({ store, children }: { store: ProfileStore; chil
   const enterProfile = useCallback((p: Profile) => {
     setProfile(p);
   }, []);
+  /** Parent screen only: the checked door to another age band. Makes the new profile current when it was saved. */
+  const changeBand = useCallback(
+    (ageBand: AgeBand, parentUnlocked: boolean) => {
+      const result = store.changeAgeBand(ageBand, parentUnlocked);
+      if (result.ok) setProfile(result.profile);
+      return result;
+    },
+    [store],
+  );
   const value = useMemo<ProfileContextValue>(
-    () => ({ profile, persistProfile, enterProfile }),
-    [profile, persistProfile, enterProfile],
+    () => ({ profile, persistProfile, enterProfile, changeBand }),
+    [profile, persistProfile, enterProfile, changeBand],
   );
   return <ProfileContext.Provider value={value}>{children}</ProfileContext.Provider>;
 }
