@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g6-space",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "open",
+      "mongle": { "en": "Three, two, one! Where should our rocket go?", "ko": "셋, 둘, 하나! 우리 로켓은 어디로 갈까?", "wordIds": ["rocket"] },
+      "choices": [
+        {
+          "id": "t1-c1",
+          "line": { "en": "Let's go to the moon.", "ko": "달에 가 보자." },
+          "reply": { "en": "Great! The moon is close to the earth.", "ko": "좋아! 달은 지구와 가까워.", "wordIds": ["earth"] },
+          "next": "t2"
+        },
+        {
+          "id": "t1-c2",
+          "line": { "en": "Let's visit a faraway planet.", "ko": "아주 먼 행성에 가 보자.", "wordIds": ["planet"] },
+          "reply": { "en": "Wow! A new planet is exciting.", "ko": "우와! 새 행성이라니 신나.", "wordIds": ["planet"] },
+          "next": "t2"
+        },
+        {
+          "id": "t1-c3",
+          "line": { "en": "Let's look at the galaxy.", "ko": "은하를 보러 가 보자.", "wordIds": ["galaxy"] },
+          "reply": { "en": "Amazing! A galaxy has billions of stars.", "ko": "놀라워! 은하에는 수십억 개의 별이 있어.", "wordIds": ["galaxy", "star"] },
+          "next": "t2"
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "single",
+      "mongle": { "en": "I want a closer look. What should we use?", "ko": "더 가까이 보고 싶어. 뭘 쓸까?" },
+      "answer": {
+        "id": "t2-a",
+        "line": { "en": "Use the telescope to look far away.", "ko": "망원경으로 멀리 있는 걸 봐.", "wordIds": ["telescope"] },
+        "reply": { "en": "Good idea! Now I can see the stars.", "ko": "좋은 생각이야! 이제 별이 보여.", "wordIds": ["star"] },
+        "next": "t3"
+      },
+      "wrong": [
+        { "id": "t2-w1", "line": { "en": "Use the microscope to look far away.", "ko": "현미경으로 멀리 있는 걸 봐.", "wordIds": ["microscope"] } },
+        { "id": "t2-w2", "line": { "en": "Use the magnet to look far away.", "ko": "자석으로 멀리 있는 걸 봐.", "wordIds": ["magnet"] } }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Oh no, the battery is low. What should we do?", "ko": "이런, 배터리가 부족해. 어떻게 할까?", "wordIds": ["battery"] },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "Let's charge it with sunlight.", "ko": "햇빛으로 충전하자." },
+        "reply": { "en": "Smart! Solar power is clean and free.", "ko": "똑똑하다! 태양광은 깨끗하고 공짜야." },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "Let's put it in the ocean.", "ko": "바다에 넣자.", "wordIds": ["ocean"] } },
+        { "id": "t3-w2", "line": { "en": "Let's put it under the bed.", "ko": "침대 밑에 넣자.", "wordIds": ["bed"] } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "single",
+      "mongle": { "en": "Time to go home. Thank you for the great trip!", "ko": "집에 갈 시간이야. 멋진 여행 고마워!" },
+      "answer": {
+        "id": "t4-a",
+        "line": { "en": "You're welcome! Let's explore again soon.", "ko": "천만에! 곧 또 탐험하자." },
+        "reply": { "en": "Yes! See you soon, space friend!", "ko": "좋아! 곧 또 보자, 우주 친구야!" },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t4-w1", "line": { "en": "Please explore with me, Mongle.", "ko": "몽글아, 나랑 같이 탐험하자." } },
+        { "id": "t4-w2", "line": { "en": "I explored the forest yesterday.", "ko": "나는 어제 숲을 탐험했어.", "wordIds": ["forest"] } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g6-space-p1", "turnId": "t1" },
+    { "id": "g6-space-p2", "turnId": "t2" },
+    { "id": "g6-space-p3", "turnId": "t4" }
+  ]
+}

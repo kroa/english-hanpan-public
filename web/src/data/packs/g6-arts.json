@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "packId": "g6-arts",
+  "words": [
+    { "id": "trumpet", "word": "trumpet", "meaningKo": "트럼펫", "pos": "noun", "difficulty": 2, "emoji": "🎺", "pictureOk": true, "dictationOk": true },
+    { "id": "saxophone", "word": "saxophone", "meaningKo": "색소폰", "pos": "noun", "difficulty": 3, "emoji": "🎷", "pictureOk": true, "dictationOk": true },
+    { "id": "violin", "word": "violin", "meaningKo": "바이올린", "pos": "noun", "difficulty": 2, "emoji": "🎻", "pictureOk": true, "dictationOk": true },
+    { "id": "guitar", "word": "guitar", "meaningKo": "기타", "pos": "noun", "difficulty": 2, "emoji": "🎸", "pictureOk": true, "dictationOk": true },
+    { "id": "microphone", "word": "microphone", "meaningKo": "마이크", "pos": "noun", "difficulty": 3, "emoji": "🎤", "pictureOk": true, "dictationOk": true },
+    { "id": "headphones", "word": "headphones", "meaningKo": "헤드폰", "pos": "noun", "difficulty": 3, "emoji": "🎧", "pictureOk": true, "dictationOk": true },
+    { "id": "radio", "word": "radio", "meaningKo": "라디오", "pos": "noun", "difficulty": 2, "emoji": "📻", "pictureOk": true, "dictationOk": true },
+    { "id": "theater", "word": "theater", "meaningKo": "극장, 연극", "pos": "noun", "difficulty": 3, "emoji": "🎭", "pictureOk": false, "dictationOk": true },
+    { "id": "painting", "word": "painting", "meaningKo": "그림", "pos": "noun", "difficulty": 3, "emoji": "🖼️", "pictureOk": true, "dictationOk": true },
+    { "id": "palette", "word": "palette", "meaningKo": "물감 팔레트", "pos": "noun", "difficulty": 3, "emoji": "🎨", "pictureOk": true, "dictationOk": false },
+    { "id": "camera", "word": "camera", "meaningKo": "카메라", "pos": "noun", "difficulty": 2, "emoji": "📷", "pictureOk": true, "dictationOk": true },
+    { "id": "movie", "word": "movie", "meaningKo": "영화", "pos": "noun", "difficulty": 2, "emoji": "🎬", "pictureOk": true, "dictationOk": true },
+    { "id": "film", "word": "film", "meaningKo": "필름", "pos": "noun", "difficulty": 1, "emoji": "🎞️", "pictureOk": true, "dictationOk": true },
+    { "id": "music", "word": "music", "meaningKo": "음악", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true, "exampleEn": "I love music.", "exampleKo": "나는 음악을 정말 좋아해요." },
+    { "id": "melody", "word": "melody", "meaningKo": "멜로디, 선율", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "rhythm", "word": "rhythm", "meaningKo": "리듬, 박자", "pos": "noun", "difficulty": 3, "pictureOk": false, "dictationOk": true },
+    { "id": "concert", "word": "concert", "meaningKo": "음악회", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "orchestra", "word": "orchestra", "meaningKo": "오케스트라", "pos": "noun", "difficulty": 3, "pictureOk": false, "dictationOk": true },
+    { "id": "audience", "word": "audience", "meaningKo": "관객", "pos": "noun", "difficulty": 3, "pictureOk": false, "dictationOk": true },
+    { "id": "performance", "word": "performance", "meaningKo": "공연", "pos": "noun", "difficulty": 3, "pictureOk": false, "dictationOk": true },
+    { "id": "creative", "word": "creative", "meaningKo": "창의적인", "pos": "adjective", "difficulty": 3, "pictureOk": false, "dictationOk": true },
+    { "id": "imagine", "word": "imagine", "meaningKo": "상상하다", "pos": "verb", "difficulty": 3, "pictureOk": false, "dictationOk": true, "exampleEn": "Imagine a big blue whale.", "exampleKo": "커다란 파란 고래를 상상해 보세요." }
+  ]
+}

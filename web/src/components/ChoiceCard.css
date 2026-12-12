@@ -1,0 +1,98 @@
+.choice-shell {
+  display: flex;
+  min-width: 0;
+}
+
+.choice {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-width: 0;
+  height: var(--choice-height, 140px);
+  padding: 0;
+  border: var(--border-card);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    transform var(--dur-base) var(--ease-spring),
+    background-color var(--dur-fast) var(--ease-out);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.choice[data-pressed='true']:not([aria-disabled='true']):not([data-locked='true']) {
+  transform: scale(0.97);
+  transition-duration: var(--dur-instant);
+}
+
+.choice[data-locked='true'] {
+  pointer-events: none;
+}
+
+.choice-emoji {
+  font-size: var(--choice-emoji);
+  line-height: 1;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.choice--correct,
+.choice--reveal {
+  border: 2px solid var(--color-mint-edge);
+  background: var(--color-mint-tint);
+}
+
+.choice--wrong {
+  border: 2px solid var(--color-lavender-edge);
+  background: var(--color-lavender-tint);
+  cursor: default;
+}
+
+.choice--wrong .choice-emoji {
+  opacity: 0.55;
+}
+
+.choice--faded .choice-emoji {
+  opacity: 0.5;
+}
+
+.choice-mark {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-button);
+  color: var(--color-ink);
+  animation: mark-in var(--dur-fast) var(--ease-out) 80ms both;
+}
+
+.choice-mark--check {
+  background: var(--color-mint);
+}
+
+.choice-mark--hint {
+  background: var(--color-sun);
+  animation-delay: 400ms;
+}
+
+@keyframes mark-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choice-mark {
+    animation: none;
+  }
+  .choice[data-pressed='true'] {
+    transform: none;
+  }
+}

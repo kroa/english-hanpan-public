@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "packId": "g1-animals",
+  "words": [
+    { "id": "dog", "word": "dog", "meaningKo": "개", "pos": "noun", "difficulty": 1, "emoji": "🐶", "pictureOk": true, "dictationOk": true },
+    { "id": "cat", "word": "cat", "meaningKo": "고양이", "pos": "noun", "difficulty": 1, "emoji": "🐱", "pictureOk": true, "dictationOk": true },
+    { "id": "bird", "word": "bird", "meaningKo": "새", "pos": "noun", "difficulty": 2, "emoji": "🐦", "pictureOk": true, "dictationOk": true },
+    { "id": "fish", "word": "fish", "meaningKo": "물고기", "pos": "noun", "difficulty": 1, "emoji": "🐟", "pictureOk": true, "dictationOk": true },
+    { "id": "rabbit", "word": "rabbit", "meaningKo": "토끼", "pos": "noun", "difficulty": 2, "emoji": "🐰", "pictureOk": true, "dictationOk": true },
+    { "id": "bear", "word": "bear", "meaningKo": "곰", "pos": "noun", "difficulty": 2, "emoji": "🐻", "pictureOk": true, "dictationOk": false },
+    { "id": "pig", "word": "pig", "meaningKo": "돼지", "pos": "noun", "difficulty": 1, "emoji": "🐷", "pictureOk": true, "dictationOk": true },
+    { "id": "cow", "word": "cow", "meaningKo": "소", "pos": "noun", "difficulty": 1, "emoji": "🐮", "pictureOk": true, "dictationOk": true },
+    { "id": "duck", "word": "duck", "meaningKo": "오리", "pos": "noun", "difficulty": 1, "emoji": "🦆", "pictureOk": true, "dictationOk": true },
+    { "id": "monkey", "word": "monkey", "meaningKo": "원숭이", "pos": "noun", "difficulty": 2, "emoji": "🐵", "pictureOk": true, "dictationOk": true },
+    { "id": "elephant", "word": "elephant", "meaningKo": "코끼리", "pos": "noun", "difficulty": 3, "emoji": "🐘", "pictureOk": true, "dictationOk": true },
+    { "id": "lion", "word": "lion", "meaningKo": "사자", "pos": "noun", "difficulty": 2, "emoji": "🦁", "pictureOk": true, "dictationOk": true },
+    { "id": "frog", "word": "frog", "meaningKo": "개구리", "pos": "noun", "difficulty": 1, "emoji": "🐸", "pictureOk": true, "dictationOk": true, "exampleEn": "The frog can jump.", "exampleKo": "개구리는 뛸 수 있어요." },
+    { "id": "goat", "word": "goat", "meaningKo": "염소", "pos": "noun", "difficulty": 1, "emoji": "🐐", "pictureOk": true, "dictationOk": true, "exampleEn": "The goat eats grass.", "exampleKo": "염소는 풀을 먹어요." },
+    { "id": "horse", "word": "horse", "meaningKo": "말", "pos": "noun", "difficulty": 2, "emoji": "🐴", "pictureOk": true, "dictationOk": true, "exampleEn": "I see a horse.", "exampleKo": "나는 말을 봐요." },
+    { "id": "sheep", "word": "sheep", "meaningKo": "양", "pos": "noun", "difficulty": 2, "emoji": "🐑", "pictureOk": true, "dictationOk": true, "exampleEn": "The sheep is white.", "exampleKo": "그 양은 하얘요." },
+    { "id": "tiger", "word": "tiger", "meaningKo": "호랑이", "pos": "noun", "difficulty": 2, "emoji": "🐯", "pictureOk": true, "dictationOk": true, "exampleEn": "The tiger is big.", "exampleKo": "호랑이는 커요." },
+    { "id": "panda", "word": "panda", "meaningKo": "판다", "pos": "noun", "difficulty": 2, "emoji": "🐼", "pictureOk": true, "dictationOk": true, "exampleEn": "The panda likes bamboo.", "exampleKo": "판다는 대나무를 좋아해요." },
+    { "id": "mouse", "word": "mouse", "meaningKo": "쥐", "pos": "noun", "difficulty": 2, "emoji": "🐭", "pictureOk": true, "dictationOk": true, "exampleEn": "The mouse is small.", "exampleKo": "쥐는 작아요." },
+    { "id": "ant", "word": "ant", "meaningKo": "개미", "pos": "noun", "difficulty": 1, "emoji": "🐜", "pictureOk": true, "dictationOk": true },
+    { "id": "bee", "word": "bee", "meaningKo": "벌", "pos": "noun", "difficulty": 1, "emoji": "🐝", "pictureOk": true, "dictationOk": true },
+    { "id": "hen", "word": "hen", "meaningKo": "암탉", "pos": "noun", "difficulty": 1, "emoji": "🐔", "pictureOk": true, "dictationOk": true },
+    { "id": "fox", "word": "fox", "meaningKo": "여우", "pos": "noun", "difficulty": 1, "emoji": "🦊", "pictureOk": true, "dictationOk": true },
+    { "id": "owl", "word": "owl", "meaningKo": "부엉이", "pos": "noun", "difficulty": 1, "emoji": "🦉", "pictureOk": true, "dictationOk": true },
+    { "id": "bat", "word": "bat", "meaningKo": "박쥐", "pos": "noun", "difficulty": 1, "emoji": "🦇", "pictureOk": true, "dictationOk": true }
+  ]
+}

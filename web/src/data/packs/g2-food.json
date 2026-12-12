@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "packId": "g2-food",
+  "words": [
+    { "id": "apple", "word": "apple", "meaningKo": "사과", "pos": "noun", "difficulty": 1, "emoji": "🍎", "pictureOk": true, "dictationOk": true },
+    { "id": "banana", "word": "banana", "meaningKo": "바나나", "pos": "noun", "difficulty": 1, "emoji": "🍌", "pictureOk": true, "dictationOk": true },
+    { "id": "grape", "word": "grape", "meaningKo": "포도", "pos": "noun", "difficulty": 1, "emoji": "🍇", "pictureOk": true, "dictationOk": true },
+    { "id": "strawberry", "word": "strawberry", "meaningKo": "딸기", "pos": "noun", "difficulty": 3, "emoji": "🍓", "pictureOk": true, "dictationOk": true },
+    { "id": "watermelon", "word": "watermelon", "meaningKo": "수박", "pos": "noun", "difficulty": 3, "emoji": "🍉", "pictureOk": true, "dictationOk": true },
+    { "id": "bread", "word": "bread", "meaningKo": "빵", "pos": "noun", "difficulty": 2, "emoji": "🍞", "pictureOk": true, "dictationOk": true },
+    { "id": "cheese", "word": "cheese", "meaningKo": "치즈", "pos": "noun", "difficulty": 2, "emoji": "🧀", "pictureOk": true, "dictationOk": true },
+    { "id": "egg", "word": "egg", "meaningKo": "달걀", "pos": "noun", "difficulty": 1, "emoji": "🥚", "pictureOk": true, "dictationOk": true },
+    { "id": "milk", "word": "milk", "meaningKo": "우유", "pos": "noun", "difficulty": 1, "emoji": "🥛", "pictureOk": true, "dictationOk": true },
+    { "id": "pizza", "word": "pizza", "meaningKo": "피자", "pos": "noun", "difficulty": 2, "emoji": "🍕", "pictureOk": true, "dictationOk": true },
+    { "id": "cake", "word": "cake", "meaningKo": "케이크", "pos": "noun", "difficulty": 1, "emoji": "🍰", "pictureOk": true, "dictationOk": true },
+    { "id": "ice-cream", "word": "ice cream", "meaningKo": "아이스크림", "pos": "noun", "difficulty": 2, "emoji": "🍦", "pictureOk": true, "dictationOk": false },
+    { "id": "rice", "word": "rice", "meaningKo": "밥, 쌀", "pos": "noun", "difficulty": 1, "emoji": "🍚", "pictureOk": true, "dictationOk": true, "exampleEn": "I eat rice for lunch.", "exampleKo": "나는 점심에 밥을 먹어요." },
+    { "id": "cookie", "word": "cookie", "meaningKo": "쿠키", "pos": "noun", "difficulty": 2, "emoji": "🍪", "pictureOk": true, "dictationOk": true, "exampleEn": "I want a cookie.", "exampleKo": "나는 쿠키가 먹고 싶어요." },
+    { "id": "tomato", "word": "tomato", "meaningKo": "토마토", "pos": "noun", "difficulty": 2, "emoji": "🍅", "pictureOk": true, "dictationOk": true, "exampleEn": "This tomato is red.", "exampleKo": "이 토마토는 빨개요." },
+    { "id": "carrot", "word": "carrot", "meaningKo": "당근", "pos": "noun", "difficulty": 2, "emoji": "🥕", "pictureOk": true, "dictationOk": true, "exampleEn": "A rabbit likes carrots.", "exampleKo": "토끼는 당근을 좋아해요." },
+    { "id": "lemon", "word": "lemon", "meaningKo": "레몬", "pos": "noun", "difficulty": 2, "emoji": "🍋", "pictureOk": true, "dictationOk": true, "exampleEn": "A lemon is yellow.", "exampleKo": "레몬은 노란색이에요." },
+    { "id": "candy", "word": "candy", "meaningKo": "사탕", "pos": "noun", "difficulty": 2, "emoji": "🍬", "pictureOk": true, "dictationOk": true, "exampleEn": "I have some candy.", "exampleKo": "나는 사탕이 조금 있어요." },
+    { "id": "potato", "word": "potato", "meaningKo": "감자", "pos": "noun", "difficulty": 2, "emoji": "🥔", "pictureOk": true, "dictationOk": true, "exampleEn": "I eat a potato for dinner.", "exampleKo": "나는 저녁에 감자를 먹어요." },
+    { "id": "corn", "word": "corn", "meaningKo": "옥수수", "pos": "noun", "difficulty": 1, "emoji": "🌽", "pictureOk": true, "dictationOk": true, "exampleEn": "Corn is yellow.", "exampleKo": "옥수수는 노란색이에요." },
+    { "id": "pear", "word": "pear", "meaningKo": "배", "pos": "noun", "difficulty": 1, "emoji": "🍐", "pictureOk": true, "dictationOk": true },
+    { "id": "kiwi", "word": "kiwi", "meaningKo": "키위", "pos": "noun", "difficulty": 1, "emoji": "🥝", "pictureOk": true, "dictationOk": true },
+    { "id": "pie", "word": "pie", "meaningKo": "파이", "pos": "noun", "difficulty": 1, "emoji": "🥧", "pictureOk": true, "dictationOk": true },
+    { "id": "taco", "word": "taco", "meaningKo": "타코", "pos": "noun", "difficulty": 1, "emoji": "🌮", "pictureOk": true, "dictationOk": true },
+    { "id": "meat", "word": "meat", "meaningKo": "고기", "pos": "noun", "difficulty": 1, "emoji": "🥩", "pictureOk": true, "dictationOk": true }
+  ]
+}

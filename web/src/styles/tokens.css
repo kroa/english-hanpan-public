@@ -1,0 +1,244 @@
+/* 영어한판 디자인 토큰. 컴포넌트는 하드코딩 대신 이 변수만 쓴다. */
+:root {
+  /* 배경 */
+  --color-bg: #f5f3ee;            /* 크림 단색 */
+  --color-bg-sky: #eaf6ff;        /* 연하늘: 1~2학년 홈 상단 장식에만 선택 사용 */
+  --color-surface: #ffffff;
+  --color-surface-soft: #fbfaf7;
+  --color-line: #e2ddd3;          /* 카드 테두리 1.5px */
+  --color-navy: #1f1b2d;          /* 정보 카드(레벨·진행) 면 */
+  --color-navy-ink: #ffffff;      /* 남색 위 글자 */
+  --color-navy-ink-soft: #d8d3e6; /* 남색 위 보조 글자 */
+  --color-winter-ice: #bfe7ff;    /* 겨울 눈송이(남색 카드 위) */
+  --color-winter-flake: #5b9bd5;  /* 겨울 눈송이 배지(밝은 카드 위) */
+  --color-winter-track: rgba(255, 255, 255, 0.28); /* 겨울 진행 눈송이 비활성 */
+
+  /* 텍스트 (배경 대비 4.5:1 이상) */
+  --color-ink: #1f1b2d;           /* 크림 위 약 15:1 */
+  --color-ink-soft: #4b4560;      /* 크림 위 약 8:1 */
+  --color-ink-on-accent: #1f1b2d; /* 포인트 색 위 글자: 모두 4.5:1 이상 */
+
+  /* 포인트 (face) + 3D 테두리용 진한 색 (edge) */
+  --color-coral: #ff9fb2;
+  --color-coral-edge: #d9456a;
+  --color-mint: #5fd9b5;
+  --color-mint-edge: #2fa584;
+  --color-mint-text: #1b7a5c;     /* 흰·크림 배경 위 민트 계열 글자(4.5:1 이상) */
+  --color-sun: #ffd23f;
+  --color-sun-edge: #e0a800;
+  --color-lavender: #b9a4f5;
+  --color-lavender-edge: #8267d6;
+
+  /* 연한 포인트 (배경 칩, 카드 상태) */
+  --color-coral-tint: #ffe3e8;
+  --color-mint-tint: #d7f6ec;
+  --color-sun-tint: #fff4c2;
+  --color-lavender-tint: #ece6fd;
+
+  /* 받아쓰기 공책 (sentence-dictation-v2.md 2절·9절) */
+  --paper: #fffdf8;               /* 공책 종이 */
+  --rule: #c3cbea;                /* 4선의 위·중간·아래선 */
+  --rule-base: var(--color-coral); /* 4선의 기준선 */
+  --rule-hint: #c9bfe6;           /* 연한 첫 글자(장식 보조, 대비 기준 대상 아님) */
+  --ink-emph: #b02f52;            /* 6학년 대문자·끝 문장부호 강조 글자 (코랄 틴트 위 4.5:1 이상) */
+
+  /* 상태색: 벌주는 빨강 금지. 오답은 부드러운 라벤더/코랄 */
+  --color-correct: var(--color-mint);
+  --color-correct-edge: var(--color-mint-edge);
+  --color-retry: var(--color-lavender);
+  --color-retry-edge: var(--color-lavender-edge);
+  --color-disabled: #e9e5dc;
+  --color-disabled-edge: #d3cdc0;
+  --color-disabled-ink: #6a6478;  /* disabled 면 위 4.5:1 이상 */
+  --color-focus: #1f1b2d;
+
+  /* 오버레이·하이라이트 (확정) */
+  --color-scrim: rgba(31, 27, 45, 0.55);      /* 보상 팝업 뒤 스크림 */
+  --color-highlight: rgba(255, 255, 255, 0.55); /* 진행 바 채움 위 윗면 광택 */
+
+  /* 글꼴 (셀프 호스팅 예정, @font-face는 개발자가 정의) */
+  --font-display: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-body: "Pretendard", "Pretendard Variable", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-weight-body: 500;
+  --font-weight-strong: 800;
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.5rem;
+  --text-xl: 2rem;
+  --text-word: clamp(2.5rem, 12vw, 4rem); /* 영어 단어: 크고 굵게 */
+
+  /* 간격 (4px 기준) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* 터치 */
+  --touch-min: 56px;
+
+  /* 모서리 */
+  --radius-card: 24px;
+  --radius-button: 999px;
+  --radius-chip: 16px;
+
+  /* 그림자 */
+  --radius-icon: 16px;            /* 아이콘 버튼 */
+  --border-card: 1.5px solid var(--color-line);
+  --border-card-strong: 2px solid var(--color-ink); /* 강조 카드만 */
+  --shadow-soft: 0 0 0 transparent;   /* 카드는 그림자 없음(이름 유지, 목록 안에서도 유효하도록 transparent 그림자) */
+  --shadow-card: 0 0 0 transparent;
+  --shadow-lift: 0 14px 32px rgba(31, 27, 45, 0.16);  /* 팝업 전용 */
+  --button-depth: 5px;            /* 주요(민트) 버튼 아래 단색 테두리 */
+  --button-depth-pressed: 2px;    /* 눌렸을 때 남는 깊이 */
+  --button-press-y: 3px;          /* 눌림 시 내려가는 거리 (depth - pressed) */
+
+  /* 모션 */
+  --dur-instant: 90ms;
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --dur-slow: 500ms;
+  --dur-reward: 1600ms;           /* 보상 팝업 자동 종료 */
+  --spring-overshoot: 1.56;      /* --ease-spring의 y1. 학년별로 바뀐다 */
+  --ease-spring: cubic-bezier(0.34, var(--spring-overshoot), 0.64, 1);   /* 오버슈트 */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --stagger: 80ms;
+  --press-scale: 0.98;           /* 눌림 scale (주요 버튼) */
+  --mascot-home-size: 80px;
+  --mascot-game-size: 72px;      /* 게임 화면 마스코트 */
+  --reward-star-scale: 1;        /* 별 튀어나올 때 최대 크기 배율 */
+  --confetti-count: 12;
+
+  /* 첫 게임 화면 (docs/design/first-game-screens.md 9절) */
+  --cta-height: 92px;             /* 홈 "오늘의 한 판" 버튼 */
+  --speaker-size: 112px;          /* 큰 스피커 버튼 */
+  --choice-emoji: 64px;           /* 보기 카드 이모지 */
+  --dur-ambient: 4000ms;          /* 느린 숨쉬기(한도 화면) */
+  --advance-delay: 1300ms;        /* 정답 뒤 다음 문제까지 */
+  --jump-y: -16px;                /* 마스코트 점프 높이 */
+
+  /* 연속 출석 (docs/design/streak-screens.md 5절). 기본값 = 3~4학년 */
+  --streak-flame-size: 28px;      /* 불꽃 아이콘 */
+  --streak-cell-size: 28px;       /* 일주일 칸 지름 (5~6학년은 0: 막대 사용) */
+  --streak-bar-height: 8px;       /* 5~6학년 막대 높이 */
+  --streak-number-size: 28px;     /* 연속 일수 숫자 */
+  --dur-flame-idle: 2400ms;       /* 불꽃 흔들림 한 바퀴 */
+  --streak-pop-scale: 1.25;       /* 숫자가 바뀔 때 튀는 크기 */
+  --streak-line: rgba(216, 211, 230, 0.24);       /* 남색 카드 안 구분선 */
+  --streak-cell-line: rgba(216, 211, 230, 0.4);   /* 빈 칸 테두리 */
+
+  /* 스티커 (docs/design/sticker-screens.md 5절). 기본값 = 3~4학년 */
+  --sticker-size-reward: 200px;   /* 획득 연출 스티커 1개 지름 */
+  --sticker-outline: 0.06;        /* 판 지름 대비 흰 외곽선 6% (clamp(4px, 6%, 10px)로 계산) */
+  --sticker-tilt-max: 6deg;       /* 스티커 기울기 최대 */
+  --dur-sticker-pop: 520ms;       /* 스티커 튀어나옴 */
+  --sticker-dot-size: 14px;       /* "새" 점 지름 */
+  --color-sticker-scrim: rgba(31, 27, 45, 0.94); /* 획득 연출 덮개 */
+  --color-sheet-scrim: rgba(31, 27, 45, 0.5);    /* 도감 큰 보기 뒤 막 */
+  --color-install-scrim: rgba(31, 27, 45, 0.4);  /* 앱 설치 안내 시트 뒤 막 (install-button.md 5절) */
+  --color-sticker-shine: rgba(255, 255, 255, 0.7); /* 스티커 반사광 */
+  --radius-sticker-badge: 20px;   /* 5~6학년 배지 카드 모서리 */
+}
+
+/* 학년별 톤: 카드 모서리·색 값은 같고, 마스코트·눌림·컨페티 비중만 다르다 (decision-final) */
+[data-grade="1-2"] {
+  --mascot-home-size: 96px;
+  --mascot-game-size: 88px;
+  --press-scale: 0.96;
+  --confetti-count: 12;
+  --text-word: clamp(2.75rem, 14vw, 4.5rem);
+  --spring-overshoot: 1.7;
+  --reward-star-scale: 1.25;
+  --speaker-size: 120px;
+  --choice-emoji: 72px;
+  --advance-delay: 1500ms;
+  --jump-y: -20px;
+}
+[data-grade="3-4"] {
+  --mascot-home-size: 80px;
+  --mascot-game-size: 72px;
+  --press-scale: 0.98;
+  --confetti-count: 10;
+  --text-word: clamp(2.5rem, 12vw, 4rem);
+  --spring-overshoot: 1.56;
+  --reward-star-scale: 1;
+  --speaker-size: 112px;
+  --choice-emoji: 64px;
+  --advance-delay: 1300ms;
+  --jump-y: -16px;
+}
+/* 5~6학년: 덜 유아적으로. 마스코트 작게, 컨페티 적게, 움직임 차분하게 */
+[data-grade="5-6"] {
+  --mascot-home-size: 64px;
+  --mascot-game-size: 56px;
+  --press-scale: 0.99;
+  --confetti-count: 6;
+  --text-word: clamp(2.25rem, 10vw, 3.5rem);
+  --spring-overshoot: 1.3;
+  --reward-star-scale: 0.9;
+  --speaker-size: 112px;
+  --choice-emoji: 56px;
+  --advance-delay: 1100ms;
+  --jump-y: -8px;
+}
+
+/* 연속 출석 학년별 값 (위 학년 블록과 따로 둔다) */
+[data-grade="1-2"] {
+  --streak-flame-size: 40px;
+  --streak-cell-size: 32px;
+  --streak-number-size: 48px;
+}
+[data-grade="1-2"] {
+  --sticker-size-reward: 220px;
+  --sticker-dot-size: 18px;
+}
+[data-grade="5-6"] {
+  --sticker-size-reward: 180px;
+  --sticker-tilt-max: 2deg;
+}
+[data-grade="5-6"] {
+  --streak-flame-size: 24px;
+  --streak-cell-size: 0px;
+  --streak-number-size: 20px;
+  --streak-pop-scale: 1.12;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-grade] {
+    --dur-instant: 1ms;
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-slow: 1ms;
+    --stagger: 0ms;
+    --press-scale: 1;
+    --reward-star-scale: 1;
+  }
+}
+
+/*
+ * 화면 크기 미디어 쿼리 기준 (T100, docs/design/landscape-layout.md 2절). CSS 변수는 쿼리 조건에 못 쓰므로 값을 그대로 적는다.
+ * 가로 규칙은 각 화면 CSS 맨 아래에 덮어쓰기로 둔다. 세로(portrait)에는 걸리지 않는다.
+ *   W  가로 넓음     (orientation: landscape) and (min-width: 900px)                         1280×800, 1334×834, 1440×900
+ *   L  가로 낮음     (orientation: landscape) and (min-width: 900px) and (max-height: 920px) 위 세 기기 모두 (현재 W와 같은 배치)
+ *   XL 가로 아주 낮음 (orientation: landscape) and (max-height: 600px)                         폰 가로, 키보드 올라온 태블릿
+ *   N  좁은 폭       (max-width: 359px)                                                       폴드 바깥 344 (360×740은 무변경 대상이라 제외)
+ * JS에서는 hooks/useMediaQuery.ts의 WIDE_LANDSCAPE(= W)를 쓴다.
+ */
+
+/* "다 맞았어요!" 전체 축하 덮개 (result-reward.md 1절): 흰 글자 대비 확보용 */
+:root {
+  --color-scrim-strong: rgba(31, 27, 45, 0.78);
+}
+
+/* 회화 장면 띠 그림(SceneStrip) 전용 지면 색 */
+:root {
+  --color-wood: #c08650;
+  --color-wood-light: #d9a46a;
+  --color-road: #d8d3e6;
+}

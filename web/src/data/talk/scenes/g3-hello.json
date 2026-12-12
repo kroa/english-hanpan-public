@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g3-hello",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Hi! I'm Mongle. Nice to meet you!", "ko": "안녕! 나는 몽글이야. 만나서 반가워!" },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Nice to meet you, too!", "ko": "나도 만나서 반가워!" },
+        "reply": { "en": "Yay! We are friends now.", "ko": "야호! 우리 이제 친구야." },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "Goodbye, Mongle!", "ko": "잘 가, 몽글아!" } },
+        { "id": "t1-w2", "line": { "en": "I'm eight years old.", "ko": "나는 여덟 살이야." } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "single",
+      "mongle": { "en": "How are you today?", "ko": "오늘 기분 어때?" },
+      "answer": {
+        "id": "t2-a",
+        "line": { "en": "I'm good, thank you.", "ko": "좋아, 고마워." },
+        "reply": {
+          "en": "Great! I like apples and milk.",
+          "ko": "잘됐다! 나는 사과랑 우유를 좋아해.",
+          "wordIds": ["apple", "milk"]
+        },
+        "next": "t3"
+      },
+      "wrong": [
+        { "id": "t2-w1", "line": { "en": "It was sunny yesterday.", "ko": "어제는 화창했어.", "wordIds": ["sunny"] } },
+        { "id": "t2-w2", "line": { "en": "I was happy yesterday.", "ko": "나는 어제 행복했어." } }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Bye, friend! See you soon!", "ko": "잘 가, 친구야! 곧 또 보자!" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "See you, Mongle!", "ko": "또 보자, 몽글아!" },
+        "reply": { "en": "Bye-bye! Come back soon.", "ko": "안녕! 곧 또 와." },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "Good morning!", "ko": "좋은 아침!" } },
+        { "id": "t3-w2", "line": { "en": "I like my dog.", "ko": "나는 내 개를 좋아해.", "wordIds": ["dog"] } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g3-hello-p1", "turnId": "t1" },
+    { "id": "g3-hello-p2", "turnId": "t2" },
+    { "id": "g3-hello-p3", "turnId": "t3" }
+  ]
+}

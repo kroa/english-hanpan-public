@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "packId": "g1-colors",
+  "words": [
+    { "id": "red", "word": "red", "meaningKo": "빨간색", "pos": "adjective", "difficulty": 1, "emoji": "🔴", "pictureOk": true, "dictationOk": false },
+    { "id": "orange-color", "word": "orange", "meaningKo": "주황색", "pos": "adjective", "difficulty": 2, "emoji": "🟠", "pictureOk": true, "dictationOk": true },
+    { "id": "yellow", "word": "yellow", "meaningKo": "노란색", "pos": "adjective", "difficulty": 2, "emoji": "🟡", "pictureOk": true, "dictationOk": true },
+    { "id": "green", "word": "green", "meaningKo": "초록색", "pos": "adjective", "difficulty": 1, "emoji": "🟢", "pictureOk": true, "dictationOk": true },
+    { "id": "blue", "word": "blue", "meaningKo": "파란색", "pos": "adjective", "difficulty": 1, "emoji": "🔵", "pictureOk": true, "dictationOk": false },
+    { "id": "purple", "word": "purple", "meaningKo": "보라색", "pos": "adjective", "difficulty": 2, "emoji": "🟣", "pictureOk": true, "dictationOk": true },
+    { "id": "brown", "word": "brown", "meaningKo": "갈색", "pos": "adjective", "difficulty": 1, "emoji": "🟤", "pictureOk": true, "dictationOk": true },
+    { "id": "black", "word": "black", "meaningKo": "검은색", "pos": "adjective", "difficulty": 1, "emoji": "⚫", "pictureOk": true, "dictationOk": true },
+    { "id": "white", "word": "white", "meaningKo": "흰색", "pos": "adjective", "difficulty": 1, "emoji": "⚪", "pictureOk": true, "dictationOk": true },
+    { "id": "pink", "word": "pink", "meaningKo": "분홍색", "pos": "adjective", "difficulty": 1, "pictureOk": false, "dictationOk": true },
+    { "id": "gray", "word": "gray", "meaningKo": "회색", "pos": "adjective", "difficulty": 1, "pictureOk": false, "dictationOk": true },
+    { "id": "gold", "word": "gold", "meaningKo": "금색", "pos": "adjective", "difficulty": 1, "pictureOk": false, "dictationOk": true },
+    { "id": "silver", "word": "silver", "meaningKo": "은색", "pos": "adjective", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "color", "word": "color", "meaningKo": "색깔", "pos": "noun", "difficulty": 1, "pictureOk": false, "dictationOk": true },
+    { "id": "colorful", "word": "colorful", "meaningKo": "알록달록한", "pos": "adjective", "difficulty": 3, "pictureOk": false, "dictationOk": false },
+    { "id": "paint", "word": "paint", "meaningKo": "물감", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true }
+  ]
+}

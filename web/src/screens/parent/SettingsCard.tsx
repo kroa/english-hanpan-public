@@ -1,0 +1,85 @@
+import { Button } from '../../components/Button';
+import { gradeLabel, type Grade } from '../../lib/grade';
+import { dotDate } from '../../lib/parentPin';
+import { GradePicker } from '../setup/GradePicker';
+import './ParentCards.css';
+
+interface SettingsCardProps {
+  nickname: string;
+  grade: Grade;
+  onPickGrade: (grade: Grade) => void;
+  muted: boolean;
+  onToggleSound: () => void;
+  /** KST day the password was set, or null when unknown. */
+  passwordSetOn: string | null;
+  onChangePassword: () => void;
+  onClearRecords: () => void;
+}
+
+/** 설정 (명세 4절 3번·6번): child profile (nickname and grade only), grade, sound, password, erase. Every change here is re-confirmed by the caller. */
+export function SettingsCard({
+  nickname,
+  grade,
+  onPickGrade,
+  muted,
+  onToggleSound,
+  passwordSetOn,
+  onChangePassword,
+  onClearRecords,
+}: SettingsCardProps) {
+  return (
+    <section className="pcard" aria-labelledby="pset-title" data-testid="parent-settings">
+      <header className="pcard-head">
+        <h2 id="pset-title" className="pcard-title">
+          설정
+        </h2>
+        <span className="pcard-sub" data-testid="child-info">
+          {nickname} · {gradeLabel(grade)}
+        </span>
+      </header>
+
+      <div className="pset-block">
+        <p id="pset-grade" className="pset-label">
+          학년 바꾸기
+        </p>
+        <GradePicker value={grade} current={grade} labelledBy="pset-grade" onChange={onPickGrade} />
+        <p className="pcard-note-inline">바꿔도 쌓은 별과 기록은 그대로예요. 앞으로 나올 문제만 바뀌어요.</p>
+      </div>
+
+      <div className="pset-row">
+        <span className="pset-label" id="pset-sound">
+          효과음·발음 소리
+        </span>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={!muted}
+          aria-labelledby="pset-sound"
+          className="pswitch"
+          data-testid="sound-switch"
+          onClick={onToggleSound}
+        >
+          <span className="pswitch-knob" aria-hidden="true" />
+          <span className="sr-only">{muted ? '꺼짐' : '켜짐'}</span>
+        </button>
+      </div>
+
+      <div className="pset-block">
+        <p className="pset-label" data-testid="password-set-on">
+          비밀번호 설정일: {passwordSetOn === null ? '알 수 없어요' : dotDate(passwordSetOn)}
+        </p>
+        <Button variant="secondary" data-testid="change-password" onClick={onChangePassword}>
+          비밀번호 바꾸기
+        </Button>
+      </div>
+
+      <div className="pset-block pset-danger">
+        <p className="pset-label">학습 기록 지우기</p>
+        <p className="pcard-note-inline">별, 스티커, 꾸미기 아이템과 단어 기록이 모두 지워져요. 닉네임과 학년은 그대로예요.</p>
+        <Button variant="coral" data-testid="clear-records" onClick={onClearRecords}>
+          기록 지우기
+        </Button>
+      </div>
+    </section>
+  );
+}

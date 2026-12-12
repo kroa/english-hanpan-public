@@ -1,0 +1,214 @@
+/* First-run setup (docs/design/setup-and-grade-theme.md 1절). Mint + lavender only. */
+.setup {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: calc(var(--touch-min) + var(--space-3)) var(--space-5) calc(var(--space-5) + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 600px) {
+  .setup {
+    padding-top: calc(var(--touch-min) + var(--space-8));
+  }
+}
+
+.setup-hello {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.setup-mascot {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  /* box keeps the largest grade size so text beside it does not jump */
+  width: 96px;
+  height: 96px;
+}
+
+.setup-bubble {
+  position: relative;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-card);
+  border-radius: var(--radius-chip);
+  background: var(--color-surface);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  line-height: 1.35;
+}
+
+.setup-bubble::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -8px;
+  width: 14px;
+  height: 14px;
+  border-left: var(--border-card);
+  border-bottom: var(--border-card);
+  background: var(--color-surface);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.setup-form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.setup-form[hidden] {
+  display: none;
+}
+
+.setup-card {
+  display: grid;
+  padding: 20px;
+  border: var(--border-card);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.setup-label {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-strong);
+}
+
+.setup-label--grade {
+  margin-top: 20px;
+}
+
+.setup-input-wrap {
+  position: relative;
+}
+
+.setup-input {
+  width: 100%;
+  height: 64px;
+  padding: 0 calc(var(--space-3) + 2.5em) 0 var(--space-3);
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-chip);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  outline: none;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.setup-input:focus,
+.setup-input:focus-visible {
+  /* design: focus is a 2px ink border (no extra ring); box-shadow fills the width gap without moving text */
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 0.5px var(--color-ink) inset;
+  outline: none;
+}
+
+.setup-count {
+  position: absolute;
+  top: 50%;
+  right: var(--space-3);
+  color: var(--color-ink-soft);
+  font-size: var(--text-xs);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.setup-count[data-over='true'] {
+  color: var(--color-ink);
+  font-weight: var(--font-weight-strong);
+}
+
+.setup-hint {
+  margin: var(--space-2) 0 0;
+  color: var(--color-ink-soft);
+  font-size: var(--text-xs);
+}
+
+.setup-problems {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+}
+
+.setup-problems:not(:empty) {
+  margin-top: var(--space-4);
+}
+
+.setup-problem {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-chip);
+  background: var(--color-lavender-tint);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-strong);
+}
+
+.setup-start .btn {
+  width: 100%;
+  min-height: 64px;
+  font-size: var(--text-lg);
+}
+
+.setup-skip {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+/*
+ * T100 가로·넓은 화면 (docs/design/landscape-layout.md 4.5). W = (orientation: landscape) and (min-width: 900px).
+ * 왼쪽: 몽글(160px) + 환영 말풍선 / 오른쪽: 별명·학년·시작. 키보드가 올라와 낮아지면(높이 600 이하) 마스코트를 숨기고 오른쪽 단만 가운데.
+ */
+@media (orientation: landscape) and (min-width: 900px) {
+  .setup {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+    align-content: center;
+    align-items: center;
+    width: min(880px, 100% - 2 * var(--space-6));
+    max-width: none;
+    padding-inline: 0;
+    padding-top: calc(var(--touch-min) + var(--space-5));
+  }
+  .setup-hello {
+    flex-direction: column;
+    gap: var(--space-4);
+    text-align: center;
+  }
+  .setup-mascot {
+    --mascot-home-size: 160px;
+    width: 160px;
+    height: 160px;
+  }
+  /* bubble sits under the mascot here: tail points up */
+  .setup-bubble::before {
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%) rotate(135deg);
+  }
+  .setup-bubble {
+    font-size: calc(var(--text-md) + 2px);
+  }
+}
+
+@media (orientation: landscape) and (min-width: 900px) and (max-height: 600px) {
+  .setup {
+    grid-template-columns: minmax(0, 560px);
+    justify-content: center;
+    padding-top: calc(var(--touch-min) + var(--space-3));
+  }
+  .setup-mascot {
+    display: none;
+  }
+}

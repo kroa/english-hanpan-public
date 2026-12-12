@@ -1,0 +1,198 @@
+.limit {
+  --limit-mascot: 144px;
+  --limit-circle: 220px;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  min-height: 100dvh;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: max(14dvh, calc(var(--space-7) + env(safe-area-inset-top))) var(--space-4)
+    calc(var(--space-5) + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+[data-grade='1-2'] .limit {
+  --limit-mascot: 168px;
+}
+
+[data-grade='5-6'] .limit {
+  --limit-mascot: 120px;
+  --limit-circle: 180px;
+}
+
+@media (min-width: 600px) {
+  .limit {
+    padding-top: 22dvh;
+  }
+}
+
+.limit-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--limit-circle);
+  height: var(--limit-circle);
+  border-radius: var(--radius-button);
+  background: var(--color-mint-tint);
+}
+
+.limit-mascot {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* sleep.svg carries its own two "z" (used by the showcase); here the screen's three z replace them (4-2). */
+.limit-mascot svg text {
+  display: none;
+}
+
+.limit-mascot-inner {
+  display: inline-flex;
+  transform-origin: 50% 100%;
+  animation: limit-breathe var(--dur-ambient) var(--ease-in-out) infinite;
+}
+
+[data-grade='5-6'] /* sleep.svg carries its own two "z" (used by the showcase); here the screen's three z replace them (4-2). */
+.limit-mascot svg text {
+  display: none;
+}
+
+.limit-mascot-inner {
+  animation-duration: 5s;
+}
+
+@keyframes limit-breathe {
+  50% {
+    transform: scaleY(1.03);
+  }
+}
+
+.limit-z {
+  position: absolute;
+  top: 4px;
+  right: -8px;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  color: var(--color-ink-soft);
+  font-family: var(--font-display);
+}
+
+.limit-z span {
+  animation: limit-z 2400ms var(--ease-out) infinite both;
+}
+
+.limit-z span:nth-child(1) {
+  font-size: 20px;
+}
+
+.limit-z span:nth-child(2) {
+  font-size: 28px;
+  animation-delay: 800ms;
+}
+
+.limit-z span:nth-child(3) {
+  font-size: 36px;
+  animation-delay: 1600ms;
+}
+
+[data-grade='5-6'] .limit-z span:nth-child(1) {
+  font-size: 16px;
+}
+
+[data-grade='5-6'] .limit-z span:nth-child(2) {
+  font-size: 22px;
+}
+
+[data-grade='5-6'] .limit-z span:nth-child(3) {
+  font-size: 28px;
+}
+
+@keyframes limit-z {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+
+.limit-title {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-5) 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-xl);
+  line-height: 1.2;
+}
+
+.limit-subtitle {
+  font-size: var(--text-lg);
+}
+
+.limit-note {
+  margin: var(--space-3) 0 0;
+  color: var(--color-ink-soft);
+  font-size: var(--text-sm);
+}
+
+.limit-stars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 280px;
+  min-height: 72px;
+  margin-top: var(--space-5);
+  border: var(--border-card);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.limit-stars-label {
+  font-weight: var(--font-weight-strong);
+}
+
+.limit-stars-value {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.limit-actions {
+  width: 100%;
+  max-width: 320px;
+  margin-top: var(--space-6);
+}
+
+.limit-actions .btn {
+  width: 100%;
+  min-height: 64px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .limit-mascot-inner,
+  .limit-z span {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* T100 가로·넓은 화면 (landscape-layout.md 4.7): 본문 폭만 넓히고 가운데 정렬. 2단 없음. */
+@media (orientation: landscape) and (min-width: 900px) {
+  .limit {
+    width: min(720px, 100% - 2 * var(--space-6));
+    max-width: none;
+  }
+}

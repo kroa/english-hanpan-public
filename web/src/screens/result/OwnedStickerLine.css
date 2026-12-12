@@ -1,0 +1,81 @@
+/* "이미 모은 스티커" 줄 (docs/design/result-reward.md 2절). */
+.owned-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: min(100%, 400px);
+  min-height: 72px;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-card);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.owned-line[data-band='1-2'] {
+  min-height: 88px;
+}
+
+.owned-line-art {
+  position: relative;
+  flex: none;
+  display: inline-block;
+  width: 56px;
+  height: 56px;
+}
+.owned-line[data-band='1-2'] .owned-line-art {
+  width: 72px;
+  height: 72px;
+}
+
+.owned-line-check {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--color-surface);
+  border-radius: var(--radius-button);
+  background: var(--color-mint);
+  color: var(--color-ink-on-accent);
+}
+
+.owned-line-text {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.owned-line-title {
+  font-size: 1.0625rem;
+  font-weight: var(--font-weight-strong);
+  line-height: 1.25;
+}
+.owned-line[data-band='1-2'] .owned-line-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+}
+
+.owned-line-sub {
+  color: var(--color-ink-soft);
+  font-size: var(--text-xs);
+}
+
+.owned-line-go {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  color: var(--color-ink-soft);
+}
+.owned-line-go svg {
+  transform: rotate(-90deg);
+}

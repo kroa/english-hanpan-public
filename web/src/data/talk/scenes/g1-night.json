@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g1-night",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "It's night. Time to sleep.", "ko": "밤이야. 잘 시간이야." },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Good night, Mongle!", "ko": "잘 자, 몽글아!", "emoji": "🌙" },
+        "reply": { "en": "Good night! Close your eyes.", "ko": "잘 자! 눈을 감아 봐.", "wordIds": ["eye"] },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "Good morning!", "ko": "좋은 아침!", "emoji": "☀️" } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "single",
+      "mongle": { "en": "Who is awake at night?", "ko": "밤에 안 자는 친구는 누구야?" },
+      "answer": {
+        "id": "t2-a",
+        "line": { "en": "The owl!", "ko": "부엉이야!", "emoji": "🦉", "wordIds": ["owl"] },
+        "reply": { "en": "Yes! The owl is awake!", "ko": "맞아! 부엉이는 안 자고 있어!", "wordIds": ["owl"] },
+        "next": "t3"
+      },
+      "wrong": [
+        { "id": "t2-w1", "line": { "en": "The hen!", "ko": "암탉이야!", "emoji": "🐔", "wordIds": ["hen"] } }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Sleepy bear! Say good night.", "ko": "졸린 곰이야! 잘 자라고 말해 줘.", "wordIds": ["bear"] },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "Good night, bear!", "ko": "잘 자, 곰아!", "emoji": "🐻", "wordIds": ["bear"] },
+        "reply": { "en": "Sweet dreams, friend!", "ko": "좋은 꿈 꿔, 친구야!" },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "Good morning, bear!", "ko": "좋은 아침, 곰아!", "emoji": "☀️", "wordIds": ["bear"] } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g1-night-p1", "turnId": "t1" },
+    { "id": "g1-night-p2", "turnId": "t2" },
+    { "id": "g1-night-p3", "turnId": "t3" }
+  ]
+}

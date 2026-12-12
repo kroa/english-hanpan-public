@@ -1,0 +1,14 @@
+.play-wait {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-4);
+  min-height: 100dvh;
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+}
+
+.play-wait-note {
+  margin: 0;
+  color: var(--color-ink-soft);
+}

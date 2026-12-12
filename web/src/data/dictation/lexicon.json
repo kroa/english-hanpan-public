@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "functionWords": [
+    "a", "an", "the", "I", "is", "am", "are", "it", "my", "to", "in", "on", "at", "he", "she", "we", "you", "and",
+    "can", "do", "of", "with", "from", "this", "up", "me", "us", "yes", "first", "near", "over", "under", "after",
+    "have", "has", "like", "want", "wants", "eat", "go", "take", "use", "uses", "open", "play", "plays", "ride", "drives", "help", "helps", "find", "pick", "live", "enjoy", "drink", "hope", "clean", "study", "shows", "starts", "works", "brings", "flies", "sits", "stops",
+    "ran", "sat", "hid", "nap", "dig", "hop", "sit",
+    "big", "hot", "wet", "sad", "fun", "good", "cold", "loud", "tall", "old", "fast", "slow", "hard", "kind", "busy", "small", "pretty", "smart", "clever", "funny", "quiet", "beautiful", "important", "favorite", "covered", "many", "very", "well",
+    "cats", "dogs", "pigs", "frogs", "hens", "ants", "bats", "cows", "zebras", "stars", "turtles", "things", "people", "animal",
+    "day", "today", "tomorrow", "evening", "dinner", "now", "every",
+    "picture", "metal", "space", "water"
+  ],
+  "blocked": [
+    "eye", "know", "no", "too", "two",
+    "red", "read", "blue", "blew", "write", "right", "bear", "bare", "hair", "hare", "road", "rode",
+    "be", "by", "buy", "bye", "for", "four", "here", "hear", "there", "their", "see", "sea", "one", "won", "new", "knew", "would", "wood",
+    "our", "hour", "your", "sun", "son", "ate", "eight", "meet", "some", "sum", "night", "knight", "week", "weak", "wait", "weight", "way", "weigh",
+    "tail", "tale", "great", "grate", "where", "wear", "which", "witch", "flour", "flower", "pair", "pear", "dear", "deer", "mail", "male", "hole", "whole",
+    "peace", "piece", "break", "brake", "sail", "sale", "tea", "tee", "through", "threw", "plane", "plain", "sweet", "suite", "desert", "dessert",
+    "bread", "bred", "meat", "mom", "mum", "waiting", "weighting", "gray", "grey", "color", "colour"
+  ]
+}

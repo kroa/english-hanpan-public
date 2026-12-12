@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g4-shop",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Welcome to my fruit shop! What would you like?", "ko": "내 과일 가게에 어서 와! 뭐가 필요해?" },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Two apples, please.", "ko": "사과 두 개 주세요.", "wordIds": ["apple"] },
+        "reply": {
+          "en": "Okay! Here are two red apples.",
+          "ko": "좋아! 빨간 사과 두 개 여기 있어.",
+          "wordIds": ["apple", "red"]
+        },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "It's two dollars.", "ko": "2달러예요." } },
+        { "id": "t1-w2", "line": { "en": "I ate an apple yesterday.", "ko": "어제 사과를 먹었어요.", "wordIds": ["apple"] } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "Do you want anything else?", "ko": "더 필요한 거 있어?" },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "Three bananas, please.", "ko": "바나나 세 개 주세요.", "wordIds": ["banana"] },
+          "reply": { "en": "Sure! Three yellow bananas.", "ko": "그래! 노란 바나나 세 개야.", "wordIds": ["banana", "yellow"] },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "A big watermelon, please.", "ko": "큰 수박 하나 주세요.", "wordIds": ["watermelon"] },
+          "reply": { "en": "Wow, it's heavy! Here you go.", "ko": "우와, 무거워! 여기 있어." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "Some grapes, please.", "ko": "포도 조금 주세요.", "wordIds": ["grape"] },
+          "reply": { "en": "Sure! Sweet purple grapes.", "ko": "그래! 달콤한 보라색 포도야.", "wordIds": ["grape", "purple"] },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Here is your fruit. Five dollars, please.", "ko": "과일 여기 있어. 5달러야." },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "Here you are. Thank you!", "ko": "여기 있어요. 고맙습니다!" },
+        "reply": { "en": "Thank you! Have a nice day.", "ko": "고마워! 좋은 하루 보내." },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "I want five apples.", "ko": "사과 다섯 개를 원해요.", "wordIds": ["apple"] } },
+        { "id": "t3-w2", "line": { "en": "It was three dollars yesterday.", "ko": "어제는 3달러였어요." } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g4-shop-p1", "turnId": "t1" },
+    { "id": "g4-shop-p2", "turnId": "t2" },
+    { "id": "g4-shop-p3", "turnId": "t3" }
+  ]
+}

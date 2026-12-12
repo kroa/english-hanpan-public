@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "packId": "g1-body",
+  "words": [
+    { "id": "eye", "word": "eye", "meaningKo": "눈", "pos": "noun", "difficulty": 1, "emoji": "👁️", "pictureOk": true, "dictationOk": false },
+    { "id": "ear", "word": "ear", "meaningKo": "귀", "pos": "noun", "difficulty": 1, "emoji": "👂", "pictureOk": true, "dictationOk": true },
+    { "id": "nose", "word": "nose", "meaningKo": "코", "pos": "noun", "difficulty": 1, "emoji": "👃", "pictureOk": true, "dictationOk": false },
+    { "id": "mouth", "word": "mouth", "meaningKo": "입", "pos": "noun", "difficulty": 2, "emoji": "👄", "pictureOk": true, "dictationOk": true },
+    { "id": "tongue", "word": "tongue", "meaningKo": "혀", "pos": "noun", "difficulty": 3, "emoji": "👅", "pictureOk": true, "dictationOk": true },
+    { "id": "tooth", "word": "tooth", "meaningKo": "이, 치아", "pos": "noun", "difficulty": 2, "emoji": "🦷", "pictureOk": true, "dictationOk": true },
+    { "id": "hand", "word": "hand", "meaningKo": "손", "pos": "noun", "difficulty": 1, "emoji": "✋", "pictureOk": true, "dictationOk": true },
+    { "id": "foot", "word": "foot", "meaningKo": "발", "pos": "noun", "difficulty": 1, "emoji": "🦶", "pictureOk": true, "dictationOk": true },
+    { "id": "leg", "word": "leg", "meaningKo": "다리", "pos": "noun", "difficulty": 1, "emoji": "🦵", "pictureOk": true, "dictationOk": true },
+    { "id": "arm", "word": "arm", "meaningKo": "팔", "pos": "noun", "difficulty": 1, "pictureOk": false, "dictationOk": true },
+    { "id": "head", "word": "head", "meaningKo": "머리", "pos": "noun", "difficulty": 1, "pictureOk": false, "dictationOk": true },
+    { "id": "face", "word": "face", "meaningKo": "얼굴", "pos": "noun", "difficulty": 1, "pictureOk": false, "dictationOk": true },
+    { "id": "hair", "word": "hair", "meaningKo": "머리카락", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": false },
+    { "id": "finger", "word": "finger", "meaningKo": "손가락", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "knee", "word": "knee", "meaningKo": "무릎", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "neck", "word": "neck", "meaningKo": "목", "pos": "noun", "difficulty": 1, "pictureOk": false, "dictationOk": true }
+  ]
+}

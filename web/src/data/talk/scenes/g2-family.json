@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g2-family",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Say hi to my mom!", "ko": "우리 엄마한테 인사해!", "wordIds": ["mom"] },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Hi, Mom!", "ko": "안녕하세요, 엄마!", "emoji": "👩", "wordIds": ["mom"] },
+        "reply": { "en": "Mom says hi to you!", "ko": "엄마도 안녕이래!", "wordIds": ["mom"] },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "Hi, Dad!", "ko": "안녕하세요, 아빠!", "emoji": "👨", "wordIds": ["dad"] } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "single",
+      "mongle": { "en": "Say hi to Grandpa!", "ko": "할아버지께 인사해!", "wordIds": ["grandpa"] },
+      "answer": {
+        "id": "t2-a",
+        "line": { "en": "Hi, Grandpa!", "ko": "안녕하세요, 할아버지!", "emoji": "👴", "wordIds": ["grandpa"] },
+        "reply": { "en": "Grandpa is happy!", "ko": "할아버지가 기뻐하셔!", "wordIds": ["grandpa"] },
+        "next": "t3"
+      },
+      "wrong": [
+        { "id": "t2-w1", "line": { "en": "Hi, Grandma!", "ko": "안녕하세요, 할머니!", "emoji": "👵", "wordIds": ["grandma"] } }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Look at the baby. Say bye!", "ko": "아기를 봐. 안녕 해 줘!", "wordIds": ["baby"] },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "Bye-bye, baby!", "ko": "잘 있어, 아가야!", "emoji": "👶", "wordIds": ["baby"] },
+        "reply": { "en": "Bye! I love my family!", "ko": "안녕! 나는 우리 가족이 좋아!", "wordIds": ["family"] },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "Bye-bye, sister!", "ko": "잘 가, 언니야!", "emoji": "👧", "wordIds": ["sister"] } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g2-family-p1", "turnId": "t1" },
+    { "id": "g2-family-p2", "turnId": "t2" },
+    { "id": "g2-family-p3", "turnId": "t3" }
+  ]
+}

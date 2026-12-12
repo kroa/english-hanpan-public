@@ -1,0 +1,110 @@
+.mascot {
+  display: inline-block;
+  flex: none;
+}
+
+.mascot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mascot .mascot-body,
+.mascot .mascot-eyes,
+.mascot .mascot-ear-l,
+.mascot .mascot-ear-r,
+.mascot .mascot-tail {
+  transform-box: view-box;
+}
+
+.mascot--idle .mascot-body {
+  animation: mascot-breathe 3s ease-in-out infinite;
+}
+
+.mascot--idle .mascot-eyes {
+  animation: mascot-blink 4s linear infinite;
+}
+
+/* the tail wags a little while idle; ears give a small flick now and then (not at the same time as the blink) */
+.mascot--idle .mascot-tail {
+  animation: mascot-wag 1.6s ease-in-out infinite;
+}
+
+.mascot--idle .mascot-ear-l {
+  animation: mascot-ear-l 6s ease-in-out infinite;
+}
+
+.mascot--idle .mascot-ear-r {
+  animation: mascot-ear-r 6s ease-in-out 0.4s infinite;
+}
+
+@keyframes mascot-wag {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes mascot-ear-l {
+  0%,
+  86%,
+  100% {
+    transform: rotate(0deg);
+  }
+  92% {
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes mascot-ear-r {
+  0%,
+  86%,
+  100% {
+    transform: rotate(0deg);
+  }
+  92% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes mascot-breathe {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.03);
+  }
+}
+
+/* one 160ms blink per 4s cycle */
+@keyframes mascot-blink {
+  0%,
+  92%,
+  96%,
+  100% {
+    transform: scaleY(1);
+  }
+  94% {
+    transform: scaleY(0.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot--idle .mascot-body,
+  .mascot--idle .mascot-eyes,
+  .mascot--idle .mascot-ear-l,
+  .mascot--idle .mascot-ear-r,
+  .mascot--idle .mascot-tail {
+    animation: none;
+  }
+}
+
+/* a worn neck item replaces the default scarf and medal */
+.mascot--neck-worn .mascot-scarf {
+  visibility: hidden;
+}

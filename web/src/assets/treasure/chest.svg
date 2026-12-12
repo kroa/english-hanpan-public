@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 150" role="img" aria-label="몽글 선물 상자">
+  <ellipse cx="88" cy="140" rx="64" ry="7" fill="#3a2a4d" opacity=".12"/>
+  <rect x="18" y="66" width="140" height="68" rx="16" fill="#ff9fb2" stroke="#d9456a" stroke-width="4"/>
+  <path d="M18 80h140" stroke="#d9456a" stroke-width="4" opacity=".55"/>
+  <path d="M18 74a16 16 0 0 1 16-16h108a16 16 0 0 1 16 16v8H18z" fill="#ffe3e8" stroke="#d9456a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M30 40a30 30 0 0 1 30-26h56a30 30 0 0 1 30 26v28H30z" fill="#ff9fb2" stroke="#d9456a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M60 18v50M116 18v50" stroke="#d9456a" stroke-width="4" opacity=".55"/>
+  <circle cx="88" cy="78" r="13" fill="#5fd9b5" stroke="#2fa584" stroke-width="4"/>
+  <path d="M88 73v8" stroke="#1f1b2d" stroke-width="4" stroke-linecap="round"/>
+</svg>

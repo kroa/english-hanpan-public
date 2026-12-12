@@ -1,0 +1,49 @@
+/* 학년 칩 (grade-screens.md 2절): 버튼은 56px 터치 영역, 보이는 면은 44px. */
+.grade-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  padding: 0 var(--space-1);
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.grade-chip-face {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 44px;
+  padding: 0 var(--space-3) 0 var(--space-4);
+  border: var(--border-card);
+  border-radius: var(--radius-chip);
+  background: var(--color-surface);
+}
+
+.grade-chip:active .grade-chip-face {
+  transform: scale(var(--press-scale));
+}
+
+/* the digit swaps inside a fixed-size box, so the chip never changes width mid-swap */
+.grade-chip-text {
+  position: relative;
+  display: inline-grid;
+}
+
+.grade-chip-label {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* The grade question is open: ink border + mint ring (colour and thickness, no repeated motion). */
+.grade-chip[data-highlight='true'] .grade-chip-face {
+  border: 2px solid var(--color-ink);
+  box-shadow: 0 0 0 4px var(--color-mint-tint);
+}

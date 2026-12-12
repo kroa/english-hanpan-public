@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g3-classroom",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Welcome to class! Do you have a pencil?", "ko": "교실에 온 걸 환영해! 연필 있어?", "wordIds": ["pencil"] },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Yes, I do. Here it is.", "ko": "응, 있어. 여기 있어." },
+        "reply": { "en": "Great! Let's open our notebooks.", "ko": "좋아! 공책을 펴자.", "wordIds": ["notebook"] },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "No, I'm not hungry.", "ko": "아니, 나는 배고프지 않아." } },
+        { "id": "t1-w2", "line": { "en": "I was in class yesterday.", "ko": "나는 어제 교실에 있었어." } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "single",
+      "mongle": { "en": "Can I borrow your eraser, please?", "ko": "네 지우개 빌려도 될까?", "wordIds": ["eraser"] },
+      "answer": {
+        "id": "t2-a",
+        "line": { "en": "Sure! Here you are.", "ko": "그럼! 여기 있어." },
+        "reply": { "en": "Thank you! You are kind.", "ko": "고마워! 너는 친절하구나." },
+        "next": "t3"
+      },
+      "wrong": [
+        { "id": "t2-w1", "line": { "en": "You're welcome, Mongle.", "ko": "천만에, 몽글아." } },
+        { "id": "t2-w2", "line": { "en": "I like my ruler.", "ko": "나는 내 자가 좋아.", "wordIds": ["ruler"] } }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "The bell rings! It's time for lunch.", "ko": "종이 울려! 점심시간이야.", "wordIds": ["bell", "lunch"] },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "Yay! Let's go eat lunch.", "ko": "야호! 점심 먹으러 가자.", "wordIds": ["lunch"] },
+        "reply": { "en": "Yummy! See you after lunch.", "ko": "냠냠! 점심 먹고 또 보자.", "wordIds": ["lunch"] },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "Goodbye! I'm going to bed.", "ko": "안녕! 나는 자러 갈게." } },
+        { "id": "t3-w2", "line": { "en": "I need a new desk.", "ko": "나는 새 책상이 필요해.", "wordIds": ["desk"] } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g3-classroom-p1", "turnId": "t1" },
+    { "id": "g3-classroom-p2", "turnId": "t2" },
+    { "id": "g3-classroom-p3", "turnId": "t3" }
+  ]
+}

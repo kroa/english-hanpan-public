@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g4-hospital",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Welcome to the hospital! What's wrong?", "ko": "병원에 어서 와! 어디가 안 좋아?", "wordIds": ["hospital"] },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "I have a headache.", "ko": "머리가 아파요." },
+        "reply": { "en": "I see. Let me check your head.", "ko": "그렇구나. 머리를 살펴볼게.", "wordIds": ["head"] },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "I have a new bag.", "ko": "나는 새 가방이 있어요." } },
+        { "id": "t1-w2", "line": { "en": "I was here yesterday.", "ko": "나는 어제 여기 있었어요." } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "single",
+      "mongle": { "en": "Let me check. Open your mouth, please.", "ko": "살펴볼게. 입을 벌려 주세요.", "wordIds": ["mouth"] },
+      "answer": {
+        "id": "t2-a",
+        "line": { "en": "Ahh! Like this?", "ko": "아~ 이렇게요?" },
+        "reply": { "en": "Good. You need some rest.", "ko": "좋아요. 좀 쉬어야 해요." },
+        "next": "t3"
+      },
+      "wrong": [
+        { "id": "t2-w1", "line": { "en": "Close the door, please.", "ko": "문을 닫아 주세요.", "wordIds": ["door"] } },
+        { "id": "t2-w2", "line": { "en": "I'm in my room.", "ko": "나는 내 방에 있어요.", "wordIds": ["room"] } }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Take your medicine and sleep well.", "ko": "약을 먹고 푹 자요.", "wordIds": ["sleep"] },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "Thank you, Doctor.", "ko": "고맙습니다, 선생님." },
+        "reply": { "en": "Get well soon! Bye-bye!", "ko": "빨리 나아요! 안녕!" },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "Good morning, Doctor.", "ko": "좋은 아침이에요, 선생님." } },
+        { "id": "t3-w2", "line": { "en": "You're welcome, Doctor.", "ko": "천만에요, 선생님." } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g4-hospital-p1", "turnId": "t1" },
+    { "id": "g4-hospital-p2", "turnId": "t2" },
+    { "id": "g4-hospital-p3", "turnId": "t3" }
+  ]
+}

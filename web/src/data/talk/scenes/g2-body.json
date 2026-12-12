@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g2-body",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Touch your nose, friend!", "ko": "친구야, 코를 만져 봐!", "wordIds": ["nose"] },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Here is my nose.", "ko": "여기 내 코야.", "emoji": "👃", "wordIds": ["nose"] },
+        "reply": { "en": "Yay! Now touch your ear.", "ko": "야호! 이제 귀를 만져 봐.", "wordIds": ["ear"] },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "Here is my foot.", "ko": "여기 내 발이야.", "emoji": "🦶", "wordIds": ["foot"] } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "single",
+      "mongle": { "en": "Where is your ear?", "ko": "네 귀는 어디 있어?", "wordIds": ["ear"] },
+      "answer": {
+        "id": "t2-a",
+        "line": { "en": "Here is my ear.", "ko": "여기 내 귀야.", "emoji": "👂", "wordIds": ["ear"] },
+        "reply": { "en": "Great! Now wave your hand.", "ko": "잘했어! 이제 손을 흔들어 봐.", "wordIds": ["hand"] },
+        "next": "t3"
+      },
+      "wrong": [
+        { "id": "t2-w1", "line": { "en": "Here is my leg.", "ko": "여기 내 다리야.", "emoji": "🦵", "wordIds": ["leg"] } }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Bye-bye, friend!", "ko": "잘 가, 친구야!" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "Bye-bye, Mongle!", "ko": "잘 가, 몽글아!", "emoji": "👋" },
+        "reply": { "en": "Great job today!", "ko": "오늘 정말 잘했어!" },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "Here is my foot.", "ko": "여기 내 발이야.", "emoji": "🦶", "wordIds": ["foot"] } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g2-body-p1", "turnId": "t1" },
+    { "id": "g2-body-p2", "turnId": "t2" },
+    { "id": "g2-body-p3", "turnId": "t3" }
+  ]
+}

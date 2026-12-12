@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g1-greeting",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Hi! I'm Mongle.", "ko": "안녕! 나는 몽글이야." },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Hi, Mongle!", "ko": "안녕, 몽글아!", "emoji": "👋" },
+        "reply": { "en": "The dog and cat say hi!", "ko": "개랑 고양이도 안녕!", "wordIds": ["dog", "cat"] },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "I'm a bird.", "ko": "나는 새야.", "emoji": "🐦", "wordIds": ["bird"] } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "single",
+      "mongle": { "en": "How are you?", "ko": "기분이 어때?" },
+      "answer": {
+        "id": "t2-a",
+        "line": { "en": "I'm happy!", "ko": "나는 행복해!", "emoji": "😊" },
+        "reply": { "en": "Yay! The dog is happy, too!", "ko": "야호! 개도 행복해!", "wordIds": ["dog"] },
+        "next": "t3"
+      },
+      "wrong": [
+        { "id": "t2-w1", "line": { "en": "I'm a cat.", "ko": "나는 고양이야.", "emoji": "🐱", "wordIds": ["cat"] } }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Bye-bye, friend!", "ko": "잘 가, 친구야!" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "Bye-bye, Mongle!", "ko": "잘 가, 몽글아!", "emoji": "👋" },
+        "reply": { "en": "See you soon!", "ko": "곧 또 보자!" },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "I'm a dog.", "ko": "나는 개야.", "emoji": "🐶", "wordIds": ["dog"] } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g1-greeting-p1", "turnId": "t1" },
+    { "id": "g1-greeting-p2", "turnId": "t2" },
+    { "id": "g1-greeting-p3", "turnId": "t3" }
+  ]
+}

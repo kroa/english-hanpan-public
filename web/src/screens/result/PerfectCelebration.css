@@ -1,0 +1,65 @@
+/* "다 맞았어요!" 전체 축하 (docs/design/result-reward.md 1절). transform/opacity only. */
+.perfect {
+  position: fixed;
+  inset: 0;
+  /* under the mute dock (100) */
+  z-index: 95;
+  display: grid;
+  place-items: center;
+  padding: max(var(--space-5), env(safe-area-inset-top)) var(--space-4) max(var(--space-5), env(safe-area-inset-bottom));
+  background: var(--color-scrim-strong);
+  color: var(--color-navy-ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.perfect-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.perfect-mascot,
+.perfect-jump,
+.perfect-star {
+  display: inline-flex;
+}
+
+.perfect-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1.15;
+}
+
+.perfect-sub {
+  margin: 0;
+  color: var(--color-navy-ink-soft);
+  font-size: var(--text-md);
+  font-weight: var(--font-weight-strong);
+}
+
+.perfect-star svg {
+  filter: none;
+}
+
+.perfect-tap {
+  margin: var(--space-3) 0 0;
+  color: var(--color-navy-ink-soft);
+  font-size: var(--text-xs);
+}
+
+.perfect-confetti {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.perfect-confetti .confetti-piece--mint {
+  background: var(--color-mint);
+}

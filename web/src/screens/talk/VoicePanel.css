@@ -1,0 +1,401 @@
+/* 따라 말하기 녹음 영역 (speak-practice-screens.md 4·5·6절). Height fixed: nothing above or below moves. */
+.voice-area {
+  --record-panel-h: 120px;
+  position: relative;
+  width: 100%;
+  height: var(--record-panel-h);
+  flex: none;
+}
+
+.voice-area > * {
+  position: absolute;
+  inset: 0;
+}
+
+.voice-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+}
+
+/* ---------- idle: record pill (4-1) ---------- */
+.voice-record {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 200px;
+  height: 64px;
+  padding: 0 var(--space-5);
+  border: var(--border-card);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform var(--dur-base) var(--ease-spring);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.voice-record--big {
+  min-width: 220px;
+  height: 72px;
+}
+
+.voice-record:not(:disabled)[data-pressed='true'],
+.voice-record:not(:disabled):active {
+  transform: scale(0.96);
+  transition-duration: var(--dur-instant);
+}
+
+.voice-record:disabled {
+  border-color: var(--color-disabled-edge);
+  background: var(--color-disabled);
+  color: var(--color-disabled-ink);
+  cursor: progress;
+}
+
+.voice-record[data-nudge] {
+  animation: voice-record-hop 480ms var(--ease-spring);
+  border-color: var(--color-mint-edge);
+}
+
+.voice-record[data-nudge='1'] {
+  animation-name: voice-record-hop-b;
+}
+
+.voice-record[data-nudge] .voice-record-icon {
+  animation: none;
+}
+
+@keyframes voice-record-hop {
+  30% {
+    transform: translateY(-10px) scale(1.04);
+  }
+  60% {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+@keyframes voice-record-hop-b {
+  30% {
+    transform: translateY(-10px) scale(1.04);
+  }
+  60% {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+.voice-record-icon {
+  display: inline-flex;
+  animation: voice-mic-idle 2400ms var(--ease-spring) 1200ms infinite;
+}
+
+.voice-record:disabled .voice-record-icon {
+  animation: none;
+}
+
+@keyframes voice-mic-idle {
+  0%,
+  80%,
+  100% {
+    transform: scale(1);
+  }
+  90% {
+    transform: scale(1.08);
+  }
+}
+
+/* ---------- recording (4-2) ---------- */
+.voice-recording {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--color-coral);
+  border-radius: var(--radius-card);
+  background: var(--color-coral-tint);
+}
+
+.voice-stop-wrap {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+}
+
+.voice-halo {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-button);
+  background: var(--color-coral);
+  animation: voice-halo 1200ms var(--ease-in-out) infinite;
+}
+
+@keyframes voice-halo {
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+.voice-ring {
+  position: absolute;
+  inset: 0;
+  width: 88px;
+  height: 88px;
+  transform: rotate(-90deg);
+}
+
+.voice-ring circle {
+  fill: none;
+  stroke-width: 6;
+}
+
+.voice-ring-track {
+  stroke: var(--color-surface);
+}
+
+.voice-ring-fill {
+  stroke: var(--color-coral);
+  stroke-linecap: round;
+  stroke-dashoffset: var(--ring-c);
+  animation-name: voice-ring;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes voice-ring {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.voice-stop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: 2px solid var(--color-coral-edge);
+  border-radius: var(--radius-button);
+  background: var(--color-coral);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: transform var(--dur-base) var(--ease-spring);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.voice-stop[data-pressed='true'],
+.voice-stop:active {
+  transform: scale(0.94);
+  transition-duration: var(--dur-instant);
+}
+
+.voice-recording-text {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.voice-recording-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+}
+
+.voice-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-button);
+  background: var(--color-coral-edge);
+}
+
+.voice-recording-note {
+  color: var(--color-ink-soft);
+  font-size: var(--text-sm);
+}
+
+/* ---------- my voice + record again (5절) ---------- */
+.voice-mine {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: 2px solid var(--color-mint-edge);
+  border-radius: var(--radius-button);
+  background: var(--color-mint-tint);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: transform var(--dur-base) var(--ease-spring);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.voice-mine[data-playing='true'] {
+  background: var(--color-mint);
+}
+
+.voice-mine-icon {
+  display: inline-flex;
+}
+
+.voice-mine-icon[data-playing='true'] {
+  animation: voice-mine-beat 600ms var(--ease-in-out) infinite;
+}
+
+@keyframes voice-mine-beat {
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.voice-mine-ring {
+  position: absolute;
+  inset: -2px;
+  border: 3px solid var(--color-mint-edge);
+  border-radius: var(--radius-button);
+  opacity: 0;
+  pointer-events: none;
+  animation: voice-mine-ring 900ms var(--ease-out) infinite;
+}
+
+@keyframes voice-mine-ring {
+  from {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+.voice-retry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: var(--border-card);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform var(--dur-base) var(--ease-spring);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.voice-retry--pill {
+  width: 132px;
+  height: 56px;
+}
+
+.voice-mine[data-pressed='true'],
+.voice-mine:active,
+.voice-retry[data-pressed='true'],
+.voice-retry:active {
+  transform: scale(0.94);
+  transition-duration: var(--dur-instant);
+}
+
+/* ---------- fallback line (6절): no colour, no frame ---------- */
+.voice-fallback-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.voice-help {
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  padding: 0 var(--space-4);
+  border: var(--border-card);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform var(--dur-base) var(--ease-spring);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.voice-help[data-pressed='true'],
+.voice-help:active {
+  transform: scale(0.96);
+  transition-duration: var(--dur-instant);
+}
+
+.voice-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+/* ---------- reduced motion (8절): state by colour, icon and words ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .voice-record[data-nudge],
+  .voice-record-icon,
+  .voice-halo,
+  .voice-mine-icon[data-playing='true'],
+  .voice-mine-ring {
+    animation: none;
+  }
+  .voice-halo {
+    opacity: 0;
+  }
+  /* Reduced motion: no hop, a thicker mint outline instead. */
+  .voice-record[data-nudge] {
+    outline: 3px solid var(--color-mint-edge);
+    outline-offset: 2px;
+  }
+  /* The ring is information (time left): it still fills, in 5 one-second steps. */
+  .voice-ring-fill {
+    animation-timing-function: steps(5, end);
+  }
+  .voice-record:not(:disabled)[data-pressed='true'],
+  .voice-record:not(:disabled):active,
+  .voice-stop[data-pressed='true'],
+  .voice-stop:active,
+  .voice-mine[data-pressed='true'],
+  .voice-mine:active,
+  .voice-retry[data-pressed='true'],
+  .voice-retry:active {
+    transform: none;
+  }
+}

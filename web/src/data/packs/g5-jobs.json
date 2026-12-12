@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "packId": "g5-jobs",
+  "words": [
+    { "id": "scientist", "word": "scientist", "meaningKo": "과학자", "pos": "noun", "difficulty": 3, "pictureOk": false, "dictationOk": true },
+    { "id": "astronaut", "word": "astronaut", "meaningKo": "우주비행사", "pos": "noun", "difficulty": 3, "pictureOk": false, "dictationOk": true },
+    { "id": "firefighter", "word": "firefighter", "meaningKo": "소방관", "pos": "noun", "difficulty": 3, "pictureOk": false, "dictationOk": true },
+    { "id": "mechanic", "word": "mechanic", "meaningKo": "정비사", "pos": "noun", "difficulty": 3, "pictureOk": false, "dictationOk": true },
+    { "id": "detective", "word": "detective", "meaningKo": "탐정", "pos": "noun", "difficulty": 3, "emoji": "🕵️", "pictureOk": false, "dictationOk": true },
+    { "id": "judge", "word": "judge", "meaningKo": "판사", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "artist", "word": "artist", "meaningKo": "화가, 예술가", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "pilot", "word": "pilot", "meaningKo": "조종사", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "farmer", "word": "farmer", "meaningKo": "농부", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "builder", "word": "builder", "meaningKo": "건설 노동자", "pos": "noun", "difficulty": 2, "emoji": "👷", "pictureOk": true, "dictationOk": true },
+    { "id": "police-officer", "word": "police officer", "meaningKo": "경찰관", "pos": "noun", "difficulty": 3, "emoji": "👮", "pictureOk": true, "dictationOk": false },
+    { "id": "singer", "word": "singer", "meaningKo": "가수", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "dentist", "word": "dentist", "meaningKo": "치과 의사", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "nurse", "word": "nurse", "meaningKo": "간호사", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "engineer", "word": "engineer", "meaningKo": "엔지니어, 기술자", "pos": "noun", "difficulty": 3, "pictureOk": false, "dictationOk": true },
+    { "id": "photographer", "word": "photographer", "meaningKo": "사진작가", "pos": "noun", "difficulty": 3, "pictureOk": false, "dictationOk": true }
+  ]
+}

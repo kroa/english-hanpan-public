@@ -1,0 +1,97 @@
+/* 학년 바꾸기 시트 (grade-screens.md 3절). 세로: 하단 시트 / 넓은 가로: 가운데 대화상자(폭 480). */
+.grade-scrim {
+  position: fixed;
+  inset: 0;
+  /* above the corner mute button (z-index 100): the scrim covers it while the sheet is open */
+  z-index: 110;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--color-sheet-scrim);
+}
+
+.grade-sheet {
+  display: grid;
+  gap: var(--space-3);
+  width: min(100%, 520px);
+  max-height: 100dvh;
+  overflow-y: auto;
+  padding: var(--space-3) var(--space-5) calc(var(--space-5) + env(safe-area-inset-bottom));
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lift);
+  outline: none;
+}
+
+.grade-grip {
+  justify-self: center;
+  width: 40px;
+  height: 4px;
+  border-radius: var(--radius-button);
+  background: var(--color-line);
+}
+
+.grade-sheet-title {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-lg);
+}
+
+.grade-sheet-note {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 1rem;
+  word-break: keep-all;
+}
+
+.grade-sheet-go {
+  margin-top: var(--space-2);
+}
+
+.grade-sheet-change {
+  width: 100%;
+  min-height: 64px;
+}
+
+.grade-sheet-cancel {
+  width: 100%;
+  min-height: var(--touch-min);
+  margin-top: calc(var(--space-2) * -1);
+  color: var(--color-ink-soft);
+  text-decoration: underline;
+}
+
+.grade-sheet-kept {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+@media (orientation: landscape) and (min-width: 900px) {
+  .grade-scrim {
+    align-items: center;
+  }
+  .grade-sheet {
+    width: 480px;
+    border-radius: var(--radius-card);
+  }
+  .grade-grip {
+    display: none;
+  }
+}
+
+/* Low landscape screens: tighter, so the 3 x 2 grid and both buttons fit. */
+@media (max-height: 640px) {
+  .grade-sheet {
+    gap: var(--space-2);
+    padding-block: var(--space-3);
+  }
+  .grade-sheet-note {
+    font-size: var(--text-sm);
+  }
+  .grade-sheet-change {
+    min-height: var(--touch-min);
+  }
+}

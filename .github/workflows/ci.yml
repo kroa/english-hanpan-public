@@ -1,0 +1,128 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # PR runs: keep only the newest. main runs: never cancel (a deploy may be in flight).
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  web:
+    name: Checks (typecheck, lint, unit, build; web + worker + shared)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck (web, worker, shared; wrangler types up to date)
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Unit tests
+        run: npm run test -- --reporter=dot
+      - name: Build
+        run: npm run build
+      - name: Worker bundle check (wrangler deploy --dry-run, no credentials)
+        run: npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/bundle"
+
+  # E2E is split into 6 shards running in parallel (T103; 4 to 6 on 2026-12-02 after 847 tests pushed a 4-way shard past 40 min).
+  # Each shard starts its own preview/dev servers (playwright.config.ts webServer), so shards are independent.
+  e2e:
+    name: E2E (shard ${{ matrix.shard }}/6; mobile 390x844, tablet 820x1180, landscape, open, dev)
+    # T117 (정책 결정): E2E runs on PRs only. A merge to main deploys the code the PR's E2E already passed.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: 1
+            main: "--project=mobile --shard=1/3"
+            extra: "--project=mobile-open"
+          - shard: 2
+            main: "--project=mobile --shard=2/3"
+            extra: "--project=mobile-dev --project=tablet-dev"
+          - shard: 3
+            main: "--project=mobile --shard=3/3"
+            extra: ""
+          - shard: 4
+            main: "--project=tablet --shard=1/3"
+            extra: "--project=tablet-open"
+          - shard: 5
+            main: "--project=tablet --shard=2/3"
+            extra: "--project=tablet-landscape"
+          - shard: 6
+            main: "--project=tablet --shard=3/3"
+            extra: ""
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: E2E tests (primary)
+        run: npm run test:e2e -- ${{ matrix.main }}
+      - name: E2E tests (extra)
+        if: matrix.extra != ''
+        run: npm run test:e2e -- ${{ matrix.extra }}
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ matrix.shard }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
+  # Deploy jobs live here (calling deploy.yml) so they can `needs:` the check jobs above in the
+  # same run. A separate workflow_run trigger would need extra plumbing to recover the PR number
+  # and would run with secrets on fork PR heads; this keeps it simple and safe.
+  deploy:
+    name: Deploy (main)
+    needs: [web, e2e]
+    # Deploys only from the public repository (the private source never deploys). e2e is skipped on main (T117); deploy when web passed and e2e did not fail.
+    if: always() && github.repository == 'kroa/english-hanpan-public' && github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.web.result == 'success' && (needs.e2e.result == 'success' || needs.e2e.result == 'skipped')
+    permissions:
+      contents: read
+    uses: ./.github/workflows/deploy.yml
+    with:
+      mode: production
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  preview:
+    name: Preview (PR)
+    needs: [web, e2e]
+    # Same-repository PRs only. Fork PRs get no secrets and are skipped, not failed.
+    if: github.repository == 'kroa/english-hanpan-public' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      mode: preview
+      pr-number: ${{ github.event.pull_request.number }}
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

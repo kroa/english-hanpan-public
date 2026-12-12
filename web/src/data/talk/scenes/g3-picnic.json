@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g3-picnic",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "It's a sunny day. Let's go on a picnic!", "ko": "화창한 날이야. 소풍 가자!", "wordIds": ["sunny"] },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Great idea! Let's go.", "ko": "좋은 생각이야! 가자." },
+        "reply": { "en": "Yay! I have bread and cheese.", "ko": "야호! 나는 빵이랑 치즈가 있어.", "wordIds": ["bread", "cheese"] },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "Great idea! I went yesterday.", "ko": "좋은 생각이야! 나는 어제 갔어." } },
+        { "id": "t1-w2", "line": { "en": "It's a rainy day.", "ko": "비 오는 날이야.", "wordIds": ["rainy"] } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "single",
+      "mongle": { "en": "It's windy! Can you fly my kite?", "ko": "바람이 불어! 내 연 날려 줄래?", "wordIds": ["windy", "kite"] },
+      "answer": {
+        "id": "t2-a",
+        "line": { "en": "Yes, I can. It's fun!", "ko": "응, 할 수 있어. 재밌어!" },
+        "reply": { "en": "Wow! The kite is so high!", "ko": "우와! 연이 정말 높이 떠!", "wordIds": ["kite"] },
+        "next": "t3"
+      },
+      "wrong": [
+        { "id": "t2-w1", "line": { "en": "Yes, it is. It's a kite.", "ko": "응, 맞아. 그건 연이야." } },
+        { "id": "t2-w2", "line": { "en": "Yes, I do. I like it.", "ko": "응, 해. 나는 그게 좋아." } }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "The picnic is over. See you soon!", "ko": "소풍이 끝났어. 곧 또 보자!" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "Bye, Mongle! See you soon!", "ko": "안녕, 몽글아! 곧 또 보자!" },
+        "reply": { "en": "Bye-bye! Thanks for the picnic!", "ko": "안녕! 소풍 같이 가 줘서 고마워!" },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "Hello, Mongle! Nice to meet you!", "ko": "안녕, 몽글아! 만나서 반가워!" } },
+        { "id": "t3-w2", "line": { "en": "Happy birthday, Mongle!", "ko": "생일 축하해, 몽글아!" } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g3-picnic-p1", "turnId": "t1" },
+    { "id": "g3-picnic-p2", "turnId": "t2" },
+    { "id": "g3-picnic-p3", "turnId": "t3" }
+  ]
+}

@@ -1,0 +1,32 @@
+/* Confetti pieces shared by RewardPopup and ConfettiBurst. transform/opacity only. */
+.confetti-piece {
+  position: absolute;
+  top: -6px;
+  left: -5px;
+  width: 10px;
+  height: 14px;
+  border-radius: 3px;
+  will-change: transform, opacity;
+}
+
+.confetti-piece--coral {
+  background: var(--color-coral);
+}
+.confetti-piece--mint {
+  background: var(--color-mint);
+}
+.confetti-piece--sun {
+  background: var(--color-sun);
+}
+.confetti-piece--lavender {
+  background: var(--color-lavender);
+}
+
+.confetti-burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}

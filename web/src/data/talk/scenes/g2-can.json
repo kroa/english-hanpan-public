@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g2-can",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Splash! What can fish do?", "ko": "첨벙! 물고기는 뭘 할 수 있어?", "wordIds": ["fish"] },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Swim!", "ko": "헤엄쳐!", "emoji": "🏊", "wordIds": ["swim"] },
+        "reply": { "en": "Yes! Fish swim and swim!", "ko": "맞아! 물고기는 계속 헤엄쳐!", "wordIds": ["swim"] },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "Climb!", "ko": "올라가!", "emoji": "🧗", "wordIds": ["climb"] } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "single",
+      "mongle": { "en": "What can a monkey do?", "ko": "원숭이는 뭘 할 수 있어?", "wordIds": ["monkey"] },
+      "answer": {
+        "id": "t2-a",
+        "line": { "en": "Climb!", "ko": "올라가!", "emoji": "🧗", "wordIds": ["climb"] },
+        "reply": { "en": "Yes! Monkeys climb trees!", "ko": "맞아! 원숭이는 나무에 올라가!", "wordIds": ["climb"] },
+        "next": "t3"
+      },
+      "wrong": [
+        { "id": "t2-w1", "line": { "en": "Swim!", "ko": "헤엄쳐!", "emoji": "🏊", "wordIds": ["swim"] } }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Tweet! What can a bird do?", "ko": "짹짹! 새는 뭘 할 수 있어?", "wordIds": ["bird"] },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "Sing!", "ko": "노래해!", "emoji": "🎤", "wordIds": ["sing"] },
+        "reply": { "en": "Yes! Birds sing songs!", "ko": "맞아! 새는 노래해!", "wordIds": ["sing"] },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "Cook!", "ko": "요리해!", "emoji": "🍳", "wordIds": ["cook"] } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g2-can-p1", "turnId": "t1" },
+    { "id": "g2-can-p2", "turnId": "t2" },
+    { "id": "g2-can-p3", "turnId": "t3" }
+  ]
+}

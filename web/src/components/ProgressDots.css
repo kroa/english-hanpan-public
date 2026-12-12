@@ -1,0 +1,57 @@
+.progress-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 24px;
+}
+
+.progress-dot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-button);
+  background: var(--color-line);
+  /* color change only: layout never moves */
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-base) var(--ease-spring);
+}
+
+.progress-dot--current {
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--color-ink);
+  background: var(--color-surface);
+  animation: dot-pop var(--dur-base) var(--ease-spring);
+}
+
+.progress-dot--correct {
+  border: 2px solid var(--color-sun-edge);
+  background: var(--color-sun);
+}
+
+.progress-dot--revealed {
+  border: 2px solid var(--color-mint-edge);
+  background: var(--color-mint);
+}
+
+.progress-dot[data-landed='true'] {
+  animation: dot-land var(--dur-base) var(--ease-spring);
+}
+
+@keyframes dot-pop {
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+@keyframes dot-land {
+  50% {
+    transform: scale(1.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-dot {
+    animation: none !important;
+  }
+}

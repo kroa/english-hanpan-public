@@ -1,0 +1,33 @@
+/* Info card (docs/design/components.md "정보 카드"): navy face, white text, no border. */
+.info-card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-navy);
+  color: var(--color-navy-ink);
+  box-shadow: var(--shadow-card);
+}
+
+.info-card-label {
+  margin: 0;
+  color: var(--color-navy-ink-soft);
+  font-size: var(--text-sm);
+}
+
+.info-card-value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.2;
+}
+
+.info-card-note {
+  color: var(--color-navy-ink-soft);
+  font-size: var(--text-sm);
+}
+
+.info-card-note strong {
+  color: var(--color-mint);
+}

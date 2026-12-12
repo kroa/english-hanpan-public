@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g1-farm",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Moo! Who says moo?", "ko": "음매! 누가 음매 해?" },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "The cow!", "ko": "소야!", "emoji": "🐮", "wordIds": ["cow"] },
+        "reply": { "en": "Yes! The cow says moo!", "ko": "맞아! 소가 음매 해!", "wordIds": ["cow"] },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "The duck!", "ko": "오리야!", "emoji": "🦆", "wordIds": ["duck"] } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "single",
+      "mongle": { "en": "Quack! Who says quack?", "ko": "꽥꽥! 누가 꽥꽥 해?" },
+      "answer": {
+        "id": "t2-a",
+        "line": { "en": "The duck!", "ko": "오리야!", "emoji": "🦆", "wordIds": ["duck"] },
+        "reply": { "en": "Yes! The duck says quack!", "ko": "맞아! 오리가 꽥꽥 해!", "wordIds": ["duck"] },
+        "next": "t3"
+      },
+      "wrong": [
+        { "id": "t2-w1", "line": { "en": "The pig!", "ko": "돼지야!", "emoji": "🐷", "wordIds": ["pig"] } }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Oink! Who says oink?", "ko": "꿀꿀! 누가 꿀꿀 해?" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "The pig!", "ko": "돼지야!", "emoji": "🐷", "wordIds": ["pig"] },
+        "reply": { "en": "Yay! Farm friends are fun!", "ko": "야호! 농장 친구들은 재밌어!" },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "The cow!", "ko": "소야!", "emoji": "🐮", "wordIds": ["cow"] } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g1-farm-p1", "turnId": "t1" },
+    { "id": "g1-farm-p2", "turnId": "t2" },
+    { "id": "g1-farm-p3", "turnId": "t3" }
+  ]
+}

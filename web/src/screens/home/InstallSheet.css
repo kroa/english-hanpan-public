@@ -1,0 +1,116 @@
+.install-scrim {
+  position: fixed;
+  inset: 0;
+  /* above the corner mute button (z-index 100) */
+  z-index: 110;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--color-install-scrim);
+}
+
+.install-sheet {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 560px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  padding: var(--space-3) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
+  border: var(--border-card);
+  border-bottom: 0;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--color-surface);
+  outline: none;
+}
+
+.install-grip {
+  justify-self: center;
+  width: 40px;
+  height: 4px;
+  border-radius: var(--radius-button);
+  background: var(--color-line);
+}
+
+.install-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.install-sheet-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-lg);
+}
+
+.install-steps {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.install-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-min);
+}
+
+.install-step-no {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-button);
+  background: var(--color-mint);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+}
+
+.install-step-text {
+  flex: 1;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  /* break at spaces only: no single Korean syllable orphaned on the next line */
+  word-break: keep-all;
+}
+
+.install-step-art {
+  display: inline-flex;
+  color: var(--color-ink-soft);
+}
+
+/* points at Safari's bottom toolbar; transform only */
+.install-arrow {
+  display: inline-flex;
+  justify-self: center;
+  color: var(--color-ink-soft);
+  transform: rotate(90deg);
+  animation: install-nudge 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes install-nudge {
+  from {
+    transform: rotate(90deg) translateX(0);
+  }
+  to {
+    transform: rotate(90deg) translateX(4px);
+  }
+}
+
+.install-close {
+  justify-self: center;
+  min-width: 160px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .install-arrow {
+    animation: none;
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g2-move",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Let's run, friend!", "ko": "친구야, 달리자!", "wordIds": ["run"] },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "I can run!", "ko": "나는 달릴 수 있어!", "emoji": "🏃", "wordIds": ["run"] },
+        "reply": { "en": "Wow! You run fast!", "ko": "우와! 너 빨리 달린다!", "wordIds": ["run"] },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "I can sleep.", "ko": "나는 잘 수 있어.", "emoji": "😴", "wordIds": ["sleep"] } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "single",
+      "mongle": { "en": "Now jump, jump, jump!", "ko": "이제 점프, 점프, 점프!", "wordIds": ["jump"] },
+      "answer": {
+        "id": "t2-a",
+        "line": { "en": "I can jump!", "ko": "나는 뛸 수 있어!", "emoji": "🦘", "wordIds": ["jump"] },
+        "reply": { "en": "Great jump!", "ko": "멋진 점프야!", "wordIds": ["jump"] },
+        "next": "t3"
+      },
+      "wrong": [
+        { "id": "t2-w1", "line": { "en": "I can sing.", "ko": "나는 노래할 수 있어.", "emoji": "🎤", "wordIds": ["sing"] } }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Let's dance!", "ko": "같이 춤추자!", "wordIds": ["dance"] },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "Yes, let's dance!", "ko": "좋아, 춤추자!", "emoji": "💃", "wordIds": ["dance"] },
+        "reply": { "en": "Yay! Bye-bye, friend!", "ko": "야호! 잘 가, 친구야!" },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "No, let's sleep.", "ko": "아니, 자자.", "emoji": "😴", "wordIds": ["sleep"] } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g2-move-p1", "turnId": "t1" },
+    { "id": "g2-move-p2", "turnId": "t2" },
+    { "id": "g2-move-p3", "turnId": "t3" }
+  ]
+}

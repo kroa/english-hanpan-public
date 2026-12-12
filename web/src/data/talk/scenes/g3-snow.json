@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g3-snow",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Brr! It is snowy. What should we wear?", "ko": "으슬슬! 눈이 와. 뭘 입을까?", "wordIds": ["snowy"] },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Let's wear gloves and a scarf.", "ko": "장갑이랑 목도리를 하자.", "wordIds": ["gloves", "scarf"] },
+        "reply": { "en": "Good! Now we are warm.", "ko": "좋아! 이제 따뜻해." },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "Let's wear sunglasses and shorts.", "ko": "선글라스랑 반바지를 입자.", "wordIds": ["sunglasses"] } },
+        { "id": "t1-w2", "line": { "en": "Let's wear a swimsuit.", "ko": "수영복을 입자." } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "Let's make a snowman! What color scarf do you want?", "ko": "눈사람을 만들자! 무슨 색 목도리가 좋아?", "wordIds": ["snowman"] },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "I want a red scarf.", "ko": "나는 빨간 목도리가 좋아.", "wordIds": ["red", "scarf"] },
+          "reply": { "en": "Nice! Red looks great.", "ko": "좋아! 빨강이 멋져.", "wordIds": ["red"] },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "I want a blue scarf.", "ko": "나는 파란 목도리가 좋아.", "wordIds": ["blue", "scarf"] },
+          "reply": { "en": "Cool! Blue is pretty.", "ko": "멋져! 파랑이 예뻐.", "wordIds": ["blue"] },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "I want a green scarf.", "ko": "나는 초록 목도리가 좋아.", "wordIds": ["green", "scarf"] },
+          "reply": { "en": "Great! Green is fun.", "ko": "좋아! 초록이 재밌어.", "wordIds": ["green"] },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "The sun comes out. What happens to the snowman?", "ko": "해가 나왔어. 눈사람은 어떻게 될까?", "wordIds": ["snowman"] },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "It melts.", "ko": "녹아." },
+        "reply": { "en": "Yes! Spring is coming!", "ko": "맞아! 봄이 오고 있어!", "wordIds": ["spring"] },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "It grows bigger.", "ko": "더 커져." } },
+        { "id": "t3-w2", "line": { "en": "It turns into a cat.", "ko": "고양이로 변해.", "wordIds": ["cat"] } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g3-snow-p1", "turnId": "t1" },
+    { "id": "g3-snow-p2", "turnId": "t2" },
+    { "id": "g3-snow-p3", "turnId": "t3" }
+  ]
+}

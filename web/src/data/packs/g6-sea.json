@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "packId": "g6-sea",
+  "words": [
+    { "id": "whale", "word": "whale", "meaningKo": "고래", "pos": "noun", "difficulty": 2, "emoji": "🐳", "pictureOk": true, "dictationOk": false },
+    { "id": "dolphin", "word": "dolphin", "meaningKo": "돌고래", "pos": "noun", "difficulty": 3, "emoji": "🐬", "pictureOk": true, "dictationOk": true },
+    { "id": "octopus", "word": "octopus", "meaningKo": "문어", "pos": "noun", "difficulty": 3, "emoji": "🐙", "pictureOk": true, "dictationOk": true },
+    { "id": "squid", "word": "squid", "meaningKo": "오징어", "pos": "noun", "difficulty": 2, "emoji": "🦑", "pictureOk": true, "dictationOk": true },
+    { "id": "lobster", "word": "lobster", "meaningKo": "바닷가재", "pos": "noun", "difficulty": 3, "emoji": "🦞", "pictureOk": true, "dictationOk": true },
+    { "id": "shrimp", "word": "shrimp", "meaningKo": "새우", "pos": "noun", "difficulty": 2, "emoji": "🦐", "pictureOk": true, "dictationOk": true },
+    { "id": "crab", "word": "crab", "meaningKo": "게", "pos": "noun", "difficulty": 1, "emoji": "🦀", "pictureOk": true, "dictationOk": true },
+    { "id": "turtle", "word": "turtle", "meaningKo": "거북", "pos": "noun", "difficulty": 2, "emoji": "🐢", "pictureOk": true, "dictationOk": true },
+    { "id": "seashell", "word": "seashell", "meaningKo": "조개껍데기", "pos": "noun", "difficulty": 3, "emoji": "🐚", "pictureOk": true, "dictationOk": true },
+    { "id": "oyster", "word": "oyster", "meaningKo": "굴", "pos": "noun", "difficulty": 3, "emoji": "🦪", "pictureOk": false, "dictationOk": true },
+    { "id": "pufferfish", "word": "pufferfish", "meaningKo": "복어", "pos": "noun", "difficulty": 3, "emoji": "🐡", "pictureOk": true, "dictationOk": true },
+    { "id": "tropical-fish", "word": "tropical fish", "meaningKo": "열대어", "pos": "noun", "difficulty": 3, "emoji": "🐠", "pictureOk": true, "dictationOk": false },
+    { "id": "fishing", "word": "fishing", "meaningKo": "낚시", "pos": "noun", "difficulty": 2, "emoji": "🎣", "pictureOk": true, "dictationOk": true },
+    { "id": "jellyfish", "word": "jellyfish", "meaningKo": "해파리", "pos": "noun", "difficulty": 3, "pictureOk": false, "dictationOk": true },
+    { "id": "starfish", "word": "starfish", "meaningKo": "불가사리", "pos": "noun", "difficulty": 3, "pictureOk": false, "dictationOk": true },
+    { "id": "seaweed", "word": "seaweed", "meaningKo": "해초, 김", "pos": "noun", "difficulty": 3, "pictureOk": false, "dictationOk": true },
+    { "id": "coral", "word": "coral", "meaningKo": "산호", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "wave", "word": "wave", "meaningKo": "파도", "pos": "noun", "difficulty": 1, "pictureOk": false, "dictationOk": true },
+    { "id": "tide", "word": "tide", "meaningKo": "밀물과 썰물", "pos": "noun", "difficulty": 1, "pictureOk": false, "dictationOk": false },
+    { "id": "shore", "word": "shore", "meaningKo": "바닷가", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "sand", "word": "sand", "meaningKo": "모래", "pos": "noun", "difficulty": 1, "pictureOk": false, "dictationOk": true },
+    { "id": "dive", "word": "dive", "meaningKo": "물속으로 뛰어들다", "pos": "verb", "difficulty": 1, "pictureOk": false, "dictationOk": true, "exampleEn": "The turtle can dive deep.", "exampleKo": "거북이는 깊이 잠수할 수 있어요." },
+    { "id": "deep", "word": "deep", "meaningKo": "깊은", "pos": "adjective", "difficulty": 1, "pictureOk": false, "dictationOk": true, "exampleEn": "The sea is deep.", "exampleKo": "바다는 깊어요." }
+  ]
+}

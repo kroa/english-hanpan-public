@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g5-directions",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Hi, friend! I'm lost. Can you help me?", "ko": "안녕, 친구야! 길을 잃었어. 도와줄래?" },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Sure! Where do you want to go?", "ko": "그럼! 어디에 가고 싶어?" },
+        "reply": {
+          "en": "I want to go to the library near the park.",
+          "ko": "공원 근처 도서관에 가고 싶어.",
+          "wordIds": ["library", "park"]
+        },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "Sure! Where did you go yesterday?", "ko": "그럼! 어제 어디에 갔어?" } },
+        { "id": "t1-w2", "line": { "en": "Sure! What do you want to eat?", "ko": "그럼! 뭐 먹고 싶어?" } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "How can I get there?", "ko": "거기에 어떻게 가?" },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "Walk straight and turn left at the bank.", "ko": "곧장 걷다가 은행에서 왼쪽으로 돌아.", "wordIds": ["bank"] },
+          "reply": { "en": "Got it! I see the bank now.", "ko": "알겠어! 이제 은행이 보여.", "wordIds": ["bank"] },
+          "next": "t3a"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "Take the subway to the station.", "ko": "지하철을 타고 역까지 가.", "wordIds": ["subway", "station"] },
+          "reply": { "en": "Good idea! The subway is fast.", "ko": "좋은 생각이야! 지하철은 빨라.", "wordIds": ["subway"] },
+          "next": "t3b"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "Go across the bridge.", "ko": "다리를 건너가.", "wordIds": ["bridge"] },
+          "reply": { "en": "Okay! I can see the bridge.", "ko": "알았어! 다리가 보여.", "wordIds": ["bridge"] },
+          "next": "t3a"
+        }
+      ]
+    },
+    {
+      "id": "t3a",
+      "kind": "single",
+      "mongle": { "en": "I'm at the corner. Which way should I go?", "ko": "모퉁이에 왔어. 어느 쪽으로 가야 해?" },
+      "answer": {
+        "id": "t3a-a",
+        "line": { "en": "Turn left here.", "ko": "여기서 왼쪽으로 돌아." },
+        "reply": { "en": "Great! I see the library now.", "ko": "좋아! 이제 도서관이 보여.", "wordIds": ["library"] },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3a-w1", "line": { "en": "Turn right here.", "ko": "여기서 오른쪽으로 돌아." } },
+        { "id": "t3a-w2", "line": { "en": "I turned left yesterday.", "ko": "나는 어제 왼쪽으로 돌았어." } }
+      ]
+    },
+    {
+      "id": "t3b",
+      "kind": "single",
+      "mongle": { "en": "I'm at the station. How do I get to the library?", "ko": "역에 도착했어. 도서관에는 어떻게 가?", "wordIds": ["station", "library"] },
+      "answer": {
+        "id": "t3b-a",
+        "line": { "en": "Go out and walk to the park.", "ko": "나가서 공원 쪽으로 걸어가.", "wordIds": ["park"] },
+        "reply": { "en": "I see the park and the library!", "ko": "공원이랑 도서관이 보여!", "wordIds": ["park", "library"] },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3b-w1", "line": { "en": "Go out and walk to the airport.", "ko": "나가서 공항 쪽으로 걸어가.", "wordIds": ["airport"] } },
+        { "id": "t3b-w2", "line": { "en": "I went to the park yesterday.", "ko": "나는 어제 공원에 갔어.", "wordIds": ["park"] } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "single",
+      "mongle": { "en": "You helped me a lot! Thank you!", "ko": "정말 많이 도와줬어! 고마워!" },
+      "answer": {
+        "id": "t4-a",
+        "line": { "en": "You're welcome! Have fun.", "ko": "천만에! 즐겁게 보내." },
+        "reply": { "en": "I will! See you soon, friend!", "ko": "그럴게! 곧 또 보자, 친구야!" },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t4-w1", "line": { "en": "Please help me, Mongle.", "ko": "몽글아, 나를 도와줘." } },
+        { "id": "t4-w2", "line": { "en": "I helped you yesterday.", "ko": "내가 어제 너를 도와줬어." } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g5-directions-p1", "turnId": "t1" },
+    { "id": "g5-directions-p2", "turnId": "t2" },
+    { "id": "g5-directions-p3", "turnId": "t4" }
+  ]
+}

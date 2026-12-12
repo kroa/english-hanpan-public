@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "seasons": [
+    {
+      "id": "winter-2026",
+      "start": "2026-12-06",
+      "showUntil": "2027-02-28"
+    }
+  ]
+}

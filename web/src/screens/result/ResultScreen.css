@@ -1,0 +1,235 @@
+.result {
+  --result-mascot: 120px;
+  position: relative;
+  min-height: 100dvh;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(var(--space-6) + env(safe-area-inset-top)) var(--space-4) 0;
+}
+
+[data-grade='1-2'] .result {
+  --result-mascot: 144px;
+}
+
+[data-grade='5-6'] .result {
+  --result-mascot: 96px;
+}
+
+@media (min-width: 600px) {
+  .result {
+    padding-top: var(--space-8);
+  }
+}
+
+.result-body {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  /* room for the fixed button bar */
+  padding-bottom: 220px;
+  text-align: center;
+}
+
+/* Column wrappers only exist as boxes on wide landscape screens (T100); in portrait their children are grid items as before. */
+.result-main,
+.result-side {
+  display: contents;
+}
+
+/* Plain grid items everywhere but the handwriting dictation result, where the star pill and streak chip share a row. */
+.result-rewards {
+  display: contents;
+}
+
+.result--self-check .result-rewards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.result--self-check .result-rewards .streak-chip {
+  margin-top: 0;
+}
+
+.result--self-check .result-rewards .owned-line {
+  order: 1;
+  flex-basis: 100%;
+}
+
+.result-mascot,
+.result-mascot-jump {
+  display: inline-flex;
+}
+
+.result-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-xl);
+  line-height: 1.2;
+}
+
+.result-stars {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-1);
+}
+
+.result-star {
+  display: inline-flex;
+}
+
+.result-star--empty .star-icon {
+  stroke-dasharray: 3 3;
+}
+
+.result-score {
+  margin: var(--space-1) 0 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 72px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-note {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-strong);
+}
+
+.result-confetti {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+.result-words {
+  width: 100%;
+  margin-top: var(--space-2);
+  padding: var(--space-4);
+  border: var(--border-card);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  text-align: left;
+}
+
+.result-words-title {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-md);
+}
+
+.result-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+}
+
+.result-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  padding: var(--space-5) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, transparent, var(--color-bg) var(--space-5));
+}
+
+.result-bar-inner {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.result-bar .btn {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.result-primary.btn {
+  min-height: 64px;
+  margin-bottom: var(--button-depth);
+}
+
+.result-done {
+  margin: 0;
+  padding: var(--space-4);
+  border: 1.5px solid var(--color-mint-edge);
+  border-radius: var(--radius-card);
+  background: var(--color-mint-tint);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  text-align: center;
+}
+
+/*
+ * T100 가로·넓은 화면 (docs/design/landscape-layout.md 4.3). W = (orientation: landscape) and (min-width: 900px).
+ * 왼쪽: 마스코트·제목·별·점수·칩 / 오른쪽: 단어 카드(넘치면 이 단만 스크롤). 버튼 두 개는 아래 한 줄.
+ */
+@media (orientation: landscape) and (min-width: 900px) {
+  .result {
+    --result-mascot: 120px;
+    width: min(960px, 100% - 2 * var(--space-6));
+    max-width: none;
+    padding-inline: 0;
+  }
+  [data-grade='1-2'] .result {
+    --result-mascot: 140px;
+  }
+  [data-grade='5-6'] .result {
+    --result-mascot: 96px;
+  }
+  .result-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+    align-items: start;
+    padding-bottom: 96px;
+  }
+  .result-main {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-3);
+  }
+  .result-side {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    max-height: calc(100dvh - var(--space-8) - 120px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--space-1);
+    margin: calc(-1 * var(--space-1));
+    border-radius: var(--radius-card);
+  }
+  .result-side .result-words {
+    margin-top: 0;
+  }
+  .result-title {
+    font-size: calc(var(--text-xl) + 2px);
+  }
+  .result-bar {
+    padding-top: var(--space-4);
+  }
+  .result-bar-inner {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    align-items: start;
+    gap: var(--space-4);
+    max-width: 640px;
+  }
+  .result-bar .btn {
+    min-height: 64px;
+  }
+}

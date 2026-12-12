@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g6-lab",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Which tool makes small things look big?", "ko": "작은 걸 크게 보여 주는 도구는?" },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "A microscope does.", "ko": "현미경이 해.", "wordIds": ["microscope"] },
+        "reply": { "en": "Yes! A microscope shows tiny things.", "ko": "맞아! 현미경은 아주 작은 걸 보여 줘.", "wordIds": ["microscope"] },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "A compass does.", "ko": "나침반이 해.", "wordIds": ["compass"] } },
+        { "id": "t1-w2", "line": { "en": "A thermometer does.", "ko": "온도계가 해.", "wordIds": ["thermometer"] } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "Let's try an experiment! What should we test?", "ko": "실험을 해 보자! 뭘 시험해 볼까?" },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "Let's test a magnet.", "ko": "자석을 시험해 보자.", "wordIds": ["magnet"] },
+          "reply": { "en": "Cool! A magnet pulls some metal things.", "ko": "멋져! 자석은 어떤 금속을 끌어당겨.", "wordIds": ["magnet"] },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "Let's test a battery.", "ko": "배터리를 시험해 보자.", "wordIds": ["battery"] },
+          "reply": { "en": "Nice! A battery gives power.", "ko": "좋아! 배터리는 힘을 줘.", "wordIds": ["battery"] },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "Let's test how plants grow.", "ko": "식물이 어떻게 자라는지 보자." },
+          "reply": { "en": "Great! Plants need water and sun.", "ko": "좋아! 식물은 물과 햇빛이 필요해." },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Safety first! What should we wear in the lab?", "ko": "안전이 먼저야! 실험실에서 뭘 써야 해?" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "We should wear safety goggles.", "ko": "보안경을 써야 해." },
+        "reply": { "en": "Right! Safety keeps us happy.", "ko": "맞아! 안전하면 모두 행복해." },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "We should wear sunglasses.", "ko": "선글라스를 써야 해.", "wordIds": ["sunglasses"] } },
+        { "id": "t3-w2", "line": { "en": "We should wear a scarf and a coat.", "ko": "목도리와 외투를 써야 해.", "wordIds": ["scarf", "coat"] } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "single",
+      "mongle": { "en": "Great work, scientist! Do you like science?", "ko": "잘했어, 과학자님! 과학 좋아해?", "wordIds": ["scientist"] },
+      "answer": {
+        "id": "t4-a",
+        "line": { "en": "Yes! I love learning new things.", "ko": "응! 새로운 걸 배우는 게 좋아." },
+        "reply": { "en": "Me too! Let's do more experiments soon.", "ko": "나도! 곧 실험 더 하자." },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t4-w1", "line": { "en": "Yes! I learned it yesterday.", "ko": "응! 나는 어제 배웠어." } },
+        { "id": "t4-w2", "line": { "en": "Please learn with me, Mongle.", "ko": "몽글아, 나랑 같이 배우자." } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g6-lab-p1", "turnId": "t1" },
+    { "id": "g6-lab-p2", "turnId": "t2" },
+    { "id": "g6-lab-p3", "turnId": "t4" }
+  ]
+}

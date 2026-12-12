@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g5-airport",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "I'm at the airport. I'm going on a trip!", "ko": "나는 공항에 있어. 여행을 떠나!", "wordIds": ["airport"] },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Wow! Where are you going?", "ko": "우와! 어디로 가?" },
+        "reply": { "en": "I'm going to the beach by airplane.", "ko": "비행기를 타고 해변에 가.", "wordIds": ["beach", "airplane"] },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "Wow! I went on a trip yesterday.", "ko": "우와! 나는 어제 여행을 갔어." } },
+        { "id": "t1-w2", "line": { "en": "Wow! What do you want to eat?", "ko": "우와! 뭐 먹고 싶어?" } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "What should I pack in my luggage?", "ko": "짐 가방에 뭘 넣을까?", "wordIds": ["luggage"] },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "Pack your sunglasses and a hat.", "ko": "선글라스랑 모자를 챙겨.", "wordIds": ["sunglasses"] },
+          "reply": { "en": "Good idea! The sun is strong.", "ko": "좋은 생각이야! 햇볕이 강해." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "Pack your umbrella and a coat.", "ko": "우산이랑 외투를 챙겨.", "wordIds": ["umbrella", "coat"] },
+          "reply": { "en": "Smart! It might rain.", "ko": "똑똑하다! 비가 올 수도 있어." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "Pack your camera and some snacks.", "ko": "카메라랑 간식을 챙겨." },
+          "reply": { "en": "Yum! I love snacks.", "ko": "냠! 나는 간식이 좋아." },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Here's my ticket. What should I do next?", "ko": "내 표 여기 있어. 다음엔 뭘 해야 해?", "wordIds": ["ticket"] },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "Go to the gate and wait there.", "ko": "게이트로 가서 거기서 기다려." },
+        "reply": { "en": "Okay! I see my airplane.", "ko": "알았어! 내 비행기가 보여.", "wordIds": ["airplane"] },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "Go to the kitchen and cook rice.", "ko": "부엌에 가서 밥을 해.", "wordIds": ["rice"] } },
+        { "id": "t3-w2", "line": { "en": "Go to bed and sleep.", "ko": "침대로 가서 자.", "wordIds": ["sleep"] } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "single",
+      "mongle": { "en": "The plane is ready. Thank you for your help!", "ko": "비행기가 준비됐어. 도와줘서 고마워!" },
+      "answer": {
+        "id": "t4-a",
+        "line": { "en": "You're welcome! Have a nice trip.", "ko": "천만에! 즐거운 여행 해." },
+        "reply": { "en": "I will! Bye, friend!", "ko": "그럴게! 안녕, 친구야!" },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t4-w1", "line": { "en": "Please help me, Mongle.", "ko": "몽글아, 나를 도와줘." } },
+        { "id": "t4-w2", "line": { "en": "I helped you yesterday.", "ko": "내가 어제 너를 도와줬어." } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g5-airport-p1", "turnId": "t1" },
+    { "id": "g5-airport-p2", "turnId": "t2" },
+    { "id": "g5-airport-p3", "turnId": "t4" }
+  ]
+}

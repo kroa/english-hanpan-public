@@ -1,0 +1,65 @@
+/* Install button: flat, quiet, last line of the home flow (install-button.md 2~3절). */
+.home-install {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-6);
+  padding-bottom: var(--space-4);
+}
+
+.install-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  padding: 0 var(--space-5);
+  border: var(--border-card);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-ink-soft);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transform: scale(1);
+  transition: transform var(--dur-base) var(--ease-spring);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.install-btn--icon {
+  width: var(--touch-min);
+  padding: 0;
+}
+
+.install-btn[data-pressed='true'] {
+  transform: scale(var(--press-scale, 0.96));
+}
+
+.install-btn:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* landscape W: the bottom of the left column (its own grid row, under the main column) */
+@media (orientation: landscape) and (min-width: 900px) {
+  .home-install {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: var(--space-3);
+    padding-bottom: 0;
+  }
+}
+
+/* XL (height <= 600): icon only, 56px */
+@media (orientation: landscape) and (min-width: 900px) and (max-height: 600px) {
+  .install-btn-text {
+    display: none;
+  }
+  .install-btn {
+    width: var(--touch-min);
+    padding: 0;
+  }
+}

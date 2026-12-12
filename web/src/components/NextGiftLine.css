@@ -1,0 +1,111 @@
+.closet-gift {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 80px; /* the same for every grade band, so the stage above keeps one height */
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--color-navy);
+  color: var(--color-navy-ink);
+}
+
+.closet-gift-done {
+  flex: 1;
+  text-align: center;
+  font-weight: 700;
+}
+
+.closet-gift-art {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-chip);
+  background: var(--color-surface);
+}
+
+.closet-gift-img {
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  object-fit: contain;
+}
+
+.closet-gift-body {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+
+.closet-gift-label {
+  font-weight: 700;
+}
+
+.closet-gift-bar {
+  display: block;
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-button);
+  background: var(--color-navy-ink-soft);
+}
+
+.closet-gift-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-button);
+  background: var(--color-sun);
+  transform-origin: left center;
+}
+
+.closet-gift-left {
+  color: var(--color-navy-ink-soft);
+  font-size: var(--text-xs);
+}
+
+.closet-gift-stars {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+
+.closet-gift-star {
+  display: inline-flex;
+  flex: none;
+}
+
+.closet-gift-meter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 180px;
+}
+
+.closet-gift-meter-star {
+  display: inline-flex;
+  flex: none;
+}
+
+.closet-gift-meter-track {
+  position: relative;
+  display: block;
+  flex: 1;
+  height: 14px;
+  overflow: hidden;
+  border-radius: var(--radius-button);
+  background: var(--color-ink-soft);
+}
+
+.closet-gift-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-navy);
+  transform: translateX(-50%);
+  pointer-events: none;
+}

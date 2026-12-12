@@ -1,0 +1,110 @@
+/* 화면 키보드 (docs/design/spelling-dictation.md 3-3절). 키는 모두 56x56px 이상. transform/opacity만 움직인다. */
+.letter-keyboard {
+  --key-gap: 6px;
+  display: grid;
+  gap: var(--key-gap);
+  width: 100%;
+  max-width: 614px;
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.letter-keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: var(--key-gap);
+}
+
+.letter-key {
+  display: inline-grid;
+  place-items: center;
+  flex: 1 1 0;
+  min-width: var(--touch-min);
+  height: var(--touch-min);
+  padding: 0;
+  border: var(--border-card);
+  border-bottom: 3px solid var(--color-disabled-edge);
+  border-radius: var(--radius-chip);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: var(--font-weight-strong);
+  font-size: 1.375rem;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.letter-key:not(:disabled):active {
+  background: var(--color-mint-tint);
+  border-color: var(--color-mint-edge);
+}
+
+.letter-key:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* abc: six columns; the erase key takes the four free columns of the last row */
+.letter-keyboard[data-layout='abc'] .letter-key {
+  flex: 0 0 calc((100% - 5 * var(--key-gap)) / 6);
+  min-width: 0;
+}
+
+.letter-keyboard[data-layout='abc'] .letter-key--erase {
+  flex: 0 0 calc((100% - 5 * var(--key-gap)) / 6 * 4 + 3 * var(--key-gap));
+  background: var(--color-disabled);
+  color: var(--color-disabled-ink);
+}
+
+/* qwerty: keys of 56px, rows centred */
+.letter-keyboard[data-layout='qwerty'] .letter-key {
+  flex: 0 0 var(--touch-min);
+}
+
+.letter-keyboard[data-layout='qwerty'] .letter-key--erase {
+  flex: 0 0 calc(var(--touch-min) * 2);
+  background: var(--color-disabled);
+  color: var(--color-disabled-ink);
+}
+
+/* Sentence dictation (sentence-dictation.md 5절, ADR 0018 PR4): space, Shift and the grade 6 marks. */
+.letter-keyboard[data-layout='abc'][data-space='true'] .letter-key--space,
+.letter-keyboard[data-layout='abc'][data-space='true'] .letter-key--erase {
+  flex: 0 0 calc((100% - 5 * var(--key-gap)) / 6 * 2 + var(--key-gap));
+}
+
+.letter-keyboard[data-layout='qwerty'] .letter-key--space {
+  flex: 0 0 calc(var(--touch-min) * 5 + var(--key-gap) * 4);
+}
+
+.letter-key-space-bar {
+  display: block;
+  width: 60%;
+  max-width: 120px;
+  height: 0;
+  border-bottom: 3px solid var(--color-ink-soft);
+  border-radius: 2px;
+  transform: translateY(8px);
+}
+
+.letter-key--mark {
+  font-size: 1.625rem;
+}
+
+.letter-key--shift {
+  color: var(--color-ink);
+}
+
+.letter-key--shift[aria-pressed='true'] {
+  border: 2px solid var(--color-ink);
+  border-bottom-width: 3px;
+  background: var(--color-mint-tint);
+}
+
+/* "거의 다 왔어": a mint ring around Shift and the end marks for 2s (the scale pulse is Framer Motion). */
+.letter-key--pulse {
+  box-shadow: 0 0 0 5px var(--color-mint);
+}

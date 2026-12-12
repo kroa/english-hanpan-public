@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "packId": "g2-home",
+  "words": [
+    { "id": "house", "word": "house", "meaningKo": "집", "pos": "noun", "difficulty": 1, "emoji": "🏠", "pictureOk": true, "dictationOk": true },
+    { "id": "door", "word": "door", "meaningKo": "문", "pos": "noun", "difficulty": 1, "emoji": "🚪", "pictureOk": true, "dictationOk": true },
+    { "id": "window", "word": "window", "meaningKo": "창문", "pos": "noun", "difficulty": 2, "emoji": "🪟", "pictureOk": true, "dictationOk": true },
+    { "id": "bed", "word": "bed", "meaningKo": "침대", "pos": "noun", "difficulty": 1, "emoji": "🛏️", "pictureOk": true, "dictationOk": true },
+    { "id": "chair", "word": "chair", "meaningKo": "의자", "pos": "noun", "difficulty": 2, "emoji": "🪑", "pictureOk": true, "dictationOk": true },
+    { "id": "sofa", "word": "sofa", "meaningKo": "소파", "pos": "noun", "difficulty": 1, "emoji": "🛋️", "pictureOk": true, "dictationOk": true },
+    { "id": "key", "word": "key", "meaningKo": "열쇠", "pos": "noun", "difficulty": 1, "emoji": "🔑", "pictureOk": true, "dictationOk": true },
+    { "id": "baby", "word": "baby", "meaningKo": "아기", "pos": "noun", "difficulty": 1, "emoji": "👶", "pictureOk": true, "dictationOk": true },
+    { "id": "family", "word": "family", "meaningKo": "가족", "pos": "noun", "difficulty": 2, "emoji": "👪", "pictureOk": true, "dictationOk": true },
+    { "id": "grandma", "word": "grandma", "meaningKo": "할머니", "pos": "noun", "difficulty": 2, "emoji": "👵", "pictureOk": true, "dictationOk": true },
+    { "id": "grandpa", "word": "grandpa", "meaningKo": "할아버지", "pos": "noun", "difficulty": 2, "emoji": "👴", "pictureOk": true, "dictationOk": true },
+    { "id": "mom", "word": "mom", "meaningKo": "엄마", "pos": "noun", "difficulty": 1, "pictureOk": false, "dictationOk": true },
+    { "id": "dad", "word": "dad", "meaningKo": "아빠", "pos": "noun", "difficulty": 1, "pictureOk": false, "dictationOk": true },
+    { "id": "brother", "word": "brother", "meaningKo": "형, 오빠, 남동생", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "sister", "word": "sister", "meaningKo": "누나, 언니, 여동생", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "room", "word": "room", "meaningKo": "방", "pos": "noun", "difficulty": 1, "pictureOk": false, "dictationOk": true }
+  ]
+}

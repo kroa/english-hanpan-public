@@ -1,0 +1,7 @@
+.treasure-box {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  transform-origin: 50% 90%;
+  will-change: transform;
+}

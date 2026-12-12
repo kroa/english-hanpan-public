@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g6-nature",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "We are in a forest. How can we keep it clean?", "ko": "우리는 숲에 있어. 어떻게 깨끗하게 지킬까?", "wordIds": ["forest"] },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "We can pick up trash.", "ko": "쓰레기를 주울 수 있어." },
+        "reply": { "en": "Right! Clean forests are homes for animals.", "ko": "맞아! 깨끗한 숲은 동물의 집이야.", "wordIds": ["forest"] },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "We can leave our trash here.", "ko": "쓰레기를 여기에 두고 가자." } },
+        { "id": "t1-w2", "line": { "en": "We can throw trash in the river.", "ko": "강에 쓰레기를 던지자.", "wordIds": ["throw"] } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "Look at the waterfall! How do you feel?", "ko": "폭포를 봐! 기분이 어때?", "wordIds": ["waterfall"] },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "I feel calm and happy.", "ko": "마음이 편안하고 행복해." },
+          "reply": { "en": "Me too! The sound is so relaxing.", "ko": "나도! 물소리가 정말 편안해." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "I feel small next to the mountain.", "ko": "산 옆에 있으니 내가 작게 느껴져.", "wordIds": ["mountain"] },
+          "reply": { "en": "Nature is big and strong.", "ko": "자연은 크고 강해." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "I feel excited to explore.", "ko": "탐험하려니 신나." },
+          "reply": { "en": "Let's go! Watch your step.", "ko": "가자! 발밑을 조심해." },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "How can we save water at home?", "ko": "집에서 어떻게 물을 아낄 수 있을까?" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "We can turn off the tap.", "ko": "수도꼭지를 잠글 수 있어." },
+        "reply": { "en": "Yes! Small actions help the earth.", "ko": "맞아! 작은 행동이 지구를 도와.", "wordIds": ["earth"] },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "We can leave the tap open.", "ko": "수도꼭지를 열어 두자." } },
+        { "id": "t3-w2", "line": { "en": "We can wash the car every day.", "ko": "매일 자동차를 씻자.", "wordIds": ["car"] } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "single",
+      "mongle": { "en": "Nature is amazing! Do you want to protect it?", "ko": "자연은 정말 놀라워! 지키고 싶어?" },
+      "answer": {
+        "id": "t4-a",
+        "line": { "en": "Yes! Let's protect the ocean and forests.", "ko": "응! 바다와 숲을 지키자.", "wordIds": ["ocean", "forest"] },
+        "reply": { "en": "Great! You're a friend of nature.", "ko": "좋아! 너는 자연의 친구야." },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t4-w1", "line": { "en": "Yes! I protected it yesterday.", "ko": "응! 나는 어제 지켰어." } },
+        { "id": "t4-w2", "line": { "en": "Please protect me, Mongle.", "ko": "몽글아, 나를 지켜 줘." } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g6-nature-p1", "turnId": "t1" },
+    { "id": "g6-nature-p2", "turnId": "t2" },
+    { "id": "g6-nature-p3", "turnId": "t4" }
+  ]
+}

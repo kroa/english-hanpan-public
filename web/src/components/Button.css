@@ -1,0 +1,97 @@
+/* Buttons (docs/design/components.md "버튼"). Values come from tokens.css only. */
+.btn {
+  --btn-face: var(--color-surface);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  min-width: 120px;
+  /* every button reserves the primary edge so rows line up */
+  margin-bottom: var(--button-depth);
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--btn-face);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transform: translateY(0) scale(1);
+  /* transform only (60fps); the edge snaps with the press */
+  transition: transform var(--dur-base) var(--ease-spring);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Primary: mint face + solid 5px edge below. Press sinks by --button-press-y. */
+.btn--primary {
+  --btn-face: var(--color-mint);
+  box-shadow: 0 var(--button-depth) 0 var(--color-mint-edge);
+}
+
+.btn--secondary {
+  border: var(--border-card);
+}
+
+.btn--coral {
+  --btn-face: var(--color-coral);
+}
+
+.btn--text {
+  --btn-face: transparent;
+  color: var(--color-ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:not(:disabled):hover {
+    transform: translateY(-2px);
+    transition-duration: var(--dur-fast);
+    transition-timing-function: var(--ease-out);
+  }
+}
+
+.btn:not(:disabled)[data-pressed='true'],
+.btn:not(:disabled):active {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--dur-instant);
+  transition-timing-function: var(--ease-out);
+}
+
+.btn--primary:not(:disabled)[data-pressed='true'],
+.btn--primary:not(:disabled):active {
+  transform: translateY(var(--button-press-y)) scale(var(--press-scale));
+  box-shadow: 0 var(--button-depth-pressed) 0 var(--color-mint-edge);
+}
+
+.btn:disabled {
+  --btn-face: var(--color-disabled);
+  color: var(--color-disabled-ink);
+  border: 0;
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Reduced motion: no sinking or squish, the edge still shortens so the press is visible. */
+@media (prefers-reduced-motion: reduce) {
+  .btn:not(:disabled)[data-pressed='true'],
+  .btn:not(:disabled):active {
+    transform: none;
+  }
+}
+
+/* aria-disabled: looks disabled but stays focusable and clickable, so the screen can explain why. */
+.btn[aria-disabled='true'] {
+  --btn-face: var(--color-disabled);
+  color: var(--color-disabled-ink);
+  box-shadow: 0 var(--button-depth) 0 var(--color-disabled-edge);
+  cursor: not-allowed;
+}

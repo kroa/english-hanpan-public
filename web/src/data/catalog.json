@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 2,
+  "packs": [
+    { "id": "g1-animals", "grade": 1, "topic": "animals", "titleKo": "동물 친구", "titleEn": "Animals", "icon": "🐶", "order": 1, "addedAt": "2026-11-21" },
+    { "id": "g1-colors", "grade": 1, "topic": "colors", "titleKo": "알록달록 색깔", "titleEn": "Colors", "icon": "🎨", "order": 2, "addedAt": "2026-11-24" },
+    { "id": "g1-body", "grade": 1, "topic": "body", "titleKo": "내 몸", "titleEn": "My Body", "icon": "👃", "order": 3, "addedAt": "2026-11-24" },
+    { "id": "g2-food", "grade": 2, "topic": "food", "titleKo": "맛있는 음식", "titleEn": "Food", "icon": "🍎", "order": 1, "addedAt": "2026-11-21" },
+    { "id": "g2-home", "grade": 2, "topic": "home", "titleKo": "우리 집과 가족", "titleEn": "Home and Family", "icon": "🏠", "order": 2, "addedAt": "2026-11-24" },
+    { "id": "g2-actions", "grade": 2, "topic": "actions", "titleKo": "동작 동사", "titleEn": "Action Verbs", "icon": "🏊", "order": 3, "addedAt": "2026-11-24" },
+    { "id": "g3-school", "grade": 3, "topic": "school", "titleKo": "교실 속 물건", "titleEn": "School Things", "icon": "✂️", "order": 1, "addedAt": "2026-11-24" },
+    { "id": "g3-weather", "grade": 3, "topic": "weather", "titleKo": "날씨와 계절", "titleEn": "Weather and Seasons", "icon": "🌈", "order": 2, "addedAt": "2026-11-24" },
+    { "id": "g3-clothes", "grade": 3, "topic": "clothes", "titleKo": "옷과 소지품", "titleEn": "Clothes", "icon": "👕", "order": 3, "addedAt": "2026-12-05" },
+    { "id": "g3-zoo", "grade": 3, "topic": "zoo", "titleKo": "동물원 친구들", "titleEn": "Zoo Friends", "icon": "🦒", "order": 4, "addedAt": "2026-12-05" },
+    { "id": "g4-town", "grade": 4, "topic": "town", "titleKo": "우리 동네", "titleEn": "Around Town", "icon": "🏙️", "order": 1, "addedAt": "2026-11-24" },
+    { "id": "g4-sports", "grade": 4, "topic": "sports", "titleKo": "운동과 취미", "titleEn": "Sports and Hobbies", "icon": "⚽", "order": 2, "addedAt": "2026-12-05" },
+    { "id": "g4-garden", "grade": 4, "topic": "garden", "titleKo": "정원 친구들", "titleEn": "Garden Friends", "icon": "🌷", "order": 3, "addedAt": "2026-12-05" },
+    { "id": "g5-transport", "grade": 5, "topic": "transport", "titleKo": "탈것과 교통", "titleEn": "Transportation", "icon": "🚌", "order": 1, "addedAt": "2026-11-25" },
+    { "id": "g5-jobs", "grade": 5, "topic": "jobs", "titleKo": "여러 가지 직업", "titleEn": "Jobs", "icon": "👷", "order": 2, "addedAt": "2026-11-24" },
+    { "id": "g5-tools", "grade": 5, "topic": "tools", "titleKo": "기계와 도구", "titleEn": "Machines and Tools", "icon": "🔧", "order": 3, "addedAt": "2026-12-05" },
+    { "id": "g5-restaurant", "grade": 5, "topic": "restaurant", "titleKo": "식당과 주문", "titleEn": "At the Restaurant", "icon": "🍔", "order": 4, "addedAt": "2026-12-05" },
+    { "id": "g6-nature", "grade": 6, "topic": "nature", "titleKo": "자연과 과학", "titleEn": "Nature and Science", "icon": "🔭", "order": 1, "addedAt": "2026-11-24" },
+    { "id": "g6-sea", "grade": 6, "topic": "sea", "titleKo": "바다 생물", "titleEn": "Sea Life", "icon": "🐬", "order": 2, "addedAt": "2026-12-05" },
+    { "id": "g6-arts", "grade": 6, "topic": "arts", "titleKo": "음악과 예술", "titleEn": "Music and Arts", "icon": "🎨", "order": 3, "addedAt": "2026-12-05" }
+  ]
+}

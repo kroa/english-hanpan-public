@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g1-pets",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Long ears! Who is it?", "ko": "귀가 길어! 누구일까?" },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "The rabbit!", "ko": "토끼야!", "emoji": "🐰", "wordIds": ["rabbit"] },
+        "reply": { "en": "Yes! The rabbit has long ears!", "ko": "맞아! 토끼는 귀가 길어!", "wordIds": ["rabbit"] },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "The fish!", "ko": "물고기야!", "emoji": "🐟", "wordIds": ["fish"] } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "single",
+      "mongle": { "en": "Who swims in water?", "ko": "누가 물에서 헤엄쳐?" },
+      "answer": {
+        "id": "t2-a",
+        "line": { "en": "The fish!", "ko": "물고기야!", "emoji": "🐟", "wordIds": ["fish"] },
+        "reply": { "en": "Yes! The fish can swim!", "ko": "맞아! 물고기는 헤엄쳐!", "wordIds": ["fish"] },
+        "next": "t3"
+      },
+      "wrong": [
+        { "id": "t2-w1", "line": { "en": "The cat!", "ko": "고양이야!", "emoji": "🐱", "wordIds": ["cat"] } }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Who flies in the sky?", "ko": "누가 하늘을 날아?" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "The bird!", "ko": "새야!", "emoji": "🐦", "wordIds": ["bird"] },
+        "reply": { "en": "Yay! Pets are fun!", "ko": "야호! 반려동물은 재밌어!" },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "The dog!", "ko": "강아지야!", "emoji": "🐶", "wordIds": ["dog"] } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g1-pets-p1", "turnId": "t1" },
+    { "id": "g1-pets-p2", "turnId": "t2" },
+    { "id": "g1-pets-p3", "turnId": "t3" }
+  ]
+}

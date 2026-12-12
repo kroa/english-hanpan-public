@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "packId": "g3-weather",
+  "words": [
+    { "id": "sunny", "word": "sunny", "meaningKo": "화창한", "pos": "adjective", "difficulty": 2, "emoji": "☀️", "pictureOk": true, "dictationOk": true },
+    { "id": "cloudy", "word": "cloudy", "meaningKo": "구름 낀", "pos": "adjective", "difficulty": 2, "emoji": "☁️", "pictureOk": true, "dictationOk": true },
+    { "id": "rainy", "word": "rainy", "meaningKo": "비 오는", "pos": "adjective", "difficulty": 2, "emoji": "🌧️", "pictureOk": true, "dictationOk": true },
+    { "id": "snowy", "word": "snowy", "meaningKo": "눈 오는", "pos": "adjective", "difficulty": 2, "emoji": "🌨️", "pictureOk": false, "dictationOk": true },
+    { "id": "windy", "word": "windy", "meaningKo": "바람 부는", "pos": "adjective", "difficulty": 2, "emoji": "🌬️", "pictureOk": false, "dictationOk": true },
+    { "id": "stormy", "word": "stormy", "meaningKo": "폭풍우 치는", "pos": "adjective", "difficulty": 3, "emoji": "⛈️", "pictureOk": true, "dictationOk": true },
+    { "id": "foggy", "word": "foggy", "meaningKo": "안개 낀", "pos": "adjective", "difficulty": 2, "emoji": "🌫️", "pictureOk": true, "dictationOk": true },
+    { "id": "rainbow", "word": "rainbow", "meaningKo": "무지개", "pos": "noun", "difficulty": 2, "emoji": "🌈", "pictureOk": true, "dictationOk": true },
+    { "id": "umbrella", "word": "umbrella", "meaningKo": "우산", "pos": "noun", "difficulty": 3, "emoji": "☂️", "pictureOk": true, "dictationOk": true },
+    { "id": "thermometer", "word": "thermometer", "meaningKo": "온도계", "pos": "noun", "difficulty": 3, "emoji": "🌡️", "pictureOk": false, "dictationOk": true },
+    { "id": "snowman", "word": "snowman", "meaningKo": "눈사람", "pos": "noun", "difficulty": 2, "emoji": "⛄", "pictureOk": true, "dictationOk": true },
+    { "id": "sunglasses", "word": "sunglasses", "meaningKo": "선글라스", "pos": "noun", "difficulty": 3, "emoji": "🕶️", "pictureOk": true, "dictationOk": true },
+    { "id": "scarf", "word": "scarf", "meaningKo": "목도리", "pos": "noun", "difficulty": 2, "emoji": "🧣", "pictureOk": true, "dictationOk": true },
+    { "id": "spring", "word": "spring", "meaningKo": "봄", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "summer", "word": "summer", "meaningKo": "여름", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "fall", "word": "fall", "meaningKo": "가을", "pos": "noun", "difficulty": 1, "pictureOk": false, "dictationOk": true },
+    { "id": "winter", "word": "winter", "meaningKo": "겨울", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "weather", "word": "weather", "meaningKo": "날씨", "pos": "noun", "difficulty": 3, "pictureOk": false, "dictationOk": false },
+    { "id": "season", "word": "season", "meaningKo": "계절", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "gloves", "word": "gloves", "meaningKo": "장갑", "pos": "noun", "difficulty": 2, "emoji": "🧤", "pictureOk": true, "dictationOk": true, "exampleEn": "I wear gloves in winter.", "exampleKo": "나는 겨울에 장갑을 껴요." },
+    { "id": "kite", "word": "kite", "meaningKo": "연", "pos": "noun", "difficulty": 1, "emoji": "🪁", "pictureOk": true, "dictationOk": true, "exampleEn": "We fly a kite on a windy day.", "exampleKo": "바람 부는 날 우리는 연을 날려요." },
+    { "id": "coat", "word": "coat", "meaningKo": "외투, 코트", "pos": "noun", "difficulty": 1, "emoji": "🧥", "pictureOk": true, "dictationOk": true, "exampleEn": "I put on my coat.", "exampleKo": "나는 외투를 입어요." }
+  ]
+}

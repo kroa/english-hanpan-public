@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "packId": "g4-garden",
+  "words": [
+    { "id": "tulip", "word": "tulip", "meaningKo": "튤립", "pos": "noun", "difficulty": 2, "emoji": "🌷", "pictureOk": true, "dictationOk": true },
+    { "id": "rose", "word": "rose", "meaningKo": "장미", "pos": "noun", "difficulty": 1, "emoji": "🌹", "pictureOk": true, "dictationOk": false },
+    { "id": "sunflower", "word": "sunflower", "meaningKo": "해바라기", "pos": "noun", "difficulty": 3, "emoji": "🌻", "pictureOk": true, "dictationOk": true },
+    { "id": "daisy", "word": "daisy", "meaningKo": "데이지", "pos": "noun", "difficulty": 2, "emoji": "🌼", "pictureOk": false, "dictationOk": true },
+    { "id": "tree", "word": "tree", "meaningKo": "나무", "pos": "noun", "difficulty": 1, "emoji": "🌳", "pictureOk": true, "dictationOk": true },
+    { "id": "leaf", "word": "leaf", "meaningKo": "나뭇잎", "pos": "noun", "difficulty": 1, "emoji": "🍃", "pictureOk": true, "dictationOk": true },
+    { "id": "plant", "word": "plant", "meaningKo": "식물", "pos": "noun", "difficulty": 1, "emoji": "🌱", "pictureOk": false, "dictationOk": true },
+    { "id": "mushroom", "word": "mushroom", "meaningKo": "버섯", "pos": "noun", "difficulty": 3, "emoji": "🍄", "pictureOk": true, "dictationOk": true },
+    { "id": "palm-tree", "word": "palm tree", "meaningKo": "야자나무", "pos": "noun", "difficulty": 2, "emoji": "🌴", "pictureOk": true, "dictationOk": false },
+    { "id": "pine-tree", "word": "pine tree", "meaningKo": "소나무", "pos": "noun", "difficulty": 2, "emoji": "🌲", "pictureOk": true, "dictationOk": false },
+    { "id": "clover", "word": "clover", "meaningKo": "클로버", "pos": "noun", "difficulty": 2, "emoji": "🍀", "pictureOk": true, "dictationOk": true },
+    { "id": "caterpillar", "word": "caterpillar", "meaningKo": "애벌레", "pos": "noun", "difficulty": 3, "emoji": "🐛", "pictureOk": true, "dictationOk": true },
+    { "id": "mosquito", "word": "mosquito", "meaningKo": "모기", "pos": "noun", "difficulty": 3, "emoji": "🦟", "pictureOk": false, "dictationOk": true },
+    { "id": "snail", "word": "snail", "meaningKo": "달팽이", "pos": "noun", "difficulty": 2, "emoji": "🐌", "pictureOk": true, "dictationOk": true },
+    { "id": "ladybug", "word": "ladybug", "meaningKo": "무당벌레", "pos": "noun", "difficulty": 3, "emoji": "🐞", "pictureOk": true, "dictationOk": true },
+    { "id": "butterfly", "word": "butterfly", "meaningKo": "나비", "pos": "noun", "difficulty": 3, "emoji": "🦋", "pictureOk": true, "dictationOk": true },
+    { "id": "garden", "word": "garden", "meaningKo": "정원", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "flower", "word": "flower", "meaningKo": "꽃", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": false },
+    { "id": "seed", "word": "seed", "meaningKo": "씨앗", "pos": "noun", "difficulty": 1, "pictureOk": false, "dictationOk": true },
+    { "id": "root", "word": "root", "meaningKo": "뿌리", "pos": "noun", "difficulty": 1, "pictureOk": false, "dictationOk": false },
+    { "id": "branch", "word": "branch", "meaningKo": "나뭇가지", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "petal", "word": "petal", "meaningKo": "꽃잎", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": false },
+    { "id": "soil", "word": "soil", "meaningKo": "흙", "pos": "noun", "difficulty": 1, "pictureOk": false, "dictationOk": true },
+    { "id": "grass", "word": "grass", "meaningKo": "풀, 잔디", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true, "exampleEn": "The snail is on the grass.", "exampleKo": "달팽이가 풀 위에 있어요." }
+  ]
+}

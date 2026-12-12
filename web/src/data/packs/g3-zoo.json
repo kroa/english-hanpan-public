@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "packId": "g3-zoo",
+  "words": [
+    { "id": "giraffe", "word": "giraffe", "meaningKo": "기린", "pos": "noun", "difficulty": 3, "emoji": "🦒", "pictureOk": true, "dictationOk": true },
+    { "id": "zebra", "word": "zebra", "meaningKo": "얼룩말", "pos": "noun", "difficulty": 2, "emoji": "🦓", "pictureOk": true, "dictationOk": true },
+    { "id": "kangaroo", "word": "kangaroo", "meaningKo": "캥거루", "pos": "noun", "difficulty": 3, "emoji": "🦘", "pictureOk": true, "dictationOk": true },
+    { "id": "koala", "word": "koala", "meaningKo": "코알라", "pos": "noun", "difficulty": 2, "emoji": "🐨", "pictureOk": true, "dictationOk": true },
+    { "id": "penguin", "word": "penguin", "meaningKo": "펭귄", "pos": "noun", "difficulty": 2, "emoji": "🐧", "pictureOk": true, "dictationOk": true },
+    { "id": "camel", "word": "camel", "meaningKo": "낙타", "pos": "noun", "difficulty": 2, "emoji": "🐫", "pictureOk": true, "dictationOk": true },
+    { "id": "deer", "word": "deer", "meaningKo": "사슴", "pos": "noun", "difficulty": 1, "emoji": "🦌", "pictureOk": true, "dictationOk": false },
+    { "id": "squirrel", "word": "squirrel", "meaningKo": "다람쥐", "pos": "noun", "difficulty": 3, "emoji": "🐿️", "pictureOk": true, "dictationOk": true },
+    { "id": "hippo", "word": "hippo", "meaningKo": "하마", "pos": "noun", "difficulty": 2, "emoji": "🦛", "pictureOk": true, "dictationOk": true },
+    { "id": "parrot", "word": "parrot", "meaningKo": "앵무새", "pos": "noun", "difficulty": 2, "emoji": "🦜", "pictureOk": true, "dictationOk": true },
+    { "id": "swan", "word": "swan", "meaningKo": "백조", "pos": "noun", "difficulty": 1, "emoji": "🦢", "pictureOk": true, "dictationOk": true },
+    { "id": "peacock", "word": "peacock", "meaningKo": "공작새", "pos": "noun", "difficulty": 2, "emoji": "🦚", "pictureOk": true, "dictationOk": true },
+    { "id": "gorilla", "word": "gorilla", "meaningKo": "고릴라", "pos": "noun", "difficulty": 2, "emoji": "🦍", "pictureOk": true, "dictationOk": false },
+    { "id": "rhino", "word": "rhino", "meaningKo": "코뿔소", "pos": "noun", "difficulty": 2, "emoji": "🦏", "pictureOk": true, "dictationOk": true },
+    { "id": "flamingo", "word": "flamingo", "meaningKo": "플라밍고", "pos": "noun", "difficulty": 3, "emoji": "🦩", "pictureOk": false, "dictationOk": true },
+    { "id": "raccoon", "word": "raccoon", "meaningKo": "라쿤", "pos": "noun", "difficulty": 3, "emoji": "🦝", "pictureOk": true, "dictationOk": true },
+    { "id": "hedgehog", "word": "hedgehog", "meaningKo": "고슴도치", "pos": "noun", "difficulty": 3, "emoji": "🦔", "pictureOk": true, "dictationOk": true },
+    { "id": "llama", "word": "llama", "meaningKo": "라마", "pos": "noun", "difficulty": 2, "emoji": "🦙", "pictureOk": true, "dictationOk": false },
+    { "id": "eagle", "word": "eagle", "meaningKo": "독수리", "pos": "noun", "difficulty": 2, "emoji": "🦅", "pictureOk": true, "dictationOk": true },
+    { "id": "leopard", "word": "leopard", "meaningKo": "표범", "pos": "noun", "difficulty": 3, "emoji": "🐆", "pictureOk": true, "dictationOk": true },
+    { "id": "lizard", "word": "lizard", "meaningKo": "도마뱀", "pos": "noun", "difficulty": 2, "emoji": "🦎", "pictureOk": true, "dictationOk": true },
+    { "id": "zoo", "word": "zoo", "meaningKo": "동물원", "pos": "noun", "difficulty": 1, "pictureOk": false, "dictationOk": true, "exampleEn": "We see a giraffe at the zoo.", "exampleKo": "우리는 동물원에서 기린을 봐요." }
+  ]
+}

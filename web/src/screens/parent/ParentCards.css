@@ -1,0 +1,128 @@
+.pset-block {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.pset-label {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.pset-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--touch-min);
+}
+
+.pset-danger {
+  padding-top: var(--space-3);
+  border-top: var(--border-card);
+}
+
+.pset-reset {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* sound switch: 56px touch area, a mint track and a white knob that slides with transform only */
+.pswitch {
+  position: relative;
+  flex: none;
+  width: 72px;
+  min-height: var(--touch-min);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.pswitch::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  right: 0;
+  left: 0;
+  height: 32px;
+  border-radius: var(--radius-button);
+  background: var(--color-ink-soft);
+  transition: background-color 160ms linear;
+}
+
+.pswitch[aria-checked='true']::before {
+  background: var(--color-mint-text);
+}
+
+.pswitch-knob {
+  position: absolute;
+  top: 16px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pswitch[aria-checked='true'] .pswitch-knob {
+  transform: translateX(40px);
+}
+
+.pswitch:active .pswitch-knob {
+  transform: scale(0.92);
+}
+
+.pswitch[aria-checked='true']:active .pswitch-knob {
+  transform: translateX(40px) scale(0.92);
+}
+
+.ppass-status {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.ppass-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0 var(--space-4);
+  border: var(--border-card);
+  border-radius: var(--radius-button);
+  background: var(--color-bg);
+  color: var(--color-ink-soft);
+  font: inherit;
+}
+
+.pinfo {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pinfo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--touch-min);
+  border-top: var(--border-card);
+  font-size: var(--text-sm);
+}
+
+.pinfo-version {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pswitch::before,
+  .pswitch-knob {
+    transition: none;
+  }
+}

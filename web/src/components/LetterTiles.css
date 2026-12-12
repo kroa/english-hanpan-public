@@ -1,0 +1,53 @@
+/* 글자 타일 (docs/design/spelling-dictation.md 2절). 눌리는 느낌 = 아래 4px 테두리. */
+.letter-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.letter-tile {
+  display: inline-grid;
+  place-items: center;
+  width: 60px;
+  height: 68px;
+  min-width: var(--touch-min);
+  min-height: 64px;
+  padding: 0;
+  border: var(--border-card);
+  border-bottom: 4px solid var(--color-disabled-edge);
+  border-radius: var(--radius-chip);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: var(--font-weight-strong);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-band='1-2'] .letter-tile {
+  width: 72px;
+  height: 80px;
+}
+
+[data-grade='5-6'] .letter-tile {
+  width: 56px;
+  height: 64px;
+  font-size: 1.75rem;
+}
+
+.letter-tile[data-state='wrong'] {
+  border-color: var(--color-lavender-edge);
+  background: var(--color-lavender-tint);
+}
+
+.letter-tile[data-state='glow'] {
+  border-color: var(--color-ink);
+  outline: 5px solid var(--color-mint);
+}
+
+.letter-tile[data-state='used'] {
+  visibility: hidden;
+}

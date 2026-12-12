@@ -1,0 +1,66 @@
+/* 학년 6버튼 (grade-screens.md 0·1절): 2열 x 3줄, 높이 64px, 간격 12px. 설정 화면과 학년 바꾸기 시트가 함께 쓴다. */
+.grade-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.grade-cell {
+  position: relative;
+  min-width: 0;
+}
+
+.grade-option {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 64px;
+  padding: 0 var(--space-1);
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-chip);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.grade-option:active {
+  transform: scale(var(--press-scale));
+}
+
+.grade-option[aria-checked='true'] {
+  border: 2px solid var(--color-ink);
+  background: var(--color-mint-tint);
+}
+
+.grade-option-check {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  color: var(--color-ink);
+}
+
+/* "지금": next to the button (not inside it), so the button's name stays "3학년". */
+.grade-now {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  color: var(--color-ink-soft);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* Short screens (landscape with the keyboard, 700px or less): 3 columns x 2 rows, 56px buttons. */
+@media (max-height: 700px) {
+  .grade-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .grade-option {
+    min-height: var(--touch-min);
+  }
+}

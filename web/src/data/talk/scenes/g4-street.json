@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g4-street",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "We want to cross. Look at the traffic light.", "ko": "길을 건너고 싶어. 신호등을 봐.", "wordIds": ["traffic-light"] },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Let's wait for the green light.", "ko": "초록불을 기다리자.", "wordIds": ["green"] },
+        "reply": { "en": "Good! Now the light is green.", "ko": "좋아! 이제 초록불이야.", "wordIds": ["green"] },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "Let's run across now.", "ko": "지금 뛰어서 건너자.", "wordIds": ["run"] } },
+        { "id": "t1-w2", "line": { "en": "Let's close our eyes and go.", "ko": "눈을 감고 가자.", "wordIds": ["eye"] } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "Now we are safe. Where do we go next?", "ko": "이제 안전해. 다음엔 어디로 갈까?" },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "Let's go to the park.", "ko": "공원에 가자.", "wordIds": ["park"] },
+          "reply": { "en": "Great! I love the park.", "ko": "좋아! 나는 공원이 좋아.", "wordIds": ["park"] },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "Let's go to the beach.", "ko": "해변에 가자.", "wordIds": ["beach"] },
+          "reply": { "en": "Cool! The beach is fun.", "ko": "멋져! 해변은 재밌어.", "wordIds": ["beach"] },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "Let's go to the playground.", "ko": "놀이터에 가자.", "wordIds": ["playground"] },
+          "reply": { "en": "Yay! Let's play there!", "ko": "야호! 거기서 놀자!", "wordIds": [] },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "The sun is going down. Time to go home!", "ko": "해가 지고 있어. 집에 갈 시간이야!" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "Okay! See you tomorrow.", "ko": "알겠어! 내일 또 만나." },
+        "reply": { "en": "See you! Be safe on the road.", "ko": "또 보자! 길 조심해.", "wordIds": ["road"] },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "No, I want to sleep here.", "ko": "아니, 여기서 자고 싶어.", "wordIds": ["sleep"] } },
+        { "id": "t3-w2", "line": { "en": "No, I want to play all night.", "ko": "아니, 밤새 놀고 싶어." } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g4-street-p1", "turnId": "t1" },
+    { "id": "g4-street-p2", "turnId": "t2" },
+    { "id": "g4-street-p3", "turnId": "t3" }
+  ]
+}

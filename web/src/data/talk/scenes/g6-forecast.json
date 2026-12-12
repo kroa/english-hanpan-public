@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g6-forecast",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "I see lightning! What weather is coming?", "ko": "번개가 보여! 어떤 날씨가 올까?", "wordIds": ["lightning"] },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "A storm is coming.", "ko": "폭풍이 오고 있어." },
+        "reply": { "en": "Right! Let's stay safe indoors.", "ko": "맞아! 실내에서 안전하게 있자." },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "It will be sunny and hot.", "ko": "맑고 더울 거야.", "wordIds": ["sunny"] } },
+        { "id": "t1-w2", "line": { "en": "It will be snowy tomorrow.", "ko": "내일은 눈이 올 거야.", "wordIds": ["snowy"] } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "single",
+      "mongle": { "en": "Lightning is dangerous. Where should we stay?", "ko": "번개는 위험해. 어디에 있어야 할까?", "wordIds": ["lightning"] },
+      "answer": {
+        "id": "t2-a",
+        "line": { "en": "We should stay inside.", "ko": "안에 있어야 해." },
+        "reply": { "en": "Yes! Wait until the storm ends.", "ko": "맞아! 폭풍이 끝날 때까지 기다리자." },
+        "next": "t3"
+      },
+      "wrong": [
+        { "id": "t2-w1", "line": { "en": "We should stand under a tall tree.", "ko": "큰 나무 아래에 서 있어야 해." } },
+        { "id": "t2-w2", "line": { "en": "We should swim in the ocean.", "ko": "바다에서 수영해야 해.", "wordIds": ["ocean"] } }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "The storm is gone. How do we check the temperature?", "ko": "폭풍이 지나갔어. 기온은 어떻게 잴까?" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "We use a thermometer.", "ko": "온도계를 써.", "wordIds": ["thermometer"] },
+        "reply": { "en": "Correct! A thermometer shows hot or cold.", "ko": "정답! 온도계는 더위와 추위를 보여 줘.", "wordIds": ["thermometer"] },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "We use a telescope.", "ko": "망원경을 써.", "wordIds": ["telescope"] } },
+        { "id": "t3-w2", "line": { "en": "We use a compass.", "ko": "나침반을 써.", "wordIds": ["compass"] } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "open",
+      "mongle": { "en": "Last question! Which season do you like best?", "ko": "마지막 질문! 어느 계절이 제일 좋아?", "wordIds": ["season"] },
+      "choices": [
+        {
+          "id": "t4-c1",
+          "line": { "en": "I like spring best.", "ko": "나는 봄이 제일 좋아.", "wordIds": ["spring"] },
+          "reply": { "en": "Lovely! Flowers bloom in spring.", "ko": "멋져! 봄에는 꽃이 펴.", "wordIds": ["spring"] },
+          "next": "end"
+        },
+        {
+          "id": "t4-c2",
+          "line": { "en": "I like summer best.", "ko": "나는 여름이 제일 좋아.", "wordIds": ["summer"] },
+          "reply": { "en": "Fun! Summer is hot and bright.", "ko": "재밌겠다! 여름은 덥고 밝아.", "wordIds": ["summer"] },
+          "next": "end"
+        },
+        {
+          "id": "t4-c3",
+          "line": { "en": "I like winter best.", "ko": "나는 겨울이 제일 좋아.", "wordIds": ["winter"] },
+          "reply": { "en": "Cool! Winter has snow.", "ko": "멋져! 겨울에는 눈이 와.", "wordIds": ["winter"] },
+          "next": "end"
+        }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g6-forecast-p1", "turnId": "t1" },
+    { "id": "g6-forecast-p2", "turnId": "t2" },
+    { "id": "g6-forecast-p3", "turnId": "t4" }
+  ]
+}

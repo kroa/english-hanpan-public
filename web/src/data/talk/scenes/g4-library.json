@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g4-library",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Welcome to the library! Please be quiet.", "ko": "도서관에 온 걸 환영해! 조용히 해 줘.", "wordIds": ["library"] },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Okay. I will whisper.", "ko": "알겠어. 속삭일게." },
+        "reply": { "en": "Thank you! Let's find a book.", "ko": "고마워! 책을 찾아보자.", "wordIds": ["book"] },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "Okay. I will sing loudly.", "ko": "알겠어. 크게 노래할게.", "wordIds": ["sing"] } },
+        { "id": "t1-w2", "line": { "en": "Okay. I will run here.", "ko": "알겠어. 여기서 뛸게.", "wordIds": ["run"] } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "What kind of book do you like?", "ko": "어떤 책을 좋아해?", "wordIds": ["book"] },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "I like books about dogs.", "ko": "나는 개에 대한 책이 좋아.", "wordIds": ["dog", "book"] },
+          "reply": { "en": "Nice! Dogs are friendly.", "ko": "좋아! 개는 다정해.", "wordIds": ["dog"] },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "I like books about stars.", "ko": "나는 별에 대한 책이 좋아.", "wordIds": ["star", "book"] },
+          "reply": { "en": "Cool! Stars are far away.", "ko": "멋져! 별은 아주 멀리 있어.", "wordIds": ["star"] },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "I like books about food.", "ko": "나는 음식에 대한 책이 좋아.", "wordIds": ["book"] },
+          "reply": { "en": "Yum! I like pizza, too.", "ko": "냠! 나도 피자 좋아해.", "wordIds": ["pizza"] },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Please return the book in one week.", "ko": "책은 일주일 안에 돌려줘.", "wordIds": ["book"] },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "Okay. I will return it.", "ko": "알겠어. 돌려줄게." },
+        "reply": { "en": "Great! Enjoy your book!", "ko": "좋아! 책 재미있게 읽어!", "wordIds": ["book"] },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "Okay. I returned it yesterday.", "ko": "알겠어. 어제 돌려줬어." } },
+        { "id": "t3-w2", "line": { "en": "Okay. I will buy a bag.", "ko": "알겠어. 가방을 살게." } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g4-library-p1", "turnId": "t1" },
+    { "id": "g4-library-p2", "turnId": "t2" },
+    { "id": "g4-library-p3", "turnId": "t3" }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g1-zoo",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Big and gray! What is it?", "ko": "크고 회색이야! 뭘까?", "wordIds": ["gray"] },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "It's an elephant!", "ko": "코끼리야!", "emoji": "🐘", "wordIds": ["elephant"] },
+        "reply": { "en": "Yes! A big elephant!", "ko": "맞아! 큰 코끼리야!", "wordIds": ["elephant"] },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "It's a monkey!", "ko": "원숭이야!", "emoji": "🐵", "wordIds": ["monkey"] } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "single",
+      "mongle": { "en": "In the tree! What is it?", "ko": "나무 위에 있어! 뭘까?" },
+      "answer": {
+        "id": "t2-a",
+        "line": { "en": "It's a monkey!", "ko": "원숭이야!", "emoji": "🐵", "wordIds": ["monkey"] },
+        "reply": { "en": "Yes! The monkey is cute!", "ko": "맞아! 원숭이가 귀여워!", "wordIds": ["monkey"] },
+        "next": "t3"
+      },
+      "wrong": [
+        { "id": "t2-w1", "line": { "en": "It's a lion!", "ko": "사자야!", "emoji": "🦁", "wordIds": ["lion"] } }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Roar! Who says roar?", "ko": "어흥! 누가 어흥 해?" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "The lion!", "ko": "사자야!", "emoji": "🦁", "wordIds": ["lion"] },
+        "reply": { "en": "Wow! I love the zoo!", "ko": "우와! 나는 동물원이 좋아!" },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "The bird!", "ko": "새야!", "emoji": "🐦", "wordIds": ["bird"] } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g1-zoo-p1", "turnId": "t1" },
+    { "id": "g1-zoo-p2", "turnId": "t2" },
+    { "id": "g1-zoo-p3", "turnId": "t3" }
+  ]
+}

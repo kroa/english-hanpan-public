@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g3-birthday",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Today is my birthday! Please come in.", "ko": "오늘은 내 생일이야! 어서 들어와." },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Happy birthday, Mongle!", "ko": "생일 축하해, 몽글아!" },
+        "reply": { "en": "Thank you! Look at the big cake.", "ko": "고마워! 큰 케이크를 봐.", "wordIds": ["cake"] },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "Good night, Mongle!", "ko": "잘 자, 몽글아!" } },
+        { "id": "t1-w2", "line": { "en": "Nice to meet you, Mongle!", "ko": "만나서 반가워, 몽글아!" } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "single",
+      "mongle": { "en": "Would you like some cake and milk?", "ko": "케이크랑 우유 좀 먹을래?", "wordIds": ["cake", "milk"] },
+      "answer": {
+        "id": "t2-a",
+        "line": { "en": "Yes, please. It looks yummy.", "ko": "네, 주세요. 맛있어 보여요." },
+        "reply": { "en": "Here you go! Have some candy, too.", "ko": "여기 있어! 사탕도 먹어.", "wordIds": ["candy"] },
+        "next": "t3"
+      },
+      "wrong": [
+        { "id": "t2-w1", "line": { "en": "Yes, I'm five years old.", "ko": "응, 나는 다섯 살이야." } },
+        { "id": "t2-w2", "line": { "en": "It's on the desk.", "ko": "그건 책상 위에 있어.", "wordIds": ["desk"] } }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Thank you for coming to my party!", "ko": "내 파티에 와 줘서 고마워!" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "Thank you for the party!", "ko": "초대해 줘서 고마워!" },
+        "reply": { "en": "You're welcome! Take a cookie home.", "ko": "천만에! 쿠키를 집에 가져가.", "wordIds": ["cookie"] },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "Please come to my party.", "ko": "내 파티에 와 줘." } },
+        { "id": "t3-w2", "line": { "en": "Good morning, Mongle!", "ko": "좋은 아침, 몽글아!" } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g3-birthday-p1", "turnId": "t1" },
+    { "id": "g3-birthday-p2", "turnId": "t2" },
+    { "id": "g3-birthday-p3", "turnId": "t3" }
+  ]
+}

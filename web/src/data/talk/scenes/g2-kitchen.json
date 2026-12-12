@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "g2-kitchen",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Let's cook! What is red?", "ko": "요리하자! 빨간 건 뭐야?", "wordIds": ["cook"] },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "A tomato!", "ko": "토마토!", "emoji": "🍅", "wordIds": ["tomato"] },
+        "reply": { "en": "Yes! The tomato is red!", "ko": "맞아! 토마토는 빨개!", "wordIds": ["tomato"] },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "A carrot!", "ko": "당근!", "emoji": "🥕", "wordIds": ["carrot"] } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "single",
+      "mongle": { "en": "The rabbit is hungry. What food?", "ko": "토끼가 배고파. 무슨 음식?", "wordIds": ["rabbit"] },
+      "answer": {
+        "id": "t2-a",
+        "line": { "en": "A carrot!", "ko": "당근!", "emoji": "🥕", "wordIds": ["carrot"] },
+        "reply": { "en": "Yes! Rabbits love carrots!", "ko": "맞아! 토끼는 당근을 좋아해!", "wordIds": ["carrot"] },
+        "next": "t3"
+      },
+      "wrong": [
+        { "id": "t2-w1", "line": { "en": "Meat!", "ko": "고기!", "emoji": "🍖", "wordIds": ["meat"] } }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Crack! What do I cook?", "ko": "톡! 나는 뭘 요리해?", "wordIds": ["cook"] },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "An egg!", "ko": "달걀!", "emoji": "🥚", "wordIds": ["egg"] },
+        "reply": { "en": "Yum! I love eggs!", "ko": "냠! 나는 달걀이 좋아!", "wordIds": ["egg"] },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "A key!", "ko": "열쇠!", "emoji": "🔑", "wordIds": ["key"] } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "g2-kitchen-p1", "turnId": "t1" },
+    { "id": "g2-kitchen-p2", "turnId": "t2" },
+    { "id": "g2-kitchen-p3", "turnId": "t3" }
+  ]
+}

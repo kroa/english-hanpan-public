@@ -1,0 +1,88 @@
+/* 권한 요청 직전 안내 바텀 시트 (speak-practice-screens.md 3절). */
+.voice-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  /* above the corner mute button, like the quit question */
+  z-index: 110;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--color-scrim);
+}
+
+.voice-sheet {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 560px;
+  padding: var(--space-5) var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom));
+  border: var(--border-card);
+  border-bottom: 0;
+  border-top-left-radius: var(--radius-card);
+  border-top-right-radius: var(--radius-card);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.voice-sheet-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-button);
+  background: var(--color-mint-tint);
+  color: var(--color-mint-text);
+}
+
+.voice-sheet-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-md);
+}
+
+.voice-sheet-body,
+.voice-sheet-note {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+.voice-sheet-actions {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+.voice-sheet-actions .btn {
+  width: 100%;
+}
+
+.voice-sheet-yes.btn {
+  min-height: 64px;
+}
+
+/* 마이크 켜는 방법 (parent-facing): numbered steps, left aligned. */
+.voice-sheet--help {
+  max-height: 100dvh;
+  overflow-y: auto;
+}
+
+.voice-sheet-steps {
+  width: 100%;
+  margin: 0;
+  padding-left: var(--space-5);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  text-align: left;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+.voice-sheet-steps li + li {
+  margin-top: var(--space-2);
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "packId": "g4-sports",
+  "words": [
+    { "id": "soccer", "word": "soccer", "meaningKo": "축구", "pos": "noun", "difficulty": 2, "emoji": "⚽", "pictureOk": true, "dictationOk": true },
+    { "id": "baseball", "word": "baseball", "meaningKo": "야구", "pos": "noun", "difficulty": 3, "emoji": "⚾", "pictureOk": true, "dictationOk": true },
+    { "id": "basketball", "word": "basketball", "meaningKo": "농구", "pos": "noun", "difficulty": 3, "emoji": "🏀", "pictureOk": true, "dictationOk": true },
+    { "id": "volleyball", "word": "volleyball", "meaningKo": "배구", "pos": "noun", "difficulty": 3, "emoji": "🏐", "pictureOk": true, "dictationOk": true },
+    { "id": "tennis", "word": "tennis", "meaningKo": "테니스", "pos": "noun", "difficulty": 2, "emoji": "🎾", "pictureOk": true, "dictationOk": true },
+    { "id": "golf", "word": "golf", "meaningKo": "골프", "pos": "noun", "difficulty": 1, "emoji": "⛳", "pictureOk": true, "dictationOk": true },
+    { "id": "badminton", "word": "badminton", "meaningKo": "배드민턴", "pos": "noun", "difficulty": 3, "emoji": "🏸", "pictureOk": true, "dictationOk": true },
+    { "id": "bowling", "word": "bowling", "meaningKo": "볼링", "pos": "noun", "difficulty": 2, "emoji": "🎳", "pictureOk": true, "dictationOk": true },
+    { "id": "ski", "word": "ski", "meaningKo": "스키", "pos": "noun", "difficulty": 1, "emoji": "🎿", "pictureOk": true, "dictationOk": true },
+    { "id": "skate", "word": "skate", "meaningKo": "스케이트", "pos": "noun", "difficulty": 2, "emoji": "⛸️", "pictureOk": true, "dictationOk": true },
+    { "id": "trophy", "word": "trophy", "meaningKo": "트로피", "pos": "noun", "difficulty": 2, "emoji": "🏆", "pictureOk": true, "dictationOk": true },
+    { "id": "table-tennis", "word": "table tennis", "meaningKo": "탁구", "pos": "noun", "difficulty": 3, "emoji": "🏓", "pictureOk": true, "dictationOk": false },
+    { "id": "chess", "word": "chess", "meaningKo": "체스", "pos": "noun", "difficulty": 2, "emoji": "♟️", "pictureOk": true, "dictationOk": true },
+    { "id": "puzzle", "word": "puzzle", "meaningKo": "퍼즐", "pos": "noun", "difficulty": 2, "emoji": "🧩", "pictureOk": true, "dictationOk": true },
+    { "id": "team", "word": "team", "meaningKo": "팀", "pos": "noun", "difficulty": 1, "pictureOk": false, "dictationOk": true },
+    { "id": "coach", "word": "coach", "meaningKo": "코치", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "player", "word": "player", "meaningKo": "선수", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "race", "word": "race", "meaningKo": "달리기 경주", "pos": "noun", "difficulty": 1, "pictureOk": false, "dictationOk": true },
+    { "id": "hobby", "word": "hobby", "meaningKo": "취미", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "sport", "word": "sport", "meaningKo": "운동, 스포츠", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "win", "word": "win", "meaningKo": "이기다", "pos": "verb", "difficulty": 1, "pictureOk": false, "dictationOk": true, "exampleEn": "Our team can win!", "exampleKo": "우리 팀이 이길 수 있어요!" },
+    { "id": "goal", "word": "goal", "meaningKo": "골, 목표", "pos": "noun", "difficulty": 1, "pictureOk": false, "dictationOk": true },
+    { "id": "score", "word": "score", "meaningKo": "점수", "pos": "noun", "difficulty": 2, "pictureOk": false, "dictationOk": true },
+    { "id": "practice", "word": "practice", "meaningKo": "연습하다", "pos": "verb", "difficulty": 3, "pictureOk": false, "dictationOk": true, "exampleEn": "I practice soccer every day.", "exampleKo": "나는 매일 축구를 연습해요." },
+    { "id": "game", "word": "game", "meaningKo": "게임, 경기", "pos": "noun", "difficulty": 1, "pictureOk": false, "dictationOk": true }
+  ]
+}
