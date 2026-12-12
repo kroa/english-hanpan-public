@@ -11,13 +11,23 @@ function rootVar(name: string): string | undefined {
 }
 
 describe('design tokens', () => {
+  it('uses the scandi palette (scandi-elementary.md 3절) and no green', () => {
+    expect(rootVar('--color-bg')).toBe('#f6efe6');
+    expect(rootVar('--color-ink')).toBe('#2d3a4a');
+    expect(rootVar('--color-peach')).toBe('#f2b8a2');
+    expect(rootVar('--color-sky')).toBe('#b9d3e6');
+    expect(rootVar('--color-blush')).toBe('#e8b4bc');
+    expect(rootVar('--color-butter')).toBe('#f3d98b');
+    expect(tokens).not.toMatch(/m[i]nt/i);
+  });
+
   it.each([
     '--color-bg',
     '--color-bg-sky',
-    '--color-coral',
-    '--color-mint',
-    '--color-sun',
-    '--color-lavender',
+    '--color-blush',
+    '--color-sky',
+    '--color-butter',
+    '--color-blush',
     '--shadow-soft',
     '--font-display',
     '--font-body',
@@ -28,7 +38,7 @@ describe('design tokens', () => {
     '--color-navy',
     '--color-navy-ink',
     '--color-navy-ink-soft',
-    '--color-mint-text',
+    '--color-sky-text',
     '--border-card',
     '--border-card-strong',
     '--shadow-card',
@@ -37,7 +47,7 @@ describe('design tokens', () => {
   });
 
   it('uses the agreed radii and touch size', () => {
-    expect(rootVar('--radius-card')).toBe('24px');
+    expect(rootVar('--radius-card')).toBe('28px'); // 3~4 default; 1~2 = 32px, 5~6 = 24px in grade blocks
     expect(rootVar('--radius-button')).toBe('999px');
     expect(rootVar('--touch-min')).toBe('56px');
   });
@@ -47,13 +57,13 @@ describe('design tokens', () => {
     expect(rootVar('--button-depth')).toBe('5px');
     expect(rootVar('--button-depth-pressed')).toBe('2px');
     expect(rootVar('--button-press-y')).toBe('3px');
-    expect(rootVar('--border-card')).toBe('1.5px solid var(--color-line)');
+    expect(rootVar('--border-card')).toBe('0 solid transparent'); // scandi: no card border
   });
 
   it('defines the dictation notebook colors (sentence-dictation-v2.md 9절)', () => {
     expect(rootVar('--paper')).toBe('#fffdf8');
     expect(rootVar('--rule')).toBe('#c3cbea');
-    expect(rootVar('--rule-base')).toBe('var(--color-coral)');
+    expect(rootVar('--rule-base')).toBe('var(--color-blush)');
     expect(rootVar('--rule-hint')).toBe('#c9bfe6');
     expect(rootVar('--ink-emph')).toBe('#b02f52');
   });
@@ -98,9 +108,9 @@ describe('grade theme tokens (setup-and-grade-theme.md 2절)', () => {
   }
 
   it.each([
-    ['1-2', { '--mascot-home-size': '96px', '--mascot-game-size': '88px', '--press-scale': '0.96', '--confetti-count': '12', '--spring-overshoot': '1.7', '--reward-star-scale': '1.25', '--text-word': 'clamp(2.75rem, 14vw, 4.5rem)', '--speaker-size': '120px', '--choice-emoji': '72px', '--advance-delay': '1500ms', '--jump-y': '-20px' }],
-    ['3-4', { '--mascot-home-size': '80px', '--mascot-game-size': '72px', '--press-scale': '0.98', '--confetti-count': '10', '--spring-overshoot': '1.56', '--reward-star-scale': '1', '--text-word': 'clamp(2.5rem, 12vw, 4rem)', '--speaker-size': '112px', '--choice-emoji': '64px', '--advance-delay': '1300ms', '--jump-y': '-16px' }],
-    ['5-6', { '--mascot-home-size': '64px', '--mascot-game-size': '56px', '--press-scale': '0.99', '--confetti-count': '6', '--spring-overshoot': '1.3', '--reward-star-scale': '0.9', '--text-word': 'clamp(2.25rem, 10vw, 3.5rem)', '--speaker-size': '112px', '--choice-emoji': '56px', '--advance-delay': '1100ms', '--jump-y': '-8px' }],
+    ['1-2', { '--radius-card': '32px', '--button-depth': '6px', '--button-depth-pressed': '2px', '--button-press-y': '4px', '--mascot-home-size': '96px', '--mascot-game-size': '88px', '--press-scale': '0.96', '--confetti-count': '12', '--spring-overshoot': '1.7', '--reward-star-scale': '1.25', '--text-word': 'clamp(2.75rem, 14vw, 4.5rem)', '--speaker-size': '120px', '--choice-emoji': '72px', '--advance-delay': '1500ms', '--jump-y': '-20px' }],
+    ['3-4', { '--radius-card': '28px', '--button-depth': '5px', '--mascot-home-size': '80px', '--mascot-game-size': '72px', '--press-scale': '0.98', '--confetti-count': '10', '--spring-overshoot': '1.56', '--reward-star-scale': '1', '--text-word': 'clamp(2.5rem, 12vw, 4rem)', '--speaker-size': '112px', '--choice-emoji': '64px', '--advance-delay': '1300ms', '--jump-y': '-16px' }],
+    ['5-6', { '--radius-card': '24px', '--button-depth': '0px', '--button-depth-pressed': '0px', '--button-press-y': '0px', '--btn-primary-face': 'var(--color-ink)', '--btn-primary-ink': '#ffffff', '--font-title': '"Pretendard", "Pretendard Variable", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif', '--font-word': '"Figtree Variable", "Figtree", "Pretendard", "Pretendard Variable", -apple-system, system-ui, sans-serif', '--shape-a': 'var(--color-butter)', '--shape-b': 'var(--color-sky)', '--shape-c': 'transparent', '--mascot-home-size': '64px', '--mascot-game-size': '56px', '--press-scale': '0.99', '--confetti-count': '6', '--spring-overshoot': '1.3', '--reward-star-scale': '0.9', '--text-word': 'clamp(2.25rem, 10vw, 3.5rem)', '--speaker-size': '112px', '--choice-emoji': '56px', '--advance-delay': '1100ms', '--jump-y': '-8px' }],
   ])('grade %s overrides only the theme values', (grade, expected) => {
     expect(gradeVars(grade)).toEqual(expected);
   });

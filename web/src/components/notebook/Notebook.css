@@ -55,7 +55,7 @@
 
 .notebook-box-line {
   fill: none;
-  stroke: var(--color-lavender);
+  stroke: var(--color-blush);
   stroke-width: 1.8;
   stroke-dasharray: 7 7;
   vector-effect: non-scaling-stroke;
@@ -63,7 +63,7 @@
 
 /* 끊어 듣기: 읽는 단어의 칸이 0.3초 반짝 */
 .notebook-box-glow {
-  fill: var(--color-lavender-tint);
+  fill: var(--color-blush-tint);
   animation: notebook-glow 0.6s var(--ease-out) both;
 }
 
@@ -85,7 +85,7 @@
 }
 
 .notebook-dot-glow {
-  fill: var(--color-lavender-edge);
+  fill: var(--color-ink);
   transform-box: fill-box;
   transform-origin: center;
   animation: notebook-dot-glow 0.3s var(--ease-out) both;
@@ -103,7 +103,7 @@
 }
 
 .notebook-dot {
-  fill: var(--color-lavender-edge);
+  fill: var(--color-ink);
   opacity: 0.7;
 }
 
@@ -119,25 +119,25 @@
 
 .notebook-answer--dash .notebook-letter {
   fill: none;
-  stroke: var(--color-lavender-edge);
+  stroke: var(--color-ink);
   stroke-width: 1.8;
   stroke-dasharray: 3 3;
   vector-effect: non-scaling-stroke;
 }
 
 .notebook-answer--faint .notebook-letter {
-  fill: var(--color-lavender-edge);
+  fill: var(--color-ink);
   opacity: 0.45;
 }
 
 .notebook-answer--overlay .notebook-letter {
-  fill: var(--color-mint-edge);
+  fill: var(--color-ink);
   opacity: 0.6;
 }
 
 .notebook-emph {
-  fill: var(--color-coral-tint);
-  stroke: var(--color-coral);
+  fill: var(--color-blush-tint);
+  stroke: var(--color-blush);
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
@@ -193,8 +193,8 @@
 }
 
 .notebook-tool[aria-pressed='true'] {
-  background: var(--color-mint-tint);
-  border-color: var(--color-mint-edge);
+  background: var(--color-sky-tint);
+  border-color: var(--color-ink);
 }
 
 .notebook-tool[aria-disabled='true'] {

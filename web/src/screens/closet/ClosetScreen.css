@@ -1,11 +1,11 @@
-/* Closet (docs/design/decorate.md 2절 3안). Mint stage + white bottom sheet. transform/opacity only for motion. */
+/* Closet (docs/design/decorate.md 2절 3안). Sky stage + white bottom sheet. transform/opacity only for motion. */
 .closet {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
   max-width: 560px;
   margin: 0 auto;
-  background: var(--color-mint-tint);
+  background: var(--color-sky-tint);
 }
 
 .closet-bar {
@@ -95,9 +95,9 @@
 }
 
 .closet-tab[aria-selected='true'] {
-  border-color: var(--color-mint-edge);
-  background: var(--color-mint);
-  box-shadow: 0 4px 0 var(--color-mint-edge);
+  border-color: var(--color-ink);
+  background: var(--color-sky);
+  box-shadow: 0 4px 0 var(--color-ink);
 }
 
 .closet-tab-dot,
@@ -109,7 +109,7 @@
   height: 12px;
   border: 2px solid var(--color-surface);
   border-radius: var(--radius-button);
-  background: var(--color-coral-edge);
+  background: var(--color-ink);
 }
 
 .closet-hint {
@@ -173,7 +173,7 @@
 
 .closet-tile[data-worn='true'] {
   border: 2px solid var(--color-ink);
-  background: var(--color-mint-tint);
+  background: var(--color-sky-tint);
 }
 
 .closet-art {
@@ -276,4 +276,9 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
+}
+
+/* 5~6학년: 연하늘 대신 크림 (스칸디 초등) */
+[data-grade='5-6'] .closet {
+  background: var(--color-bg);
 }

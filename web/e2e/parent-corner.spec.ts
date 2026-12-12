@@ -83,7 +83,7 @@ async function confirmPin(page: Page, pin: string): Promise<void> {
   await tapDigits(page, pin);
   await page.getByTestId('confirm-submit').click();
 }
-const grade = async (page: Page) => ((await stored<{ profile: { grade: number } }>(page, PROFILE_KEY)) ?? { profile: { grade: 0 } }).profile.grade;
+const grade = async (page: Page) => Number(((await stored<{ profile: { ageBand: string } }>(page, PROFILE_KEY)) ?? { profile: { ageBand: 'elem-0' } }).profile.ageBand.replace('elem-', ''));
 const stars = async (page: Page) => (await stored<{ stars: number }>(page, PROGRESS_KEY))?.stars;
 
 test.describe('summary (시안 1안)', () => {

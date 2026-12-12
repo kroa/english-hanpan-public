@@ -23,11 +23,11 @@ function fakeContext() {
 describe('drawStrokes', () => {
   it('scales the virtual points, joins them with midpoint curves, and ends on the last point', () => {
     const { ctx, calls } = fakeContext();
-    drawStrokes(ctx, [{ id: 1, points: [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 20, y: 10 }] }], 0.5, '#1f1b2d');
+    drawStrokes(ctx, [{ id: 1, points: [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 20, y: 10 }] }], 0.5, '#2d3a4a');
     expect(calls).toEqual(['begin', 'move 0,0', 'quad 5,0 7.5,2.5', 'line 10,5', 'stroke']);
     expect(ctx.lineWidth).toBe(INK_LINE_PX);
     expect(ctx.lineCap).toBe('round');
-    expect(ctx.strokeStyle).toBe('#1f1b2d');
+    expect(ctx.strokeStyle).toBe('#2d3a4a');
   });
 
   it('the pencil stays 4.5 css px at any scale (the 0.74 comparison too), times the pixel ratio', () => {

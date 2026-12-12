@@ -1,59 +1,55 @@
 /* 영어한판 디자인 토큰. 컴포넌트는 하드코딩 대신 이 변수만 쓴다. */
 :root {
   /* 배경 */
-  --color-bg: #f5f3ee;            /* 크림 단색 */
-  --color-bg-sky: #eaf6ff;        /* 연하늘: 1~2학년 홈 상단 장식에만 선택 사용 */
+  --color-bg: #f6efe6;            /* 웜 크림 단색 (스칸디) */
+  --color-bg-sky: #e3eef6;        /* 연하늘: 1~2학년 홈 상단 장식에만 선택 사용 */
   --color-surface: #ffffff;
-  --color-surface-soft: #fbfaf7;
-  --color-line: #e2ddd3;          /* 카드 테두리 1.5px */
-  --color-navy: #1f1b2d;          /* 정보 카드(레벨·진행) 면 */
+  --color-surface-soft: #fbf7f1;
+  --color-line: #e8dccb;          /* 옅은 구분선 (카드 테두리는 쓰지 않음) */
+  --color-navy: #2d3a4a;          /* 정보 카드(레벨·진행) 면 */
   --color-navy-ink: #ffffff;      /* 남색 위 글자 */
-  --color-navy-ink-soft: #d8d3e6; /* 남색 위 보조 글자 */
+  --color-navy-ink-soft: #d9e0e8; /* 남색 위 보조 글자 */
   --color-winter-ice: #bfe7ff;    /* 겨울 눈송이(남색 카드 위) */
   --color-winter-flake: #5b9bd5;  /* 겨울 눈송이 배지(밝은 카드 위) */
   --color-winter-track: rgba(255, 255, 255, 0.28); /* 겨울 진행 눈송이 비활성 */
 
   /* 텍스트 (배경 대비 4.5:1 이상) */
-  --color-ink: #1f1b2d;           /* 크림 위 약 15:1 */
-  --color-ink-soft: #4b4560;      /* 크림 위 약 8:1 */
-  --color-ink-on-accent: #1f1b2d; /* 포인트 색 위 글자: 모두 4.5:1 이상 */
+  --color-ink: #2d3a4a;           /* 크림 위 10.1:1 */
+  --color-ink-soft: #5a6573;      /* 크림 위 5.2:1 */
+  --color-ink-on-accent: #2d3a4a; /* 포인트 색 위 글자: 모두 4.5:1 이상 */
 
-  /* 포인트 (face) + 3D 테두리용 진한 색 (edge) */
-  --color-coral: #ff9fb2;
-  --color-coral-edge: #d9456a;
-  --color-mint: #5fd9b5;
-  --color-mint-edge: #2fa584;
-  --color-mint-text: #1b7a5c;     /* 흰·크림 배경 위 민트 계열 글자(4.5:1 이상) */
-  --color-sun: #ffd23f;
-  --color-sun-edge: #e0a800;
-  --color-lavender: #b9a4f5;
-  --color-lavender-edge: #8267d6;
+  /* 포인트: 피치·스카이·블러시·버터 4색 (스칸디). 깊이/테두리 색은 모두 ink 하나 */
+  --color-peach: #f2b8a2;
+  --color-sky: #b9d3e6;
+  --color-sky-text: #2f5f86;      /* 흰·크림 위 스카이 계열 글자 (6.8:1) */
+  --color-blush: #e8b4bc;
+  --color-butter: #f3d98b;
 
   /* 연한 포인트 (배경 칩, 카드 상태) */
-  --color-coral-tint: #ffe3e8;
-  --color-mint-tint: #d7f6ec;
-  --color-sun-tint: #fff4c2;
-  --color-lavender-tint: #ece6fd;
+  --color-peach-tint: #fbe3d9;
+  --color-sky-tint: #e3eef6;
+  --color-blush-tint: #f6dde1;
+  --color-butter-tint: #fbf0c8;
 
   /* 받아쓰기 공책 (sentence-dictation-v2.md 2절·9절) */
   --paper: #fffdf8;               /* 공책 종이 */
   --rule: #c3cbea;                /* 4선의 위·중간·아래선 */
-  --rule-base: var(--color-coral); /* 4선의 기준선 */
+  --rule-base: var(--color-blush); /* 4선의 기준선 */
   --rule-hint: #c9bfe6;           /* 연한 첫 글자(장식 보조, 대비 기준 대상 아님) */
   --ink-emph: #b02f52;            /* 6학년 대문자·끝 문장부호 강조 글자 (코랄 틴트 위 4.5:1 이상) */
 
   /* 상태색: 벌주는 빨강 금지. 오답은 부드러운 라벤더/코랄 */
-  --color-correct: var(--color-mint);
-  --color-correct-edge: var(--color-mint-edge);
-  --color-retry: var(--color-lavender);
-  --color-retry-edge: var(--color-lavender-edge);
-  --color-disabled: #e9e5dc;
-  --color-disabled-edge: #d3cdc0;
-  --color-disabled-ink: #6a6478;  /* disabled 면 위 4.5:1 이상 */
-  --color-focus: #1f1b2d;
+  --color-correct: var(--color-sky);
+  --color-correct-edge: var(--color-ink);
+  --color-retry: var(--color-blush);
+  --color-retry-edge: var(--color-ink);
+  --color-disabled: #ece4d8;
+  --color-disabled-edge: #d6cbbb;
+  --color-disabled-ink: #5f6a78;  /* disabled 면 위 4.5:1 이상 */
+  --color-focus: #2d3a4a;
 
   /* 오버레이·하이라이트 (확정) */
-  --color-scrim: rgba(31, 27, 45, 0.55);      /* 보상 팝업 뒤 스크림 */
+  --color-scrim: rgba(45, 58, 74, 0.55);      /* 보상 팝업 뒤 스크림 */
   --color-highlight: rgba(255, 255, 255, 0.55); /* 진행 바 채움 위 윗면 광택 */
 
   /* 글꼴 (셀프 호스팅 예정, @font-face는 개발자가 정의) */
@@ -67,6 +63,14 @@
   --text-lg: 1.5rem;
   --text-xl: 2rem;
   --text-word: clamp(2.5rem, 12vw, 4rem); /* 영어 단어: 크고 굵게 */
+  --font-word: var(--font-body);  /* 영어 단어·숫자 글꼴 (5~6학년은 Figtree) */
+  --font-title: var(--font-display); /* 제목 글꼴 (5~6학년은 Pretendard 800) */
+  --btn-primary-face: var(--color-peach);
+  --btn-primary-ink: var(--color-ink);
+  --btn-primary-border: 2px solid var(--color-ink);
+  --shape-a: var(--color-butter);
+  --shape-b: var(--color-sky);
+  --shape-c: var(--color-blush);
 
   /* 간격 (4px 기준) */
   --space-1: 4px;
@@ -82,18 +86,21 @@
   --touch-min: 56px;
 
   /* 모서리 */
-  --radius-card: 24px;
+  --radius-card: 28px;
   --radius-button: 999px;
   --radius-chip: 16px;
+  --radius-shape-round: 50%;      /* 도형 콜라주: 원 */
+  --radius-shape-arch: 999px 999px 0 0; /* 아치 */
+  --radius-shape-half: 999px 0 0 999px; /* 반원(오른쪽 가장자리) */
 
   /* 그림자 */
   --radius-icon: 16px;            /* 아이콘 버튼 */
-  --border-card: 1.5px solid var(--color-line);
+  --border-card: 0 solid transparent; /* 스칸디: 카드 테두리 없음 (면 색으로 구분) */
   --border-card-strong: 2px solid var(--color-ink); /* 강조 카드만 */
   --shadow-soft: 0 0 0 transparent;   /* 카드는 그림자 없음(이름 유지, 목록 안에서도 유효하도록 transparent 그림자) */
   --shadow-card: 0 0 0 transparent;
-  --shadow-lift: 0 14px 32px rgba(31, 27, 45, 0.16);  /* 팝업 전용 */
-  --button-depth: 5px;            /* 주요(민트) 버튼 아래 단색 테두리 */
+  --shadow-lift: 0 14px 32px rgba(45, 58, 74, 0.16);  /* 팝업 전용 */
+  --button-depth: 5px;            /* 주요(피치) 버튼 아래 ink 단색 깊이 */
   --button-depth-pressed: 2px;    /* 눌렸을 때 남는 깊이 */
   --button-press-y: 3px;          /* 눌림 시 내려가는 거리 (depth - pressed) */
 
@@ -129,8 +136,8 @@
   --streak-number-size: 28px;     /* 연속 일수 숫자 */
   --dur-flame-idle: 2400ms;       /* 불꽃 흔들림 한 바퀴 */
   --streak-pop-scale: 1.25;       /* 숫자가 바뀔 때 튀는 크기 */
-  --streak-line: rgba(216, 211, 230, 0.24);       /* 남색 카드 안 구분선 */
-  --streak-cell-line: rgba(216, 211, 230, 0.4);   /* 빈 칸 테두리 */
+  --streak-line: rgba(255, 255, 255, 0.24);       /* 남색 카드 안 구분선 */
+  --streak-cell-line: rgba(255, 255, 255, 0.4);   /* 빈 칸 테두리 */
 
   /* 스티커 (docs/design/sticker-screens.md 5절). 기본값 = 3~4학년 */
   --sticker-size-reward: 200px;   /* 획득 연출 스티커 1개 지름 */
@@ -138,15 +145,19 @@
   --sticker-tilt-max: 6deg;       /* 스티커 기울기 최대 */
   --dur-sticker-pop: 520ms;       /* 스티커 튀어나옴 */
   --sticker-dot-size: 14px;       /* "새" 점 지름 */
-  --color-sticker-scrim: rgba(31, 27, 45, 0.94); /* 획득 연출 덮개 */
-  --color-sheet-scrim: rgba(31, 27, 45, 0.5);    /* 도감 큰 보기 뒤 막 */
-  --color-install-scrim: rgba(31, 27, 45, 0.4);  /* 앱 설치 안내 시트 뒤 막 (install-button.md 5절) */
+  --color-sticker-scrim: rgba(45, 58, 74, 0.94); /* 획득 연출 덮개 */
+  --color-sheet-scrim: rgba(45, 58, 74, 0.5);    /* 도감 큰 보기 뒤 막 */
+  --color-install-scrim: rgba(45, 58, 74, 0.4);  /* 앱 설치 안내 시트 뒤 막 (install-button.md 5절) */
   --color-sticker-shine: rgba(255, 255, 255, 0.7); /* 스티커 반사광 */
   --radius-sticker-badge: 20px;   /* 5~6학년 배지 카드 모서리 */
 }
 
 /* 학년별 톤: 카드 모서리·색 값은 같고, 마스코트·눌림·컨페티 비중만 다르다 (decision-final) */
 [data-grade="1-2"] {
+  --radius-card: 32px;
+  --button-depth: 6px;
+  --button-depth-pressed: 2px;
+  --button-press-y: 4px;
   --mascot-home-size: 96px;
   --mascot-game-size: 88px;
   --press-scale: 0.96;
@@ -160,6 +171,8 @@
   --jump-y: -20px;
 }
 [data-grade="3-4"] {
+  --radius-card: 28px;
+  --button-depth: 5px;
   --mascot-home-size: 80px;
   --mascot-game-size: 72px;
   --press-scale: 0.98;
@@ -174,6 +187,17 @@
 }
 /* 5~6학년: 덜 유아적으로. 마스코트 작게, 컨페티 적게, 움직임 차분하게 */
 [data-grade="5-6"] {
+  --radius-card: 24px;
+  --button-depth: 0px;            /* 5~6학년: ink 평면 버튼, 눌림은 scale만 */
+  --button-depth-pressed: 0px;
+  --button-press-y: 0px;
+  --btn-primary-face: var(--color-ink);
+  --btn-primary-ink: #ffffff;
+  --font-title: "Pretendard", "Pretendard Variable", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-word: "Figtree Variable", "Figtree", "Pretendard", "Pretendard Variable", -apple-system, system-ui, sans-serif;
+  --shape-a: var(--color-butter);
+  --shape-b: var(--color-sky);
+  --shape-c: transparent;
   --mascot-home-size: 64px;
   --mascot-game-size: 56px;
   --press-scale: 0.99;
@@ -233,12 +257,12 @@
 
 /* "다 맞았어요!" 전체 축하 덮개 (result-reward.md 1절): 흰 글자 대비 확보용 */
 :root {
-  --color-scrim-strong: rgba(31, 27, 45, 0.78);
+  --color-scrim-strong: rgba(45, 58, 74, 0.78);
 }
 
 /* 회화 장면 띠 그림(SceneStrip) 전용 지면 색 */
 :root {
   --color-wood: #c08650;
   --color-wood-light: #d9a46a;
-  --color-road: #d8d3e6;
+  --color-road: #d9e0e8;
 }

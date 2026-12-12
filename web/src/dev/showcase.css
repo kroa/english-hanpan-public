@@ -59,8 +59,8 @@
 }
 
 .grade-chip[aria-pressed='true'] {
-  border-color: var(--color-mint-edge);
-  background: var(--color-mint);
+  border-color: var(--color-ink);
+  background: var(--color-sky);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -41,7 +41,7 @@
   height: 22px;
   border: 2px solid var(--color-surface);
   border-radius: var(--radius-button);
-  background: var(--color-mint);
+  background: var(--color-sky);
   color: var(--color-ink-on-accent);
 }
 

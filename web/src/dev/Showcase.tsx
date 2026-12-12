@@ -118,7 +118,7 @@ export default function Showcase() {
             다음에
           </Button>
           <Button
-            variant="coral"
+            variant="blush"
             onClick={() => {
               setPresses((n) => n + 1);
             }}

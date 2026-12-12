@@ -9,7 +9,7 @@ interface InfoCardProps {
   label: string;
   /** The headline figure, e.g. "Lv. 3". */
   value: ReactNode;
-  /** Optional progress shown as a mint bar on a translucent track. */
+  /** Optional progress shown as a sky bar on a translucent track. */
   progress?: { value: number; max?: number; label: string };
   /** Position in a list, for the staggered entrance. */
   index?: number;

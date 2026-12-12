@@ -31,8 +31,8 @@ describe('mascot drawings', () => {
 
   it('uses the decided colours and no sunshine yellow', () => {
     const svg = read('default.svg');
-    for (const colour of ['#d9a46a', '#c08650', '#fff1d6', '#5fd9b5', '#b9a4f5', '#1f1b2d']) expect(svg).toContain(colour);
-    expect(svg).not.toContain('#ffd23f');
+    for (const colour of ['#d9a46a', '#c08650', '#fff1d6', '#b9d3e6', '#e8b4bc', '#2d3a4a']) expect(svg).toContain(colour);
+    expect(svg).not.toContain('#f3d98b');
   });
 });
 

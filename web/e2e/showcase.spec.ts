@@ -10,28 +10,16 @@ import {
   openShowcase,
 } from './fixtures';
 import { expectNoHorizontalScroll, expectNoSeriousA11yViolations } from './helpers';
-import type { Page } from '@playwright/test';
 
 const SECTION_TITLES = ['마스코트 몽글', '버튼', '아이콘 버튼', '카드', '정보 카드', '별', '진행 바', '보상 팝업'];
 const ICON_LABELS = ['뒤로', '홈', '소리 듣기', '시작', '다음', '힌트', '별', '스티커', '연속 출석', '부모님', '추가', '잠김'];
-const MINT = 'rgb(95, 217, 181)';
-const MINT_EDGE = 'rgb(47, 165, 132)';
-const LINE = 'rgb(226, 221, 211)';
-const NAVY = 'rgb(31, 27, 45)';
+const PEACH = 'rgb(242, 184, 162)';
+const BUTTER = 'rgb(243, 217, 139)';
+const INK = 'rgb(45, 58, 74)';
+const NAVY = INK;
 /** --shadow-card is a transparent zero shadow ("no shadow"); either computed form means nothing is drawn. */
 const NO_SHADOW = /^(none|rgba\(0, 0, 0, 0\) 0px 0px 0px 0px)$/;
 
-/** What this browser computes for --border-card's 1.5px width (Chrome snaps it to device pixels). */
-async function cardLineWidth(page: Page): Promise<string> {
-  return page.evaluate(() => {
-    const probe = document.createElement('div');
-    probe.style.border = 'var(--border-card)';
-    document.body.append(probe);
-    const width = getComputedStyle(probe).borderTopWidth;
-    probe.remove();
-    return width;
-  });
-}
 const MASCOT_NAMES = [
   '몽글 기본',
   '몽글 기쁨(정답·점프)',
@@ -138,7 +126,7 @@ test.describe('tokens in use', () => {
     expect(small).toEqual([]);
   });
 
-  test('buttons are pills and cards have 24px corners', async ({ page }) => {
+  test('buttons are pills and cards have 28px corners (3~4학년, the showcase default)', async ({ page }) => {
     const buttons = await page.locator('.btn, .grade-chip').evaluateAll((els) =>
       els.map((el) => ({
         radius: Number.parseFloat(getComputedStyle(el).borderTopLeftRadius),
@@ -152,13 +140,14 @@ test.describe('tokens in use', () => {
     const cardRadii = await page
       .locator('.card, .panel')
       .evaluateAll((els) => els.map((el) => getComputedStyle(el).borderTopLeftRadius));
-    expect(new Set(cardRadii)).toEqual(new Set(['24px']));
+    expect(new Set(cardRadii)).toEqual(new Set(['28px']));
   });
 
-  test('grade theme switch applies [data-grade] tokens; corners stay 24px in every grade (3안)', async ({ page }) => {
+  test('grade theme switch applies [data-grade] tokens; card corners follow the grade: 3~4 = 28px, 5~6 = 24px, 1~2 = 32px', async ({ page }) => {
     const pressScale = () =>
       page.evaluate(() => Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--press-scale')));
     await expect(page.locator('html')).toHaveAttribute('data-grade', '3-4');
+    await expect(page.locator('.card').first()).toHaveCSS('border-top-left-radius', '28px');
     expect(await pressScale()).toBe(0.98);
     await page.getByRole('button', { name: '5~6학년' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-grade', '5-6');
@@ -166,31 +155,31 @@ test.describe('tokens in use', () => {
     await expect(page.locator('.card').first()).toHaveCSS('border-top-left-radius', '24px');
     expect(await pressScale()).toBe(0.99);
     await page.getByRole('button', { name: '1~2학년' }).click();
-    await expect(page.locator('.card').first()).toHaveCSS('border-top-left-radius', '24px');
+    await expect(page.locator('.card').first()).toHaveCSS('border-top-left-radius', '32px');
     expect(await pressScale()).toBe(0.96);
   });
 
-  test('primary is mint with a 5px edge; secondary is flat with a 1.5px line', async ({ page }) => {
+  test('primary is peach with an ink border and 5px ink depth; secondary is flat with a 2px ink line', async ({ page }) => {
     const primary = page.getByRole('button', { name: '시작하기' });
-    await expect(primary).toHaveCSS('background-color', MINT);
-    await expect(primary).toHaveCSS('box-shadow', `${MINT_EDGE} 0px 5px 0px 0px`);
+    await expect(primary).toHaveCSS('background-color', PEACH);
+    await expect(primary).toHaveCSS('border-top-color', INK);
+    await expect(primary).toHaveCSS('box-shadow', `${INK} 0px 5px 0px 0px`);
     const secondary = page.getByRole('button', { name: '다음에' });
     await expect(secondary).toHaveCSS('box-shadow', NO_SHADOW);
-    await expect(secondary).toHaveCSS('border-top-width', await cardLineWidth(page));
-    await expect(secondary).toHaveCSS('border-top-color', LINE);
+    await expect(secondary).toHaveCSS('border-top-width', '2px');
+    await expect(secondary).toHaveCSS('border-top-color', INK);
     for (const name of ['다시 볼 단어', '건너뛰기', '잠겨 있어요']) {
       await expect(page.getByRole('button', { name })).toHaveCSS('box-shadow', NO_SHADOW);
     }
   });
 
-  test('cards have a 1.5px line and no shadow; correct/retry borders are 2px', async ({ page }) => {
+  test('cards have no border and no shadow; correct/retry borders are 2px ink', async ({ page }) => {
     const idle = page.getByRole('button', { name: /^apple/ });
-    await expect(idle).toHaveCSS('border-top-width', await cardLineWidth(page));
-    await expect(idle).toHaveCSS('border-top-color', LINE);
+    await expect(idle).toHaveCSS('border-top-width', '0px');
     await expect(idle).toHaveCSS('box-shadow', NO_SHADOW);
     const correct = page.getByRole('button', { name: /^dog/ });
     await expect(correct).toHaveCSS('border-top-width', '2px');
-    await expect(correct).toHaveCSS('border-top-color', MINT_EDGE);
+    await expect(correct).toHaveCSS('border-top-color', INK);
     await expect(page.getByRole('button', { name: /^sun/ })).toHaveCSS('border-top-width', '2px');
     const panelShadows = await page.locator('.panel').evaluateAll((els) => els.map((e) => getComputedStyle(e).boxShadow));
     for (const shadow of panelShadows) expect(shadow).toMatch(NO_SHADOW);
@@ -219,25 +208,24 @@ test.describe('tokens in use', () => {
       }),
     );
     expect(info).toHaveLength(ICON_LABELS.length);
-    const line = await cardLineWidth(page);
     for (const i of info) {
-      expect(i).toMatchObject({ w: 56, h: 56, radius: '16px', border: line, stroke: '2px', hidden: 'true', text: '' });
+      expect(i).toMatchObject({ w: 56, h: 56, radius: '16px', border: '2px', stroke: '2px', hidden: 'true', text: '' });
       expect(i.shadow).toMatch(NO_SHADOW);
       expect(i.label).toBeTruthy();
     }
     await expect(section.getByRole('button', { name: '잠김' })).toBeDisabled();
   });
 
-  test('info card is navy with white text, no border, 24px corners and a mint progress bar', async ({ page }) => {
+  test('info card is navy with white text, no border, 28px corners and a butter progress bar', async ({ page }) => {
     const card = page.getByTestId('info-card').first();
     await expect(card).toHaveCSS('background-color', NAVY);
     await expect(card).toHaveCSS('color', 'rgb(255, 255, 255)');
     await expect(card).toHaveCSS('border-top-width', '0px');
-    await expect(card).toHaveCSS('border-top-left-radius', '24px');
+    await expect(card).toHaveCSS('border-top-left-radius', '28px');
     await expect(card).toHaveCSS('box-shadow', NO_SHADOW);
     const bar = card.getByRole('progressbar', { name: '다음 레벨까지' });
     await expect(bar).toHaveAttribute('aria-valuenow', '60');
-    await expect(bar.locator('.progress-fill')).toHaveCSS('background-color', MINT);
+    await expect(bar.locator('.progress-fill')).toHaveCSS('background-color', BUTTER);
     await expect(page.getByTestId('info-card')).toHaveCount(2);
   });
 });
@@ -252,7 +240,7 @@ test.describe('interactions', () => {
     await expect(button).toHaveAttribute('data-pressed', 'true');
     await expect.poll(() => scaleOf(page, '.btn--primary')).toBeCloseTo(0.98, 3);
     await expect.poll(() => translateYOf(page, '.btn--primary')).toBeCloseTo(3, 1);
-    await expect(button).toHaveCSS('box-shadow', `${MINT_EDGE} 0px 2px 0px 0px`);
+    await expect(button).toHaveCSS('box-shadow', `${INK} 0px 2px 0px 0px`);
     await release();
     await expect(button).not.toHaveAttribute('data-pressed', 'true');
     await expect.poll(() => scaleOf(page, '.btn--primary')).toBeCloseTo(1, 2);
@@ -305,7 +293,7 @@ test.describe('interactions', () => {
     const retry = page.getByRole('button', { name: /^sun/ });
     await expect(correct.getByText('정답!')).toBeVisible();
     await expect(retry.getByText('다시 해볼까?')).toBeVisible();
-    await expect(retry).toHaveCSS('border-top-color', 'rgb(130, 103, 214)');
+    await expect(retry).toHaveCSS('border-top-color', INK);
     await expect(retry).not.toContainText(/[X×✕✖❌]/);
 
     await retry.click();

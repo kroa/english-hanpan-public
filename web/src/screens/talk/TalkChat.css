@@ -23,7 +23,7 @@
   margin-top: var(--space-2);
   border: var(--border-card);
   border-radius: var(--radius-card);
-  background: var(--color-sun-tint);
+  background: var(--color-butter-tint);
 }
 
 [data-grade='1-2'] .talk-scene {
@@ -73,7 +73,7 @@
 .talk-avatar {
   position: relative;
   border: var(--border-card);
-  background: var(--color-mint-tint);
+  background: var(--color-sky-tint);
 }
 
 /* the live avatar holds the jumping mascot: same size as the still ones, the head may rise above the circle */
@@ -85,7 +85,7 @@
   width: calc(var(--talk-av) * 0.7);
   height: calc(var(--talk-av) * 0.7);
   border: 2px solid var(--color-ink);
-  background: var(--color-coral);
+  background: var(--color-blush);
   color: var(--color-ink);
   font-family: var(--font-display);
   font-size: var(--text-md);
@@ -130,10 +130,10 @@
   max-width: min(300px, 80%);
   margin: 0;
   padding: var(--space-2) var(--space-4);
-  border: 1.5px solid var(--color-coral);
+  border: 1.5px solid var(--color-blush);
   border-radius: var(--radius-card);
   border-bottom-right-radius: 4px;
-  background: var(--color-coral-tint);
+  background: var(--color-blush-tint);
   color: var(--color-ink);
 }
 
@@ -249,7 +249,7 @@
   width: 100%;
   height: 100%;
   border-radius: var(--radius-button);
-  background: var(--color-mint);
+  background: var(--color-sky);
   transform: scaleX(var(--p, 0));
   transform-origin: left center;
   transition: transform var(--dur-base) var(--ease-spring);

@@ -165,9 +165,9 @@
 .result-done {
   margin: 0;
   padding: var(--space-4);
-  border: 1.5px solid var(--color-mint-edge);
+  border: 1.5px solid var(--color-ink);
   border-radius: var(--radius-card);
-  background: var(--color-mint-tint);
+  background: var(--color-sky-tint);
   font-family: var(--font-display);
   font-size: var(--text-md);
   text-align: center;

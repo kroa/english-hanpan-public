@@ -4,10 +4,10 @@ import { usePress } from '../hooks/usePress';
 import { useSound } from '../sound/soundContext';
 import './Button.css';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'coral' | 'text';
+export type ButtonVariant = 'primary' | 'secondary' | 'blush' | 'text';
 
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
-  /** primary: mint face with a 5px pressable edge (one per screen). secondary/coral/text: flat. */
+  /** primary: sky face with a 5px pressable edge (one per screen). secondary/blush/text: flat. */
   variant?: ButtonVariant;
   /** Sound to play on press; null for silence. */
   sound?: SoundKind | null;

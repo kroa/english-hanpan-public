@@ -102,6 +102,7 @@ test.describe('handwriting dictation (dictation-game.md 9절)', () => {
     // 2-2절: the meaning is there before writing, at 24px or more, in the strip under the sound row.
     await expect(page.getByTestId('dictation-ko')).toBeVisible();
     expect(await page.getByTestId('meaning-strip').evaluate((el) => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(24);
+    await settled(page.getByTestId('meaning-strip'));
     const stripY = (await page.getByTestId('meaning-strip').boundingBox())?.y;
     const before = await screen(page).innerText();
     for (const w of first.replace(/[.?!]$/, '').split(' ').filter((x) => x.length > 1)) expect(before).not.toContain(w);

@@ -1,4 +1,4 @@
-/* Home attendance slot inside the navy card (streak-screens.md). Colors: coral + mint only. */
+/* Home attendance slot inside the navy card (streak-screens.md). Colors: blush + sky only. */
 .streak {
   margin: 0 var(--space-5);
   padding: var(--space-4) 0 var(--space-4);
@@ -20,7 +20,7 @@
 
 .streak-flame--lit,
 .streak-flame--open {
-  color: var(--color-coral);
+  color: var(--color-blush);
 }
 
 .streak-flame--lit svg path.flame-outer {
@@ -28,7 +28,7 @@
 }
 
 .streak-flame--lit svg path.flame-core {
-  fill: color-mix(in srgb, var(--color-coral) 40%, white);
+  fill: color-mix(in srgb, var(--color-blush) 40%, white);
 }
 
 .streak-flame--zero {
@@ -71,7 +71,7 @@
   display: inline-flex;
   align-self: flex-start;
   margin-left: calc(-1 * var(--space-1));
-  color: var(--color-coral);
+  color: var(--color-blush);
   animation: streak-sparkle-blink var(--dur-flame-idle) var(--ease-in-out) infinite;
 }
 
@@ -115,7 +115,7 @@
 .streak-done-mark {
   display: inline-flex;
   margin-left: auto;
-  color: var(--color-mint);
+  color: var(--color-sky);
 }
 
 .streak-cells {
@@ -159,20 +159,20 @@
 
 .streak-cell[data-state='done'],
 .streak-cell[data-state='today-done'] {
-  border-color: var(--color-coral);
-  background: var(--color-coral);
+  border-color: var(--color-blush);
+  background: var(--color-blush);
 }
 
 .streak-cell[data-state='today'] {
   border-color: transparent;
 }
 
-/* Today's ring: mint. Waiting = breathes (the ring only, never the cell, so the cell keeps its own entrance). */
+/* Today's ring: sky. Waiting = breathes (the ring only, never the cell, so the cell keeps its own entrance). */
 .streak-cell[data-today='true']::after {
   content: '';
   position: absolute;
   inset: 0;
-  border: 2px solid var(--color-mint);
+  border: 2px solid var(--color-sky);
   border-radius: var(--radius-button);
 }
 
@@ -221,7 +221,7 @@
 }
 
 .streak-status .icon {
-  color: var(--color-mint);
+  color: var(--color-sky);
 }
 
 @media (prefers-reduced-motion: reduce) {

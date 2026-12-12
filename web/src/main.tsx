@@ -1,5 +1,6 @@
 import '@fontsource/jua/index.css';
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+import '@fontsource-variable/figtree/index.css';
 import './styles/tokens.css';
 import './index.css';
 import { StrictMode } from 'react';

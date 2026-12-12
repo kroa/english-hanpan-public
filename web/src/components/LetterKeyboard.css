@@ -38,8 +38,8 @@
 }
 
 .letter-key:not(:disabled):active {
-  background: var(--color-mint-tint);
-  border-color: var(--color-mint-edge);
+  background: var(--color-sky-tint);
+  border-color: var(--color-ink);
 }
 
 .letter-key:disabled {
@@ -101,10 +101,10 @@
 .letter-key--shift[aria-pressed='true'] {
   border: 2px solid var(--color-ink);
   border-bottom-width: 3px;
-  background: var(--color-mint-tint);
+  background: var(--color-sky-tint);
 }
 
-/* "거의 다 왔어": a mint ring around Shift and the end marks for 2s (the scale pulse is Framer Motion). */
+/* "거의 다 왔어": a sky ring around Shift and the end marks for 2s (the scale pulse is Framer Motion). */
 .letter-key--pulse {
-  box-shadow: 0 0 0 5px var(--color-mint);
+  box-shadow: 0 0 0 5px var(--color-sky);
 }

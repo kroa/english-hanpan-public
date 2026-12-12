@@ -42,8 +42,8 @@
   white-space: nowrap;
 }
 
-/* The grade question is open: ink border + mint ring (colour and thickness, no repeated motion). */
+/* The grade question is open: ink border + sky ring (colour and thickness, no repeated motion). */
 .grade-chip[data-highlight='true'] .grade-chip-face {
   border: 2px solid var(--color-ink);
-  box-shadow: 0 0 0 4px var(--color-mint-tint);
+  box-shadow: 0 0 0 4px var(--color-sky-tint);
 }

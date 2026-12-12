@@ -12,9 +12,9 @@ interface LetterSlotsProps {
   done?: boolean;
   /** The answer was shown (revealed): same wave, calmer colours. */
   revealed?: boolean;
-  /** Blanks (blank order) holding a wrong letter: lavender and a small sway (dictation). */
+  /** Blanks (blank order) holding a wrong letter: blush and a small sway (dictation). */
   wrong?: readonly number[];
-  /** Blanks a hint fixed: mint tint, not removable (dictation). */
+  /** Blanks a hint fixed: sky tint, not removable (dictation). */
   locked?: readonly boolean[];
   /** Change the key to nudge the empty blanks once ("확인" with blanks left, dictation). */
   nudgeKey?: number;
@@ -23,7 +23,7 @@ interface LetterSlotsProps {
 }
 
 /**
- * The word as letter slots (spelling-game.md 4절, spelling-dictation.md 2절): prefilled letters are mint, placed letters
+ * The word as letter slots (spelling-game.md 4절, spelling-dictation.md 2절): prefilled letters are sky, placed letters
  * have an ink border, the next blank has a ring. Tiles are placed by tapping a tile; only with `onSlot` (dictation tile mode) a filled blank can be tapped to give its tile back.
  */
 export function LetterSlots({ letters, prefilled, placed, done = false, revealed = false, wrong = [], locked = [], nudgeKey = 0, onSlot }: LetterSlotsProps) {

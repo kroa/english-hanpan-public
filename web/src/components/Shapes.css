@@ -1,0 +1,114 @@
+/* Scandi shape collage behind every screen. Sizes per grade: scandi-elementary.md 2절. transform/opacity only. */
+.shapes {
+  --shape-circle: 180px;
+  --shape-arch-w: 120px;
+  --shape-arch-h: 130px;
+  --shape-half: 140px;
+  --shape-dot: 72px;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.shape {
+  position: absolute;
+  display: block;
+  opacity: 0.85;
+  animation: shape-float 9s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Big circle, partly cut by the top right corner. */
+.shape--circle {
+  top: -48px;
+  right: -56px;
+  width: var(--shape-circle);
+  height: var(--shape-circle);
+  border-radius: var(--radius-shape-round);
+  background: var(--shape-a);
+}
+
+/* Arch, standing on the bottom left. */
+.shape--arch {
+  bottom: -8px;
+  left: -14px;
+  width: var(--shape-arch-w);
+  height: var(--shape-arch-h);
+  border-radius: var(--radius-shape-arch);
+  background: var(--shape-b);
+  animation-delay: -3s;
+}
+
+/* Half circle on the right edge, lower down. */
+.shape--half {
+  bottom: 22%;
+  right: -4px;
+  width: calc(var(--shape-half) / 2);
+  height: var(--shape-half);
+  border-radius: var(--radius-shape-half);
+  background: var(--shape-c);
+  animation-delay: -6s;
+}
+
+/* Small round dot, left edge, upper part. 1~2학년 only. */
+.shape--dot {
+  top: 26%;
+  left: -18px;
+  width: var(--shape-dot);
+  height: var(--shape-dot);
+  border-radius: var(--radius-shape-round);
+  background: var(--color-peach);
+  animation-delay: -1.5s;
+}
+
+@keyframes shape-float {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+/* 3~4학년 (default): circle, arch, half circle. */
+.shape--dot {
+  display: none;
+}
+
+[data-grade='1-2'] .shapes {
+  --shape-circle: 190px;
+  --shape-arch-w: 120px;
+  --shape-arch-h: 130px;
+  --shape-half: 120px;
+}
+[data-grade='1-2'] .shape--dot {
+  display: block;
+}
+
+[data-grade='3-4'] .shapes {
+  --shape-circle: 140px;
+  --shape-arch-w: 96px;
+  --shape-arch-h: 106px;
+  --shape-half: 100px;
+}
+
+/* 5~6학년: a circle cut by the corner and a small arch. Nothing else. */
+[data-grade='5-6'] .shapes {
+  --shape-circle: 112px;
+  --shape-arch-w: 70px;
+  --shape-arch-h: 80px;
+}
+[data-grade='5-6'] .shape--half {
+  display: none;
+}
+[data-grade='5-6'] .shape {
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shape {
+    animation: none;
+  }
+}

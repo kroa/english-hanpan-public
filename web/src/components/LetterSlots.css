@@ -40,17 +40,17 @@
 .letter-slot[data-state='next'] {
   border-style: solid;
   /* the ring is a plain outline, so nothing moves */
-  outline: 4px solid var(--color-mint-tint);
+  outline: 4px solid var(--color-sky-tint);
 }
 
 .letter-slot[data-state='prefilled'] {
-  border-color: var(--color-mint-edge);
-  background: var(--color-mint-tint);
+  border-color: var(--color-ink);
+  background: var(--color-sky-tint);
 }
 
 .letter-slots[data-done='true'] .letter-slot[data-state='filled'],
 .letter-slots[data-done='true'] .letter-slot[data-state='prefilled'] {
-  background: var(--color-mint-tint);
+  background: var(--color-sky-tint);
 }
 
 [data-grade='5-6'] .letter-slot {
@@ -66,15 +66,15 @@ button.letter-slot {
 }
 
 .letter-slot[data-state='wrong'] {
-  border-color: var(--color-lavender-edge);
-  background: var(--color-lavender-tint);
+  border-color: var(--color-ink);
+  background: var(--color-blush-tint);
 }
 
 .letter-slot[data-state='locked'] {
-  border-color: var(--color-mint-edge);
-  background: var(--color-mint-tint);
+  border-color: var(--color-ink);
+  background: var(--color-sky-tint);
 }
 
 .letter-slots[data-done='true'] .letter-slot[data-state='locked'] {
-  background: var(--color-mint-tint);
+  background: var(--color-sky-tint);
 }

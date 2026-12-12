@@ -34,7 +34,13 @@ async function openSheet(page: Page): Promise<void> {
   await waitForSettled(sheet(page));
 }
 
-const savedGrade = async (page: Page) => (await stored<{ profile: { grade: number; confirmGrade?: true } }>(page, PROFILE_KEY))?.profile;
+/** The stored profile (v3 keeps `ageBand`, not `grade`); `grade` here is derived from `elem-N` for the assertions. */
+const savedGrade = async (page: Page) => {
+  const profile = (await stored<{ profile: { ageBand: string; confirmGrade?: true } }>(page, PROFILE_KEY))?.profile;
+  if (!profile) return undefined;
+  const { ageBand, ...rest } = profile;
+  return { ...rest, ageBand, grade: Number(ageBand.replace('elem-', '')) };
+};
 
 test.describe('chip and sheet (H11)', () => {
   test('the chip sits under the nickname, is a 56px button named "N학년, 학년 바꾸기", and does not crowd the corner buttons', async ({ page }) => {

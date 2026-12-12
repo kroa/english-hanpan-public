@@ -5,6 +5,7 @@ import {
   MIGRATION_BACKUP_MAX_CHARS,
   backupKey,
   migrate1to2,
+  migrate2to3,
   migrationBackupKey,
   parseProfile,
   PROFILE_KEY,
@@ -12,11 +13,13 @@ import {
 } from './schema';
 
 const profile = { id: 'a1', nickname: '콩이', grade: 2, createdAt: '2026-11-22T00:00:00.000Z' } as const;
+/** The in-memory profile (grade is derived from ageBand). */
+const mem = { ...profile, ageBand: 'elem-2' } as const;
 const json = (v: unknown) => JSON.stringify(v);
 
 describe('parseProfile', () => {
   it('reads what serializeProfile wrote', () => {
-    expect(parseProfile(serializeProfile(profile))).toEqual({ ok: true, value: { v: 2, profile, migrated: false, backup: null } });
+    expect(parseProfile(serializeProfile(mem))).toEqual({ ok: true, value: { v: 3, profile: mem, migrated: false, backup: null } });
   });
 
   it('is missing when the key is absent', () => {
@@ -24,7 +27,7 @@ describe('parseProfile', () => {
   });
 
   it('reports a newer version without touching it', () => {
-    expect(parseProfile(json({ v: 3, profile }))).toEqual({ ok: false, reason: 'newer_version' });
+    expect(parseProfile(json({ v: 4, profile }))).toEqual({ ok: false, reason: 'newer_version' });
     expect(parseProfile(json({ v: 99, somethingElse: true }))).toEqual({ ok: false, reason: 'newer_version' });
   });
 
@@ -81,7 +84,10 @@ describe('parseProfile', () => {
 
   it('drops unknown extra fields so nothing else is kept', () => {
     const result = parseProfile(json({ v: 2, profile: { ...profile, realName: 'x' } }));
-    expect(result).toEqual({ ok: true, value: { v: 2, profile, migrated: false, backup: null } });
+    expect(result).toEqual({
+      ok: true,
+      value: { v: 3, profile: mem, migrated: true, backup: json({ v: 2, profile: { id: 'a1', nickname: '콩이', grade: 2, createdAt: profile.createdAt } }) },
+    });
   });
 });
 
@@ -100,9 +106,9 @@ describe('v1 -> v2 migration', () => {
     expect(parseProfile(v1(band))).toEqual({
       ok: true,
       value: {
-        v: 2,
+        v: 3,
         migrated: true,
-        profile: { ...profile, grade, confirmGrade: true },
+        profile: { ...profile, grade, ageBand: `elem-${grade}`, confirmGrade: true },
         backup: json({ v: 1, profile: { id: 'a1', nickname: '콩이', grade: band, createdAt: profile.createdAt } }),
       },
     });
@@ -113,9 +119,9 @@ describe('v1 -> v2 migration', () => {
     expect(parseProfile(v1(band))).toMatchObject({ ok: true, value: { migrated: true, profile: { confirmGrade: true } } });
   });
 
-  it('leaves an already-v2 profile alone (no migrate, keeps its flag)', () => {
-    const withFlag = { ...profile, grade: 4, confirmGrade: true };
-    expect(parseProfile(json({ v: 2, profile: withFlag }))).toEqual({ ok: true, value: { v: 2, profile: withFlag, migrated: false, backup: null } });
+  it('leaves an already-v3 profile alone (no migrate, keeps its flag)', () => {
+    const withFlag = { ...mem, grade: 4, ageBand: 'elem-4', confirmGrade: true } as const;
+    expect(parseProfile(serializeProfile(withFlag))).toEqual({ ok: true, value: { v: 3, profile: withFlag, migrated: false, backup: null } });
   });
 
   it('the backup keeps the four validated fields only: extra fields of the old record are never copied', () => {
@@ -148,9 +154,9 @@ describe('v1 -> v2 migration', () => {
   });
 
   it('buildMigrationBackup returns null instead of exceeding the cap', () => {
-    const huge = { id: 'i'.repeat(MIGRATION_BACKUP_MAX_CHARS), nickname: '콩이', grade: 4, createdAt: profile.createdAt } as const;
+    const huge = { id: 'i'.repeat(MIGRATION_BACKUP_MAX_CHARS), nickname: '콩이', grade: 4, ageBand: 'elem-4', createdAt: profile.createdAt } as const;
     expect(buildMigrationBackup({ grade: '3-4' }, huge)).toBeNull();
-    expect(buildMigrationBackup(null, profile)).toBe(
+    expect(buildMigrationBackup(null, mem)).toBe(
       json({ v: 1, profile: { id: 'a1', nickname: '콩이', grade: null, createdAt: profile.createdAt } }),
     );
   });
@@ -163,5 +169,65 @@ describe('v1 -> v2 migration', () => {
   it('migrate1to2 does not touch non-objects', () => {
     expect(migrate1to2(null)).toBeNull();
     expect(migrate1to2('x')).toBe('x');
+  });
+});
+
+describe('v2 -> v3 migration (ageBand)', () => {
+  const v2 = (grade: unknown, extra: object = {}) => json({ v: 2, profile: { id: 'a1', nickname: '콩이', grade, createdAt: profile.createdAt, ...extra } });
+
+  it.each([1, 2, 3, 4, 5, 6])('grade %i becomes elem-%i, everyone stays elementary', (grade) => {
+    const r = parseProfile(v2(grade));
+    expect(r.ok && r.value.profile).toEqual({ id: 'a1', nickname: '콩이', grade, ageBand: `elem-${String(grade)}`, createdAt: profile.createdAt });
+    expect(r.ok && r.value.migrated).toBe(true);
+  });
+
+  it('keeps the confirmGrade flag and backs up the validated v2 fields only', () => {
+    const r = parseProfile(v2(4, { confirmGrade: true, realName: '김철수', blob: 'x'.repeat(5000) }));
+    expect(r.ok && r.value.profile.confirmGrade).toBe(true);
+    expect(r.ok && r.value.backup).toBe(json({ v: 2, profile: { id: 'a1', nickname: '콩이', grade: 4, createdAt: profile.createdAt } }));
+  });
+
+  it('a v1 profile goes straight to v3 and keeps the v1 backup', () => {
+    const r = parseProfile(json({ v: 1, profile: { id: 'a1', nickname: '콩이', grade: '5-6', createdAt: profile.createdAt } }));
+    expect(r.ok && r.value.profile).toMatchObject({ grade: 6, ageBand: 'elem-6', confirmGrade: true });
+    expect(r.ok && r.value.backup).toContain('"v":1');
+  });
+
+  it('migrate2to3 drops grade, adds ageBand, leaves non-objects alone, rejects a bad grade', () => {
+    expect(migrate2to3({ id: 'a', grade: 4 })).toEqual({ id: 'a', ageBand: 'elem-4' });
+    expect(migrate2to3(null)).toBeNull();
+    expect(migrate2to3({ id: 'a', grade: 9 })).toBeNull();
+  });
+});
+
+describe('v3 stored shape', () => {
+  const v3 = (p: object) => json({ v: 3, profile: { id: 'a1', nickname: '콩이', createdAt: profile.createdAt, ...p } });
+
+  it('stores exactly id, nickname, ageBand, createdAt (no grade, no extras)', () => {
+    const stored = JSON.parse(serializeProfile({ ...mem, grade: 6, ageBand: 'adult' })) as { v: number; profile: object };
+    expect(stored.v).toBe(3);
+    expect(Object.keys(stored.profile).sort()).toEqual(['ageBand', 'createdAt', 'id', 'nickname']);
+    expect(Object.keys((JSON.parse(serializeProfile({ ...mem, confirmGrade: true })) as { profile: object }).profile).sort()).toEqual(['ageBand', 'confirmGrade', 'createdAt', 'id', 'nickname']);
+  });
+
+  it.each(['elem-1', 'elem-6', 'middle', 'high', 'adult'] as const)('round-trips %s with the derived grade', (ageBand) => {
+    const r = parseProfile(v3({ ageBand }));
+    expect(r.ok && r.value.profile).toMatchObject({ ageBand, grade: ageBand === 'elem-1' ? 1 : 6 });
+    expect(r.ok && r.value.migrated).toBe(false);
+  });
+
+  it.each([['elem-9'], ['teacher'], [''], [3], [null], [undefined], [{ x: 1 }], [['adult']]])('a damaged band %j falls back to elementary, never higher', (ageBand) => {
+    const r = parseProfile(v3({ ageBand }));
+    expect(r.ok && r.value.profile).toMatchObject({ ageBand: 'elem-3', grade: 3 });
+  });
+
+  it('a damaged band uses a valid stray grade, and ignores a stored grade next to a valid band', () => {
+    expect(parseProfile(v3({ ageBand: 'nope', grade: 5 }))).toMatchObject({ ok: true, value: { profile: { ageBand: 'elem-5', grade: 5 } } });
+    expect(parseProfile(v3({ ageBand: 'adult', grade: 2 }))).toMatchObject({ ok: true, value: { profile: { ageBand: 'adult', grade: 6 } } });
+  });
+
+  it('still rejects a damaged record (bad id) and an oversize id', () => {
+    expect(parseProfile(v3({ ageBand: 'adult', id: '' }))).toEqual({ ok: false, reason: 'corrupt' });
+    expect(parseProfile(v3({ ageBand: 'adult', id: 'x'.repeat(65) }))).toEqual({ ok: false, reason: 'corrupt' });
   });
 });

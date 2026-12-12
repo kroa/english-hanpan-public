@@ -39,13 +39,13 @@
 }
 
 .letter-tile[data-state='wrong'] {
-  border-color: var(--color-lavender-edge);
-  background: var(--color-lavender-tint);
+  border-color: var(--color-ink);
+  background: var(--color-blush-tint);
 }
 
 .letter-tile[data-state='glow'] {
   border-color: var(--color-ink);
-  outline: 5px solid var(--color-mint);
+  outline: 5px solid var(--color-sky);
 }
 
 .letter-tile[data-state='used'] {

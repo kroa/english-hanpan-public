@@ -17,9 +17,9 @@
   padding: 0;
   border: 0;
   border-radius: var(--radius-button);
-  background: var(--color-mint);
+  background: var(--color-sky);
   color: var(--color-ink);
-  box-shadow: 0 var(--button-depth) 0 var(--color-mint-edge);
+  box-shadow: 0 var(--button-depth) 0 var(--color-ink);
   cursor: pointer;
   transition: transform var(--dur-base) var(--ease-spring);
   touch-action: manipulation;
@@ -29,7 +29,7 @@
 .speaker-btn:not(:disabled)[data-pressed='true'],
 .speaker-btn:not(:disabled):active {
   transform: translateY(var(--button-press-y)) scale(var(--press-scale));
-  box-shadow: 0 var(--button-depth-pressed) 0 var(--color-mint-edge);
+  box-shadow: 0 var(--button-depth-pressed) 0 var(--color-ink);
   transition-duration: var(--dur-instant);
 }
 
@@ -55,7 +55,7 @@
 .speaker-ring {
   position: absolute;
   inset: 0;
-  border: 3px solid var(--color-mint-edge);
+  border: 3px solid var(--color-ink);
   border-radius: var(--radius-button);
   opacity: 0;
   animation: speaker-ring 600ms var(--ease-out);

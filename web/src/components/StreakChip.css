@@ -31,7 +31,7 @@
 
 .streak-chip-flame {
   display: inline-flex;
-  color: var(--color-coral);
+  color: var(--color-blush);
 }
 
 .streak-chip-flame svg path.flame-outer {
@@ -39,7 +39,7 @@
 }
 
 .streak-chip-flame svg path.flame-core {
-  fill: color-mix(in srgb, var(--color-coral) 40%, white);
+  fill: color-mix(in srgb, var(--color-blush) 40%, white);
 }
 
 .streak-chip-text {
@@ -62,7 +62,7 @@
   height: 28px;
   padding: 0 var(--space-3);
   border-radius: var(--radius-button);
-  background: var(--color-mint);
+  background: var(--color-sky);
   color: var(--color-ink-on-accent);
   font-family: var(--font-body);
   font-size: var(--text-xs);
@@ -83,7 +83,7 @@
   top: -4px;
   display: inline-flex;
   margin-left: -8px;
-  color: var(--color-coral);
+  color: var(--color-blush);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -205,7 +205,7 @@ export function StickerReward({ band, stickers, onSound, onBook, onClose }: Stic
           </motion.span>
           {burst && !skipped ? (
             <div className="sticker-reward-confetti" data-testid="sticker-confetti">
-              <ConfettiBurst count={calm ? 12 : 24} max={24} radius={170} palette={['coral', 'mint', 'sun']} />
+              <ConfettiBurst count={calm ? 12 : 24} max={24} radius={170} palette={['blush', 'sky', 'butter']} />
             </div>
           ) : null}
         </div>

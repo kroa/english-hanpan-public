@@ -14,7 +14,7 @@ interface TreasureBoxProps {
 }
 
 /**
- * The treasure box drawing (our own SVG, coral with a mint lock; no gold, that is for stars and stickers).
+ * The treasure box drawing (our own SVG, blush with a sky lock; no gold, that is for stars and stickers).
  * Props only: idle waits with a small sway every 2.4s, shaking is the opening shake (result-reward.md 3·4절).
  * Decorative: the dialog around it carries the accessible text. transform only.
  */

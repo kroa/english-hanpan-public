@@ -11,7 +11,7 @@ interface SpeakerButtonProps {
   disabled?: boolean;
 }
 
-/** Big round mint button that plays the word. No effect sound: the word itself is the feedback. */
+/** Big round sky button that plays the word. No effect sound: the word itself is the feedback. */
 export function SpeakerButton({ onPress, pulseKey, label = '단어 듣기', disabled = false }: SpeakerButtonProps) {
   const { pressed, handlers } = usePress(disabled);
   return (

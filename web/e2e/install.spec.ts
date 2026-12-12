@@ -118,8 +118,7 @@ test.describe('Chromium install prompt', () => {
       return { shadow: s.boxShadow, bg: s.backgroundColor, border: s.borderTopWidth };
     });
     expect(style).toMatchObject({ shadow: 'none', bg: 'rgb(255, 255, 255)' });
-    expect(parseFloat(style.border)).toBeGreaterThanOrEqual(1);
-    expect(parseFloat(style.border)).toBeLessThanOrEqual(1.5);
+    expect(parseFloat(style.border)).toBe(2); // scandi: secondary buttons have an ink 2px line
     await expectNoHorizontalScroll(page);
     await expectTouchTargets(page);
     await expectNoSeriousA11yViolations(page);

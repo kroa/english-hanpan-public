@@ -13,7 +13,7 @@
 .word-slot-word {
   display: inline-block;
   color: var(--color-ink);
-  font-family: var(--font-body);
+  font-family: var(--font-word);
   font-weight: var(--font-weight-strong);
   font-size: calc(var(--text-word) * 0.7);
   line-height: 1.1;

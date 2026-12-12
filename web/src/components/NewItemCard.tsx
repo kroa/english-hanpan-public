@@ -99,7 +99,7 @@ export function NewItemCard({ band, items, onSound, onWear, onPlace, onClose }: 
           </motion.span>
           {reduceMotion ? null : (
             <div className="item-card-confetti" aria-hidden="true">
-              <ConfettiBurst count={calm ? 10 : 20} max={24} radius={150} palette={['coral', 'mint', 'sun']} />
+              <ConfettiBurst count={calm ? 10 : 20} max={24} radius={150} palette={['blush', 'sky', 'butter']} />
             </div>
           )}
         </div>

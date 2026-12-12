@@ -10,7 +10,7 @@
   height: 14px;
   border: 2px solid var(--color-surface);
   border-radius: var(--radius-button);
-  background: var(--color-coral-edge);
+  background: var(--color-ink);
 }
 
 .home-closet-wrap {

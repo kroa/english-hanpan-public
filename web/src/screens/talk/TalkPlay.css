@@ -32,7 +32,7 @@
   width: 96px;
   height: 96px;
   border-radius: var(--radius-button);
-  background: var(--color-mint-tint);
+  background: var(--color-sky-tint);
   font-size: 56px;
   line-height: 1;
 }
@@ -163,7 +163,7 @@
 .talk-bubble-ring {
   position: absolute;
   inset: 0;
-  border: 2px solid var(--color-mint-edge);
+  border: 2px solid var(--color-ink);
   border-radius: var(--radius-chip);
   opacity: 0;
   pointer-events: none;
@@ -224,8 +224,8 @@
 }
 
 .talk-meaning-on.btn {
-  --btn-face: var(--color-sun-tint);
-  border: 2px solid var(--color-sun-edge);
+  --btn-face: var(--color-butter-tint);
+  border: 2px solid var(--color-ink);
 }
 
 .talk-answer-slot {
@@ -280,9 +280,9 @@
   justify-items: center;
   gap: var(--space-2);
   padding: var(--space-5);
-  border: 1.5px solid var(--color-mint-edge);
+  border: 1.5px solid var(--color-ink);
   border-radius: var(--radius-card);
-  background: var(--color-mint-tint);
+  background: var(--color-sky-tint);
   text-align: center;
 }
 

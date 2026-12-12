@@ -45,16 +45,16 @@ describe('makeConfetti', () => {
       expect(Math.hypot(p.dx, p.dy)).toBeGreaterThanOrEqual(140 * 0.7 - 1);
       expect(p.delay).toBeGreaterThanOrEqual(0);
       expect(p.delay).toBeLessThanOrEqual(0.08);
-      expect(['coral', 'mint', 'sun', 'lavender']).toContain(p.color);
+      expect(['blush', 'sky', 'butter', 'peach']).toContain(p.color);
     }
   });
 
   it('sticker burst: 24 pieces in three colors only when asked (sticker-screens.md 2-2)', () => {
-    const pieces = makeConfetti(24, seeded(3), 140, ['coral', 'mint', 'sun'], 24);
+    const pieces = makeConfetti(24, seeded(3), 140, ['blush', 'sky', 'butter'], 24);
     expect(pieces).toHaveLength(24);
-    expect(new Set(pieces.map((p) => p.color))).toEqual(new Set(['coral', 'mint', 'sun']));
-    expect(makeConfetti(30, seeded(3), 140, ['sun'], 24)).toHaveLength(24);
-    expect(makeConfetti(3, seeded(3), 140, []).map((p) => p.color)).toEqual(['coral', 'mint', 'sun']);
+    expect(new Set(pieces.map((p) => p.color))).toEqual(new Set(['blush', 'sky', 'butter']));
+    expect(makeConfetti(30, seeded(3), 140, ['butter'], 24)).toHaveLength(24);
+    expect(makeConfetti(3, seeded(3), 140, []).map((p) => p.color)).toEqual(['blush', 'sky', 'butter']);
   });
 
   it('is deterministic for a given random source', () => {

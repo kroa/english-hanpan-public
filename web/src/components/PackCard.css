@@ -40,7 +40,7 @@
   width: 56px;
   height: 56px;
   border-radius: var(--radius-icon);
-  background: var(--color-mint-tint);
+  background: var(--color-sky-tint);
 }
 
 .pack-card--locked .pack-card-tile {

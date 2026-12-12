@@ -42,7 +42,7 @@ function renderApp(store: AppStore, path = '/') {
   );
 }
 
-const saved = { id: 'p1', nickname: '콩이', grade: 6, createdAt: '2026-11-22T00:00:00.000Z' } as const;
+const saved = { id: 'p1', nickname: '콩이', grade: 6, ageBand: 'elem-6', createdAt: '2026-11-22T00:00:00.000Z' } as const;
 
 beforeEach(() => {
   vi.useFakeTimers({ shouldAdvanceTime: true, toFake: ['setTimeout', 'clearTimeout'] });
@@ -142,8 +142,9 @@ describe('first-run setup', () => {
     fireEvent.click(screen.getByRole('radio', { name: `${String(grade)}학년` }));
     fireEvent.click(start());
     await finishPin();
-    const stored = JSON.parse(storage.data.get(PROFILE_KEY) ?? '{}') as { profile: { grade: number } };
-    expect(stored.profile.grade).toBe(grade);
+    const stored = JSON.parse(storage.data.get(PROFILE_KEY) ?? '{}') as { profile: { ageBand: string; grade?: number } };
+    expect(stored.profile.ageBand).toBe(`elem-${String(grade)}`);
+    expect(stored.profile.grade).toBeUndefined();
   });
 
   it('saves a 1-character trimmed nickname, welcomes, then lands on /home', async () => {
@@ -154,9 +155,10 @@ describe('first-run setup', () => {
     fireEvent.click(start());
     await finishPin();
     expect(screen.getByText('콩, 반가워!')).toBeTruthy();
-    const stored = JSON.parse(storage.data.get(PROFILE_KEY) ?? '{}') as { v: number; profile: { nickname: string; grade: number; confirmGrade?: true } };
-    expect(stored.v).toBe(2);
-    expect(stored.profile.grade).toBe(6);
+    const stored = JSON.parse(storage.data.get(PROFILE_KEY) ?? '{}') as { v: number; profile: { nickname: string; ageBand: string; grade?: number; confirmGrade?: true } };
+    expect(stored.v).toBe(3);
+    expect(stored.profile.ageBand).toBe('elem-6');
+    expect(stored.profile.grade).toBeUndefined();
     expect(stored.profile.confirmGrade).toBeUndefined();
     expect(stored.profile.nickname).toBe('콩');
     await act(async () => {
