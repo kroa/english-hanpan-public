@@ -1,0 +1,43 @@
+{
+  "id": "adult-daily",
+  "band": "adult",
+  "title": "성인 일상·여행 영어",
+  "units": [
+    {
+      "id": "ad-u1-airport",
+      "title": "공항과 길 찾기",
+      "topic": "travel-airport",
+      "free": true
+    },
+    {
+      "id": "ad-u2-dining",
+      "title": "식당에서",
+      "topic": "dining-out",
+      "free": true
+    },
+    {
+      "id": "ad-u3-work",
+      "title": "직장에서",
+      "topic": "workplace",
+      "free": true
+    },
+    {
+      "id": "ad-u4-shopping",
+      "title": "쇼핑",
+      "topic": "shopping",
+      "free": true
+    },
+    {
+      "id": "ad-u5-hospital",
+      "title": "병원과 약국",
+      "topic": "hospital-pharmacy",
+      "free": true
+    },
+    {
+      "id": "ad-u6-plans",
+      "title": "약속 잡기",
+      "topic": "making-plans",
+      "free": true
+    }
+  ]
+}

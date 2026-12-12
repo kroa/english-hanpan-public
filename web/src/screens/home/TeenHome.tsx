@@ -6,22 +6,26 @@ import { StarIcon } from '../../components/StarIcon';
 import { useRoute } from '../../hooks/useRoute';
 import { isPackOpen, todayPackId } from '../../lib/access/packs';
 import { bandName } from '../../lib/bandChoice';
+import { settingsEntryLabel } from '../../lib/selfSettings';
 import { reviewWordCount, TEEN_DAILY_STAR_GOAL, TEEN_PACK_LIMIT } from '../../lib/teenHome';
 import { GAME_FULL_NAMES } from '../../lib/game/gameNames';
 import { playableGame } from '../../lib/game/gameIds';
 import { levelFromStars, starsAtLevel } from '../../lib/level';
 import { starsToday } from '../../lib/learning';
 import type { Profile } from '../../lib/profile';
-import { PARENT_ROUTE, ROOM_ROUTE, STICKERS_ROUTE } from '../../lib/route';
+import { COURSES_ROUTE, PARENT_ROUTE, ROOM_ROUTE, STICKERS_ROUTE } from '../../lib/route';
 import { streakView, WEEKDAYS } from '../../lib/streak';
 import { RISE_IN, RISE_IN_TIMING, STAGGER_S } from '../../lib/motion';
+import { coursesForBand } from '../../lib/course/courseList';
+import { nextUnit } from '../../lib/course/unlock';
+import { COURSES } from '../course/courseSources';
 import { useAppStore, usePackSource } from '../dataContext';
 import './TeenHome.css';
 
 /**
  * Home of the middle, high and adult profiles (T166b, docs/design/scandi-detail.md 3안 dashboard on `.theme-teen`):
- * today's goal, review, streak and "continue". There is no course content yet, so every button opens the existing word
- * packs and games; the screen says so instead of showing courses that do not exist.
+ * today's goal, review, streak and "continue". "이어서 하기" opens the next unit of the band's course (T169); the word
+ * packs stay below as extra practice.
  */
 export function TeenHome({ profile }: { profile: Profile }) {
   const store = useAppStore();
@@ -45,6 +49,9 @@ export function TeenHome({ profile }: { profile: Profile }) {
   const nextPack = todayPackId(progress.lastPackId, grade, undefined, list.filter((p) => p.grade === grade).map((p) => p.id));
   const resumePack = progress.lastPackId && openPacks.some((p) => p.id === progress.lastPackId) ? progress.lastPackId : nextPack;
   const game = playableGame(progress.game);
+  const courses = coursesForBand(profile.ageBand, COURSES);
+  const courseDone = progress.courseDone ?? {};
+  const upNext = courses.map((c) => nextUnit(c, courseDone)).find((u) => u !== null) ?? null;
   const rise = (i: number) => ({ ...RISE_IN, transition: { ...RISE_IN_TIMING, delay: i * STAGGER_S } });
   const play = (packId: string) => {
     navigate({ name: 'play', game, packId });
@@ -63,7 +70,7 @@ export function TeenHome({ profile }: { profile: Profile }) {
           <IconButton
             icon="lock"
             data-testid="parent-entry"
-            aria-label="부모님"
+            aria-label={settingsEntryLabel(profile.ageBand)}
             onClick={() => {
               navigate(PARENT_ROUTE);
             }}
@@ -146,21 +153,35 @@ export function TeenHome({ profile }: { profile: Profile }) {
           className="teen-continue-btn"
           data-testid="today-button"
           onClick={() => {
-            play(resumePack);
+            const course = courses.find((c) => c.units.some((u) => u.id === upNext?.id));
+            if (course && upNext) navigate({ name: 'unit', courseId: course.id, unitId: upNext.id });
+            else if (courses.length > 0) navigate(COURSES_ROUTE);
+            else play(resumePack);
           }}
         >
           <Icon name="play" size={24} />
-          <span>이어서 하기 · {GAME_FULL_NAMES[game]}</span>
+          <span>{upNext ? `이어서 하기 · ${upNext.title}` : courses.length > 0 ? '코스 복습하기' : `이어서 하기 · ${GAME_FULL_NAMES[game]}`}</span>
         </Button>
       </motion.div>
+
+      {courses.length > 0 ? (
+        <motion.div className="teen-course-link" data-entrance {...rise(5)}>
+          <Button
+            variant="secondary"
+            data-testid="course-entry"
+            onClick={() => {
+              navigate(COURSES_ROUTE);
+            }}
+          >
+            <span>코스 지도 보기</span>
+          </Button>
+        </motion.div>
+      ) : null}
 
       <motion.section className="teen-packs" data-entrance aria-labelledby="teen-packs-title" {...rise(6)}>
         <h2 id="teen-packs-title" className="teen-label">
           단어팩
         </h2>
-        <p className="teen-note" data-testid="teen-course-note">
-          {bandName(profile.ageBand)} 전용 코스는 준비 중이에요. 지금은 단어팩으로 연습해요.
-        </p>
         <ul className="teen-pack-list">
           {shownPacks.map((pack) => (
             <li key={pack.id}>

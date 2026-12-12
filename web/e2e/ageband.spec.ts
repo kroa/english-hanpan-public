@@ -62,7 +62,7 @@ test.describe('dashboard home', () => {
     await seed(page, { [PROFILE_KEY]: profileV3('adult'), [PARENT_KEY]: await parentJson() });
   });
 
-  test('today goal, review, streak, continue and the word packs; says the course is not ready; no green; axe clean', async ({ page }) => {
+  test('today goal, review, streak, continue and the word packs; links to the course map; no green; axe clean', async ({ page }) => {
     await page.goto('/home');
     const home = page.getByTestId('teen-home');
     await expect(home).toBeVisible();
@@ -71,7 +71,8 @@ test.describe('dashboard home', () => {
     await expect(page.getByTestId('teen-goal')).toHaveText('0 / 3');
     await expect(page.getByTestId('teen-review')).toHaveText('0');
     await expect(page.getByTestId('teen-streak')).toHaveText('0일');
-    await expect(page.getByTestId('teen-course-note')).toContainText('준비 중');
+    await expect(page.getByTestId('teen-course-note')).toHaveCount(0);
+    await expect(page.getByTestId('course-entry')).toBeVisible();
     await expect(page.getByTestId('today-button')).toContainText('이어서 하기');
     expect(await page.getByTestId('pack-card').count()).toBeGreaterThan(0);
     // no green anywhere on the screen (hue 75..165 with real saturation)
@@ -99,11 +100,11 @@ test.describe('dashboard home', () => {
     await expectNoSeriousA11yViolations(page);
   });
 
-  test('continue opens a round of the existing games', async ({ page }) => {
+  test('continue opens the first unit of the band course', async ({ page }) => {
     await page.goto('/home');
     await waitForEntrance(page);
     await page.getByTestId('today-button').click({ force: true });
-    await expect(page).toHaveURL(/\/play\//);
+    await expect(page).toHaveURL(/\/course\/adult-daily\/ad-u1-/);
   });
 });
 
@@ -165,8 +166,20 @@ test.describe('changing the band is for the unlocked parent screen only', () => 
     await page.getByTestId('parent-exit').click();
     await expect(page.getByTestId('teen-home')).toBeVisible();
 
-    // and back to elementary (allowed): the elementary home returns
+    // the adult now opens "내 설정" with no parent check, and cannot change the band from there
     await page.getByTestId('parent-entry').click();
+    await expect(page.getByTestId('parent-screen')).toBeVisible();
+    await expect(page.getByTestId('parent-gate')).toHaveCount(0);
+    await expect(page.getByTestId('band-picker')).toHaveCount(0);
+    expect(await savedBand(page)).toBe('adult');
+  });
+});
+
+test.describe('going back to elementary (middle keeps the parent check)', () => {
+  test('middle -> 초등 with the password: the elementary home returns', async ({ page }) => {
+    await seed(page, { [PROFILE_KEY]: profileV3('middle'), [PARENT_KEY]: await parentJson() });
+    await page.goto('/parent');
+    await waitForSettled(page.getByTestId('parent-gate'));
     await tapDigits(page, PIN);
     await page.getByTestId('gate-submit').click();
     await waitForSettled(page.getByTestId('parent-summary'));

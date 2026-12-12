@@ -5,7 +5,7 @@
 import { EMPTY_USAGE, type Usage } from '../lib/access/dailyPlays';
 import { emptyProgress, type DictMode, type Progress } from '../lib/learning';
 import type { ParentData } from '../lib/parentPin';
-import { canChangeAgeBand, type AgeBand } from '../lib/ageBand';
+import { canChangeAgeBand, isElementary, type AgeBand } from '../lib/ageBand';
 import { changeAgeBandChecked, type Profile } from '../lib/profile';
 import {
   backupKey,
@@ -39,6 +39,12 @@ export interface ProfileStore {
    * 'not_allowed' when the rule says no (the parent screen is not unlocked) or there is no saved profile.
    */
   changeAgeBand(ageBand: AgeBand, parentUnlocked: boolean): ChangeBandResult;
+  /**
+   * The door for a NEW profile (first-run setup). Middle, high and adult profiles on a device that already has a parent
+   * password need `parentConfirmed` (the old password was entered, or a new one was just made in this setup);
+   * 'not_allowed' otherwise. Elementary profiles and password-less devices are not asked.
+   */
+  createProfile(profile: Profile, parentConfirmed: boolean): SaveResult;
 }
 
 export type ChangeBandResult =
@@ -207,6 +213,8 @@ export function createAppStore(storage: KeyValueStorage | null, options: AppStor
     // A different band that needs the parent screen cannot come through here (the checked door is `changeAgeBand`).
     const saved = profile.load();
     if (saved && !canChangeAgeBand(saved.ageBand, p.ageBand, false)) return { ok: false, reason: 'not_allowed' };
+    // A new middle/high/adult profile on a device with a parent password comes through `createProfile` only.
+    if (!saved && !isElementary(p.ageBand) && parent.load().pin !== undefined) return { ok: false, reason: 'not_allowed' };
     const pending = profile.load()?.confirmGrade === true;
     const result = profile.save(p);
     if (result.ok && pending && p.confirmGrade !== true) {
@@ -217,6 +225,12 @@ export function createAppStore(storage: KeyValueStorage | null, options: AppStor
       }
     }
     return result;
+  };
+
+  const createProfile = (p: Profile, parentConfirmed: boolean): SaveResult => {
+    if (profile.load()) return saveProfile(p); // not a new profile: the usual rules
+    if (!isElementary(p.ageBand) && parent.load().pin !== undefined && !parentConfirmed) return { ok: false, reason: 'not_allowed' };
+    return profile.save(p);
   };
 
   const changeAgeBand = (ageBand: AgeBand, parentUnlocked: boolean): ChangeBandResult => {
@@ -231,6 +245,7 @@ export function createAppStore(storage: KeyValueStorage | null, options: AppStor
     loadProfile: profile.load,
     saveProfile,
     changeAgeBand,
+    createProfile,
     loadProgress: (id) => progressCell(id).load(),
     saveProgress: (id, value) => progressCell(id).save(value),
     setDictMode: (id, mode) => {

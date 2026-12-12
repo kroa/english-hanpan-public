@@ -7,7 +7,8 @@ import { advanceFlow, startBandFlow, startFlow, type Flow, type FlowEvent } from
 import type { PinRecord } from '../../lib/parentPin';
 import { bandOfGrade, type AgeBand } from '../../lib/ageBand';
 import { bandName, type BandChoice } from '../../lib/bandChoice';
-import { changeGrade } from '../../lib/profile';
+import { changeGrade, changeNickname, NICKNAME_CHANGE_TEXT } from '../../lib/profile';
+import { isSelfSettings, settingsTitle } from '../../lib/selfSettings';
 import { buildWeeklyReport } from '../../lib/report/weekly';
 import { HOME_ROUTE } from '../../lib/route';
 import { useSound } from '../../sound/soundContext';
@@ -29,6 +30,9 @@ import './ParentScreen.css';
 function ParentGuard() {
   const { open } = useParentGate();
   const { navigate } = useRoute();
+  const { profile } = useProfile();
+  // Adult profiles run their own settings: no password, no gate (the others keep it).
+  if (profile && isSelfSettings(profile.ageBand)) return <ParentContent />;
   if (!open) {
     return (
       <ParentGateSheet
@@ -105,6 +109,12 @@ function ParentContent() {
   const parent = store.loadParent();
   if (!profile || !report) return null;
 
+  const selfMode = isSelfSettings(profile.ageBand);
+  /** Starts a flow; in self mode the password step is skipped (there is no parent to ask). */
+  const begin = (next: Flow) => {
+    setFlow(selfMode ? advanceFlow(next, 'pin-ok').flow : next);
+  };
+
   const send = (event: FlowEvent) => {
     const out = advanceFlow(flow, event);
     setFlow(out.flow);
@@ -129,12 +139,22 @@ function ParentContent() {
   };
 
   const pickGrade = (grade: Grade) => {
-    if (grade !== profile.grade) setFlow(startFlow('grade', grade));
+    if (grade !== profile.grade) begin(startFlow('grade', grade));
+  };
+
+  /** Same check as first-run setup; only the nickname is written (v3 `nickname`, no new key). */
+  const saveNickname = (value: string): string | null => {
+    const result = changeNickname(profile, value);
+    if (!result.ok) return NICKNAME_CHANGE_TEXT[result.reason];
+    persistProfile(result.profile);
+    enterProfile(result.profile);
+    setToast('별명을 바꿨어요');
+    return null;
   };
 
   const pickBand = (choice: BandChoice) => {
     const next: AgeBand = choice === 'elem' ? bandOfGrade(6) : choice;
-    if (next !== profile.ageBand) setFlow(startBandFlow(next));
+    if (next !== profile.ageBand) begin(startBandFlow(next));
   };
 
   const ask = askFor(flow);
@@ -150,7 +170,7 @@ function ParentContent() {
             navigate(HOME_ROUTE);
           }}
         />
-        <h1 className="parent-title">부모님 코너</h1>
+        <h1 className="parent-title">{settingsTitle(profile.ageBand)}</h1>
         <span className="parent-bar-end" aria-hidden="true" />
       </header>
 
@@ -161,16 +181,18 @@ function ParentContent() {
         ageBand={profile.ageBand}
         onPickGrade={pickGrade}
         onPickBand={pickBand}
+        onSaveNickname={saveNickname}
+        selfMode={selfMode}
         muted={muted}
         onToggleSound={() => {
           setMuted(!muted);
         }}
         passwordSetOn={parent.pin?.setOn ?? null}
         onChangePassword={() => {
-          setFlow(startFlow('password'));
+          begin(startFlow('password'));
         }}
         onClearRecords={() => {
-          setFlow(startFlow('clear'));
+          begin(startFlow('clear'));
         }}
       />
       <PassCard />

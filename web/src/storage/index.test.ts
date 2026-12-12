@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createAppStore, MAX_CORRUPT_BACKUP_CHARS } from './index';
 import { changeGrade, confirmCurrentGrade } from '../lib/profile';
-import { backupKey, migrationBackupKey, PROFILE_KEY, serializeProfile } from './schema';
+import { backupKey, migrationBackupKey, PARENT_KEY, PROFILE_KEY, serializeParent, serializeProfile } from './schema';
 
 const profile = { id: 'a1', nickname: '콩이', grade: 4, ageBand: 'elem-4', createdAt: '2026-11-22T00:00:00.000Z' } as const;
 
@@ -316,5 +316,53 @@ describe('age band door (T166b)', () => {
     expect(store.saveProfile({ ...profile, ageBand: 'middle', grade: 6, nickname: '별' })).toEqual({ ok: true });
     expect(store.saveProfile({ ...profile, ageBand: 'adult', grade: 6 })).toEqual({ ok: false, reason: 'not_allowed' });
     expect(store.saveProfile(profile)).toEqual({ ok: true });
+  });
+});
+
+describe('new profile door (legal 2026-12-12)', () => {
+  const pin = { salt: 'a'.repeat(32), hash: 'b'.repeat(64), iterations: 100000, setOn: '2026-11-20' };
+  const withPin = () => fakeStorage({ [PARENT_KEY]: serializeParent({ pin }) });
+  const high = { ...profile, ageBand: 'high', grade: 6 } as const;
+  const adult = { ...profile, ageBand: 'adult', grade: 6 } as const;
+
+  it('on a device with a parent password, middle/high/adult need the confirmation; nothing is written without it', () => {
+    for (const p of [{ ...high, ageBand: 'middle' }, high, adult] as const) {
+      const storage = withPin();
+      const store = createAppStore(storage);
+      expect(store.createProfile(p, false)).toEqual({ ok: false, reason: 'not_allowed' });
+      expect(store.loadProfile()).toBeNull();
+      expect(storage.data.has(PROFILE_KEY)).toBe(false);
+      expect(store.createProfile(p, true)).toEqual({ ok: true });
+      expect(store.loadProfile()?.ageBand).toBe(p.ageBand);
+    }
+  });
+
+  it('saveProfile cannot be used to get around it (no saved profile, parent password present)', () => {
+    const storage = withPin();
+    const store = createAppStore(storage);
+    for (const p of [{ ...high, ageBand: 'middle' }, high, adult] as const) {
+      expect(store.saveProfile(p)).toEqual({ ok: false, reason: 'not_allowed' });
+    }
+    expect(store.loadProfile()).toBeNull();
+    expect(storage.data.has(PROFILE_KEY)).toBe(false);
+  });
+
+  it('elementary profiles are never asked, with or without a parent password', () => {
+    expect(createAppStore(withPin()).createProfile(profile, false)).toEqual({ ok: true });
+    expect(createAppStore(withPin()).saveProfile(profile)).toEqual({ ok: true });
+    expect(createAppStore(fakeStorage()).createProfile(profile, false)).toEqual({ ok: true });
+  });
+
+  it('a device with no parent password yet (first setup) is not asked for any band', () => {
+    for (const p of [high, adult]) {
+      expect(createAppStore(fakeStorage()).createProfile(p, false)).toEqual({ ok: true });
+    }
+  });
+
+  it('over a saved profile createProfile follows the usual rules (no band jump without the unlock)', () => {
+    const store = createAppStore(withPin());
+    store.saveProfile(profile);
+    expect(store.createProfile(adult, true)).toEqual({ ok: false, reason: 'not_allowed' });
+    expect(store.loadProfile()?.ageBand).toBe('elem-4');
   });
 });

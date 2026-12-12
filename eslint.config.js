@@ -87,9 +87,9 @@ const LIB_PATTERNS = (up) => [
     FRAMER,
     appFolders(up, 'components', 'hooks', 'screens', 'sound', 'billing', 'api', 'storage', 'test', 'styles', 'assets'),
     {
-      group: [`${up}data/*`, `!${up}data/schema`, `!${up}data/talkSchema`, `!${up}data/stickerSchema`, `!${up}data/decorSchema`, `!${up}data/dictationSchema`, `!${up}data/seasonSchema`],
+      group: [`${up}data/*`, `!${up}data/schema`, `!${up}data/talkSchema`, `!${up}data/stickerSchema`, `!${up}data/decorSchema`, `!${up}data/dictationSchema`, `!${up}data/seasonSchema`, `!${up}data/courseSchema`],
       message:
-        'lib/ may only import data/schema.ts, data/talkSchema.ts, data/stickerSchema.ts, data/decorSchema.ts, data/dictationSchema.ts and data/seasonSchema.ts (types, ADR 0008·0010, ADR 0009 T16, ADR 0014, ADR 0016, ADR 0017).',
+        'lib/ may only import data/schema.ts, data/talkSchema.ts, data/stickerSchema.ts, data/decorSchema.ts, data/dictationSchema.ts and data/seasonSchema.ts and data/courseSchema.ts (types, ADR 0008·0010, ADR 0009 T16, ADR 0014, ADR 0016, ADR 0017, ADR 0021).',
     },
     { group: [`${up}App`, `${up}dev/*`, `${up}main`], message: 'lib/ must not import app entry points or dev-only code.' },
 ];

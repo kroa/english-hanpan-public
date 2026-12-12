@@ -1,0 +1,27 @@
+{
+  "id": "mb-u1-school",
+  "courseId": "mid-basic",
+  "title": "학교생활",
+  "topic": "school-life",
+  "free": true,
+  "words": [
+    { "id": "mb1-w01", "en": "subject", "ko": "과목" },
+    { "id": "mb1-w02", "en": "homework", "ko": "숙제" },
+    { "id": "mb1-w03", "en": "library", "ko": "도서관", "emoji": "📚" },
+    { "id": "mb1-w04", "en": "classmate", "ko": "반 친구" },
+    { "id": "mb1-w05", "en": "exam", "ko": "시험" },
+    { "id": "mb1-w06", "en": "notebook", "ko": "공책", "emoji": "📓", "exampleEn": "Write your name on the notebook.", "exampleKo": "공책에 이름을 써." },
+    { "id": "mb1-w07", "en": "teacher", "ko": "선생님", "exampleEn": "My English teacher is kind.", "exampleKo": "우리 영어 선생님은 친절하셔." },
+    { "id": "mb1-w08", "en": "lunchtime", "ko": "점심시간", "exampleEn": "We play soccer at lunchtime.", "exampleKo": "우리는 점심시간에 축구를 해." },
+    { "id": "mb1-w09", "en": "club", "ko": "동아리", "exampleEn": "I joined the art club.", "exampleKo": "나는 미술 동아리에 들어갔어." },
+    { "id": "mb1-w10", "en": "schedule", "ko": "시간표, 일정" }
+  ],
+  "sentences": [
+    { "id": "mb1-s01", "en": "My favorite subject is science.", "ko": "내가 가장 좋아하는 과목은 과학이야." },
+    { "id": "mb1-s02", "en": "I finish my homework before dinner.", "ko": "나는 저녁 먹기 전에 숙제를 끝내." },
+    { "id": "mb1-s03", "en": "We have an English exam next week.", "ko": "우리는 다음 주에 영어 시험이 있어." },
+    { "id": "mb1-s04", "en": "She is my classmate and my neighbor.", "ko": "그 애는 내 반 친구이자 이웃이야." },
+    { "id": "mb1-s05", "en": "I borrow books from the school library.", "ko": "나는 학교 도서관에서 책을 빌려." },
+    { "id": "mb1-s06", "en": "Please check the schedule for tomorrow.", "ko": "내일 시간표를 확인해 줘." }
+  ]
+}

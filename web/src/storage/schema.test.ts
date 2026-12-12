@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { emptyProgress } from '../lib/learning';
+import { parseProgress, serializeProgress } from './schema';
 import {
   buildMigrationBackup,
   CREATED_AT_MAX_CHARS,
@@ -229,5 +231,44 @@ describe('v3 stored shape', () => {
   it('still rejects a damaged record (bad id) and an oversize id', () => {
     expect(parseProfile(v3({ ageBand: 'adult', id: '' }))).toEqual({ ok: false, reason: 'corrupt' });
     expect(parseProfile(v3({ ageBand: 'adult', id: 'x'.repeat(65) }))).toEqual({ ok: false, reason: 'corrupt' });
+  });
+});
+
+describe('courseDone (ADR 0021 5절)', () => {
+  const read = (courseDone: unknown) => {
+    const base = JSON.parse(serializeProgress(emptyProgress())) as Record<string, unknown>;
+    return parseProgress(JSON.stringify({ ...base, courseDone }));
+  };
+  const units = (n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`u${String(i)}`, 2]));
+  it('keeps valid stars, skips 0, 4, 1.5 and "2" one by one', () => {
+    const r = read({ c1: { a: 1, b: 3, c: 0, d: 4, e: 1.5, f: '2' } });
+    expect(r.ok && r.value.courseDone).toEqual({ c1: { a: 1, b: 3 } });
+  });
+  it('skips bad keys including __proto__ and keeps unknown ids', () => {
+    const r = read(JSON.parse('{"__proto__":{"a":1},"Bad Id":{"a":1},"new-course":{"new-unit":2,"__proto__":3}}'));
+    expect(r.ok && r.value.courseDone).toEqual({ 'new-course': { 'new-unit': 2 } });
+    expect(Object.hasOwn(Object.prototype, 'a')).toBe(false);
+  });
+  it('limits: 8th course and 40th unit stay, 9th course and 41st unit go', () => {
+    const courses = Object.fromEntries(Array.from({ length: 9 }, (_, i) => [`c${String(i)}`, { a: 1 }]));
+    const r = read(courses);
+    expect(r.ok && Object.keys(r.value.courseDone ?? {})).toHaveLength(8);
+    const u40 = read({ c1: units(40) });
+    expect(u40.ok && Object.keys(u40.value.courseDone?.c1 ?? {})).toHaveLength(40);
+    const u41 = read({ c1: units(41) });
+    expect(u41.ok && Object.keys(u41.value.courseDone?.c1 ?? {})).toHaveLength(40);
+    expect(u41.ok && u41.value.courseDone?.c1?.u40).toBeUndefined();
+  });
+  it('a non-object drops only this field; the rest of the record stays', () => {
+    for (const bad of ['x', 5, [1], null]) {
+      const r = read(bad);
+      expect(r.ok).toBe(true);
+      expect(r.ok && r.value.courseDone).toBeUndefined();
+    }
+  });
+  it('an empty courseDone is not written; a filled one round-trips', () => {
+    expect(serializeProgress({ ...emptyProgress(), courseDone: {} })).not.toContain('courseDone');
+    const r = parseProgress(serializeProgress({ ...emptyProgress(), courseDone: { c1: { u1: 2 } } }));
+    expect(r.ok && r.value.courseDone).toEqual({ c1: { u1: 2 } });
   });
 });

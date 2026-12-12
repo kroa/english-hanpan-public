@@ -1,0 +1,27 @@
+{
+  "id": "ad-u1-airport",
+  "courseId": "adult-daily",
+  "title": "공항과 길 찾기",
+  "topic": "travel-airport",
+  "free": true,
+  "words": [
+    { "id": "ad1-w01", "en": "passport", "ko": "여권" },
+    { "id": "ad1-w02", "en": "ticket", "ko": "표, 티켓", "emoji": "🎫", "exampleEn": "I bought two tickets for the evening train.", "exampleKo": "저녁 기차표를 두 장 샀어요." },
+    { "id": "ad1-w03", "en": "luggage", "ko": "짐, 수하물", "emoji": "🧳" },
+    { "id": "ad1-w04", "en": "gate", "ko": "탑승구" },
+    { "id": "ad1-w05", "en": "flight", "ko": "항공편, 비행", "emoji": "✈️" },
+    { "id": "ad1-w06", "en": "boarding pass", "ko": "탑승권", "exampleEn": "Please show your boarding pass at the gate.", "exampleKo": "탑승구에서 탑승권을 보여 주세요." },
+    { "id": "ad1-w07", "en": "arrive", "ko": "도착하다", "exampleEn": "The bus arrives at noon.", "exampleKo": "버스는 정오에 도착해요." },
+    { "id": "ad1-w08", "en": "delay", "ko": "지연, 지연시키다" },
+    { "id": "ad1-w09", "en": "map", "ko": "지도", "emoji": "🗺️" },
+    { "id": "ad1-w10", "en": "straight", "ko": "곧장, 똑바로" }
+  ],
+  "sentences": [
+    { "id": "ad1-s01", "en": "Where is the boarding gate for this flight?", "ko": "이 항공편 탑승구가 어디인가요?" },
+    { "id": "ad1-s02", "en": "My luggage has not arrived yet.", "ko": "제 짐이 아직 도착하지 않았어요." },
+    { "id": "ad1-s03", "en": "Could you show me your passport, please?", "ko": "여권을 보여 주시겠어요?" },
+    { "id": "ad1-s04", "en": "Go straight and turn left at the corner.", "ko": "곧장 가서 모퉁이에서 왼쪽으로 도세요." },
+    { "id": "ad1-s05", "en": "Is there a map of the station?", "ko": "역 지도가 있나요?" },
+    { "id": "ad1-s06", "en": "The flight has been delayed by an hour.", "ko": "항공편이 한 시간 지연됐어요." }
+  ]
+}

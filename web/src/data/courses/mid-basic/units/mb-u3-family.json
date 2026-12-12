@@ -1,0 +1,27 @@
+{
+  "id": "mb-u3-family",
+  "courseId": "mid-basic",
+  "title": "가족과 이웃",
+  "topic": "family",
+  "free": true,
+  "words": [
+    { "id": "mb3-w01", "en": "parent", "ko": "부모(님)", "exampleEn": "My parents work at a bank.", "exampleKo": "우리 부모님은 은행에서 일하셔." },
+    { "id": "mb3-w02", "en": "brother", "ko": "형, 오빠, 남동생" },
+    { "id": "mb3-w03", "en": "sister", "ko": "누나, 언니, 여동생" },
+    { "id": "mb3-w04", "en": "grandparent", "ko": "조부모(님)" },
+    { "id": "mb3-w05", "en": "cousin", "ko": "사촌" },
+    { "id": "mb3-w06", "en": "uncle", "ko": "삼촌, 외삼촌, 고모부, 이모부", "exampleEn": "My uncle drives a taxi.", "exampleKo": "우리 삼촌은 택시를 운전하셔." },
+    { "id": "mb3-w07", "en": "aunt", "ko": "이모, 고모, 숙모" },
+    { "id": "mb3-w08", "en": "relative", "ko": "친척", "exampleEn": "Many relatives came to the party.", "exampleKo": "많은 친척이 파티에 왔어." },
+    { "id": "mb3-w09", "en": "neighbor", "ko": "이웃" },
+    { "id": "mb3-w10", "en": "birthday", "ko": "생일", "emoji": "🎂", "exampleEn": "Today is my birthday.", "exampleKo": "오늘은 내 생일이야." }
+  ],
+  "sentences": [
+    { "id": "mb3-s01", "en": "My grandparents live in the countryside.", "ko": "우리 조부모님은 시골에 사셔." },
+    { "id": "mb3-s02", "en": "I have one older brother and one younger sister.", "ko": "나는 형 한 명과 여동생 한 명이 있어." },
+    { "id": "mb3-s03", "en": "My cousin visits us every summer.", "ko": "내 사촌은 여름마다 우리 집에 와." },
+    { "id": "mb3-s04", "en": "My aunt is a nurse at a big hospital.", "ko": "우리 이모는 큰 병원의 간호사야." },
+    { "id": "mb3-s05", "en": "We help each other at home.", "ko": "우리는 집에서 서로 도와." },
+    { "id": "mb3-s06", "en": "Our neighbor gave us some apples.", "ko": "이웃이 우리에게 사과를 좀 줬어." }
+  ]
+}

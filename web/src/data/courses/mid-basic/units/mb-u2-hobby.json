@@ -1,0 +1,26 @@
+{
+  "id": "mb-u2-hobby",
+  "courseId": "mid-basic",
+  "title": "취미와 여가",
+  "topic": "hobbies",
+  "free": true,
+  "words": [
+    { "id": "mb2-w01", "en": "hobby", "ko": "취미" },
+    { "id": "mb2-w02", "en": "music", "ko": "음악", "emoji": "🎵" },
+    { "id": "mb2-w03", "en": "movie", "ko": "영화", "emoji": "🎬" },
+    { "id": "mb2-w04", "en": "game", "ko": "게임, 경기", "emoji": "🎲" },
+    { "id": "mb2-w05", "en": "practice", "ko": "연습하다" },
+    { "id": "mb2-w06", "en": "draw", "ko": "그리다", "exampleEn": "Can you draw a cat?", "exampleKo": "고양이 그릴 수 있어?" },
+    { "id": "mb2-w07", "en": "weekend", "ko": "주말" },
+    { "id": "mb2-w08", "en": "together", "ko": "함께" },
+    { "id": "mb2-w09", "en": "favorite", "ko": "가장 좋아하는", "exampleEn": "Blue is my favorite color.", "exampleKo": "파랑은 내가 가장 좋아하는 색이야." },
+    { "id": "mb2-w10", "en": "enjoy", "ko": "즐기다" }
+  ],
+  "sentences": [
+    { "id": "mb2-s01", "en": "My hobby is drawing animals.", "ko": "내 취미는 동물을 그리는 거야." },
+    { "id": "mb2-s02", "en": "I practice the guitar every weekend.", "ko": "나는 주말마다 기타를 연습해." },
+    { "id": "mb2-s03", "en": "Do you enjoy watching movies?", "ko": "너는 영화 보는 걸 즐겨?" },
+    { "id": "mb2-s04", "en": "We play games together after school.", "ko": "우리는 방과 후에 함께 게임을 해." },
+    { "id": "mb2-s05", "en": "What kind of music do you like?", "ko": "너는 어떤 종류의 음악을 좋아해?" }
+  ]
+}

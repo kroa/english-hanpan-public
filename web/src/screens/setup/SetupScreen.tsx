@@ -30,6 +30,7 @@ import { useSound } from '../../sound/soundContext';
 import { browserPinCrypto, createPinRecord } from '../../lib/parentPin';
 import { kstDay } from '../../lib/time';
 import { useAppStore } from '../dataContext';
+import { PinConfirmSheet } from '../parent/PinConfirmSheet';
 import { PinSetup } from '../parent/PinSetup';
 import { useProfile } from '../profileContext';
 import type { BandChoice } from '../../lib/bandChoice';
@@ -55,7 +56,7 @@ function newId(): string {
 
 /** First-run setup (T4): nickname + grade, nothing else. Shown only while no profile is saved. */
 export function SetupScreen({ onGradePreview }: { onGradePreview: (grade: Grade) => void }) {
-  const { persistProfile, enterProfile } = useProfile();
+  const { createProfile: saveNewProfile, enterProfile } = useProfile();
   const { play } = useSound();
   const store = useAppStore();
   const reduceMotion = useReducedMotion() ?? false;
@@ -68,6 +69,9 @@ export function SetupScreen({ onGradePreview }: { onGradePreview: (grade: Grade)
   const [welcome, setWelcome] = useState<Profile | null>(null);
   /** The profile is ready; the parent password step (명세 3-2) comes last, then it is saved. */
   const [pinStep, setPinStep] = useState<Profile | null>(null);
+  /** Middle/high/adult on a device that has a parent password: the old password is asked before the profile is saved. */
+  const [confirmStep, setConfirmStep] = useState<Profile | null>(null);
+  const [denied, setDenied] = useState(false);
   const [pinBusy, setPinBusy] = useState(false);
   const [pinError, setPinError] = useState<string | null>(null);
   const [cardScope, animateCard] = useAnimate<HTMLDivElement>();
@@ -113,16 +117,27 @@ export function SetupScreen({ onGradePreview }: { onGradePreview: (grade: Grade)
     }
     const profile = createProfile({ nickname, grade: effectiveGrade, now: new Date(), id: newId(), ...(elementary ? {} : { ageBand: choice }) });
     if (!profile) return;
+    // A device that already has a parent password: a middle, high or adult profile needs that password first, so a child
+    // cannot make a new adult profile to get around the parent check (legal 2026-12-12). Elementary goes on as before.
+    if (!elementary && store.loadParent().pin !== undefined) {
+      setConfirmStep(profile);
+      return;
+    }
     // Without Web Crypto (not a secure page) no password can be made; the parent corner explains that when it is opened.
     if (browserPinCrypto()) {
       setPinStep(profile);
       return;
     }
-    finish(profile);
+    finish(profile, false);
   };
 
-  const finish = (profile: Profile) => {
-    persistProfile(profile); // falls back to memory when the device cannot store it
+  /** `parentConfirmed`: the old password was entered, or a new one was just made in this setup. */
+  const finish = (profile: Profile, parentConfirmed: boolean) => {
+    const result = saveNewProfile(profile, parentConfirmed); // falls back to memory when the device cannot store it
+    if (!result.ok && result.reason === 'not_allowed') {
+      setDenied(true);
+      return;
+    }
     play('celebrate');
     setWelcome(profile);
   };
@@ -135,7 +150,7 @@ export function SetupScreen({ onGradePreview }: { onGradePreview: (grade: Grade)
     try {
       const record = await createPinRecord(pin, kstDay(new Date()), crypto);
       store.saveParent({ pin: record });
-      finish(pinStep);
+      finish(pinStep, true);
     } catch {
       setPinError('비밀번호를 만들지 못했어요. 다시 해 볼까요?');
     }
@@ -179,6 +194,25 @@ export function SetupScreen({ onGradePreview }: { onGradePreview: (grade: Grade)
               : '안녕! 나는 몽글이야. 네 별명을 알려 줘!'}
         </p>
       </motion.div>
+
+      {confirmStep && !welcome ? (
+        <PinConfirmSheet
+          reason="이 나이대를 고르려면"
+          onConfirmed={() => {
+            finish(confirmStep, true);
+            setConfirmStep(null);
+          }}
+          onCancel={() => {
+            setConfirmStep(null);
+          }}
+        />
+      ) : null}
+
+      {denied ? (
+        <p className="setup-problem" role="alert" data-testid="setup-denied">
+          부모님 비밀번호를 확인해야 이 나이대를 고를 수 있어요
+        </p>
+      ) : null}
 
       {pinStep && !welcome ? (
         <div className="setup-form setup-pin" data-testid="setup-pin">

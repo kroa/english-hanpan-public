@@ -1,0 +1,27 @@
+{
+  "id": "hv-u1-society",
+  "courseId": "high-vocab",
+  "title": "사회와 공동체",
+  "topic": "society-community",
+  "free": true,
+  "words": [
+    { "id": "hv1-w01", "en": "society", "ko": "사회" },
+    { "id": "hv1-w02", "en": "community", "ko": "지역 사회, 공동체" },
+    { "id": "hv1-w03", "en": "citizen", "ko": "시민" },
+    { "id": "hv1-w04", "en": "issue", "ko": "쟁점, 문제", "exampleEn": "Education is an important issue in this election.", "exampleKo": "교육은 이번 선거의 중요한 쟁점이다." },
+    { "id": "hv1-w05", "en": "sustain", "ko": "지탱하다, 지속시키다" },
+    { "id": "hv1-w06", "en": "advocate", "ko": "옹호하다, 주장하다" },
+    { "id": "hv1-w07", "en": "promote", "ko": "촉진하다, 승진시키다, 홍보하다", "exampleEn": "The company promoted her to manager.", "exampleKo": "그 회사는 그녀를 매니저로 승진시켰다." },
+    { "id": "hv1-w08", "en": "concern", "ko": "걱정, 우려, 관심사", "exampleEn": "Many people have concerns about climate change.", "exampleKo": "많은 사람이 기후 변화에 대해 우려하고 있다." },
+    { "id": "hv1-w09", "en": "maintain", "ko": "유지하다", "exampleEn": "It takes effort to maintain a good friendship.", "exampleKo": "좋은 우정을 유지하려면 노력이 든다." },
+    { "id": "hv1-w10", "en": "diversity", "ko": "다양성" }
+  ],
+  "sentences": [
+    { "id": "hv1-s01", "en": "A fair society gives every citizen equal opportunities.", "ko": "공정한 사회는 모든 시민에게 동등한 기회를 준다." },
+    { "id": "hv1-s02", "en": "Many people have concerns about the rising cost of housing.", "ko": "많은 사람이 주거비 상승을 우려하고 있다." },
+    { "id": "hv1-s03", "en": "A strong community helps its members in difficult times.", "ko": "탄탄한 공동체는 어려운 때에 구성원을 돕는다." },
+    { "id": "hv1-s04", "en": "The group advocates for safer roads near schools.", "ko": "그 단체는 학교 근처 도로를 더 안전하게 만들자고 주장한다." },
+    { "id": "hv1-s05", "en": "Respecting diversity helps a society stay peaceful.", "ko": "다양성을 존중하는 것은 사회가 평화롭게 유지되는 데 도움이 된다." },
+    { "id": "hv1-s06", "en": "Volunteers sustain many local programs.", "ko": "자원봉사자들이 많은 지역 프로그램을 지탱한다." }
+  ]
+}

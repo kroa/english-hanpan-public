@@ -1,0 +1,26 @@
+{
+  "id": "hv-u5-media",
+  "courseId": "high-vocab",
+  "title": "미디어와 정보",
+  "topic": "media-information",
+  "free": true,
+  "words": [
+    { "id": "hv5-w01", "en": "media", "ko": "매체, 미디어", "exampleEn": "Traditional media includes newspapers and television.", "exampleKo": "전통적인 매체에는 신문과 텔레비전이 있다." },
+    { "id": "hv5-w02", "en": "advertisement", "ko": "광고" },
+    { "id": "hv5-w03", "en": "opinion", "ko": "의견" },
+    { "id": "hv5-w04", "en": "source", "ko": "출처, 근원" },
+    { "id": "hv5-w05", "en": "reliable", "ko": "믿을 수 있는", "exampleEn": "Choose reliable sources when you write a report.", "exampleKo": "보고서를 쓸 때는 믿을 수 있는 출처를 고르라." },
+    { "id": "hv5-w06", "en": "influence", "ko": "영향(을 주다)" },
+    { "id": "hv5-w07", "en": "accurate", "ko": "정확한" },
+    { "id": "hv5-w08", "en": "headline", "ko": "(기사의) 표제" },
+    { "id": "hv5-w09", "en": "audience", "ko": "청중, 관객", "exampleEn": "The audience clapped after the speech.", "exampleKo": "청중은 연설이 끝나자 박수를 쳤다." },
+    { "id": "hv5-w10", "en": "spread", "ko": "퍼뜨리다, 퍼지다" }
+  ],
+  "sentences": [
+    { "id": "hv5-s01", "en": "It is important to check the source of online information.", "ko": "온라인 정보의 출처를 확인하는 것이 중요하다." },
+    { "id": "hv5-s02", "en": "Advertisements can influence what people choose to buy.", "ko": "광고는 사람들이 무엇을 사기로 선택하는지에 영향을 줄 수 있다." },
+    { "id": "hv5-s03", "en": "A headline does not always give accurate information.", "ko": "표제가 항상 정확한 정보를 주는 것은 아니다." },
+    { "id": "hv5-s04", "en": "News spreads quickly through social media.", "ko": "소식은 소셜 미디어를 통해 빠르게 퍼진다." },
+    { "id": "hv5-s05", "en": "Readers should separate facts from opinions.", "ko": "독자는 사실과 의견을 구분해야 한다." }
+  ]
+}
