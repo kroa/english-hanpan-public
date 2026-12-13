@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "items": [
+    { "id": "pal-invite-card", "name": "단짝 초대 카드", "kind": "wall", "unlockLevel": 5, "emoji": "🎟️" },
+    { "id": "pal-cushion", "name": "단짝 쿠션", "kind": "furniture", "unlockLevel": 8, "emoji": "🛋️" },
+    { "id": "pal-hat", "name": "단짝 모자", "kind": "wear", "slot": "head", "unlockLevel": 15, "emoji": "🧢" },
+    { "id": "pal-scarf", "name": "단짝 목도리", "kind": "wear", "slot": "neck", "unlockLevel": 15, "emoji": "🧣" },
+    { "id": "pal-ball", "name": "단짝 공", "kind": "wear", "slot": "hand", "unlockLevel": 15, "emoji": "🎾" },
+    { "id": "pal-frame", "name": "단짝 액자", "kind": "wall", "unlockLevel": 20, "emoji": "🖼️" }
+  ]
+}

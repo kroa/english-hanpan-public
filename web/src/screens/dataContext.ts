@@ -1,4 +1,5 @@
 import { createContext, useContext } from 'react';
+import { createBundledCourseTalkSource, type CourseTalkSource } from '../data/courseTalkSource';
 import type { PackSource } from '../data/source';
 import type { TalkSource } from '../data/talkSource';
 import type { AppStore } from '../storage';
@@ -26,4 +27,15 @@ export function useTalkSource(): TalkSource {
   const value = useContext(TalkSourceContext);
   if (!value) throw new Error('useTalkSource must be used inside TalkSourceContext');
   return value;
+}
+
+/** Course conversation scenes (ADR 0022). Optional context for tests; the bundled source is the default. */
+export const CourseTalkSourceContext = createContext<CourseTalkSource | null>(null);
+let bundledCourseTalk: CourseTalkSource | undefined;
+
+export function useCourseTalkSource(): CourseTalkSource {
+  const value = useContext(CourseTalkSourceContext);
+  if (value) return value;
+  bundledCourseTalk ??= createBundledCourseTalkSource();
+  return bundledCourseTalk;
 }

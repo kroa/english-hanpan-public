@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "course-hv-u1-volunteer",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "I joined a volunteer group in our town.", "ko": "나는 우리 동네 봉사 단체에 가입했다." },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "That's great. What do you do there?", "ko": "멋지다. 거기서 무엇을 하는가?" },
+        "reply": { "en": "We clean parks and help older neighbors.", "ko": "공원을 청소하고 어르신 이웃을 돕는다." },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "That's great. What did you did there?", "ko": "멋지다. 거기서 무엇을 했는가?" } },
+        { "id": "t1-w2", "line": { "en": "That's great. Where is the volunteer yesterday?", "ko": "멋지다. 봉사자는 어제 어디 있는가?" } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "Which activity should we try first?", "ko": "어떤 활동부터 해 볼까?" },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "Let's collect trash along the river.", "ko": "강가의 쓰레기를 줍자." },
+          "reply": { "en": "Good choice. A clean river helps everyone.", "ko": "좋다. 깨끗한 강은 모두에게 이롭다." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "Let's visit a senior center.", "ko": "노인 복지관을 방문하자." },
+          "reply": { "en": "Kind idea. They will enjoy the company.", "ko": "따뜻한 생각이다. 함께해 주면 좋아하실 것이다." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "Let's organize a book drive.", "ko": "도서 기부 행사를 열자." },
+          "reply": { "en": "Nice. Many kids need books.", "ko": "좋다. 책이 필요한 아이가 많다." },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "How can volunteering help a community?", "ko": "봉사는 지역 사회에 어떤 도움이 되는가?" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "It brings people together and solves problems.", "ko": "사람들을 모으고 문제를 해결한다." },
+        "reply": { "en": "Exactly. Small actions create real change.", "ko": "맞다. 작은 행동이 진짜 변화를 만든다." },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "It bring people together and solve problem.", "ko": "사람들을 모으고 문제를 해결한다." } },
+        { "id": "t3-w2", "line": { "en": "It keeps people away from each other.", "ko": "사람들을 서로 멀어지게 한다." } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "single",
+      "mongle": { "en": "Will you keep volunteering next semester?", "ko": "다음 학기에도 봉사를 계속할 것인가?" },
+      "answer": {
+        "id": "t4-a",
+        "line": { "en": "Yes, I plan to join every month.", "ko": "그렇다. 매달 참여할 계획이다." },
+        "reply": { "en": "Wonderful. I'm proud of you.", "ko": "훌륭하다. 네가 자랑스럽다." },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t4-w1", "line": { "en": "Yes, I planned join every month.", "ko": "그렇다. 매달 참여할 계획이었다." } },
+        { "id": "t4-w2", "line": { "en": "No, I plan to join every month.", "ko": "아니다. 매달 참여할 계획이다." } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "course-hv-u1-volunteer-p1", "turnId": "t1" },
+    { "id": "course-hv-u1-volunteer-p2", "turnId": "t2" },
+    { "id": "course-hv-u1-volunteer-p3", "turnId": "t4" }
+  ]
+}

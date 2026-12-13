@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "course-mb-u1-classroom",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Hi! Do you have the class schedule?", "ko": "안녕! 너 시간표 갖고 있어?" },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Yes. We have math first today.", "ko": "응. 오늘 첫 시간은 수학이야." },
+        "reply": { "en": "Thanks! I like math too.", "ko": "고마워! 나도 수학 좋아해." },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "Yes. My classmate is a doctor.", "ko": "응. 내 반 친구는 의사야." } },
+        { "id": "t1-w2", "line": { "en": "Yes. We has math first today.", "ko": "응. 오늘 첫 시간은 수학이야." } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "What is your favorite subject?", "ko": "네가 제일 좋아하는 과목은 뭐야?" },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "My favorite subject is science.", "ko": "내가 제일 좋아하는 과목은 과학이야." },
+          "reply": { "en": "Cool! Science is full of surprises.", "ko": "멋지다! 과학은 놀라움이 가득해." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "I like English the most.", "ko": "나는 영어를 제일 좋아해." },
+          "reply": { "en": "Nice! English is very useful.", "ko": "좋아! 영어는 정말 쓸모가 많아." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "I love art class.", "ko": "나는 미술 시간이 정말 좋아." },
+          "reply": { "en": "Fun! I like drawing too.", "ko": "재밌다! 나도 그리기 좋아해." },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Did you finish your homework?", "ko": "숙제 다 했어?" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "Yes, I finished it last night.", "ko": "응, 어젯밤에 끝냈어." },
+        "reply": { "en": "Great! You are so quick.", "ko": "대단해! 정말 빠르다." },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "Yes, I finish it last night.", "ko": "응, 어젯밤에 끝냈어." } },
+        { "id": "t3-w2", "line": { "en": "Yes, it is in the kitchen.", "ko": "응, 그건 부엌에 있어." } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "single",
+      "mongle": { "en": "We have an exam next week. Let's study!", "ko": "다음 주에 시험이 있어. 같이 공부하자!" },
+      "answer": {
+        "id": "t4-a",
+        "line": { "en": "Good idea. Let's meet at the library.", "ko": "좋은 생각이야. 도서관에서 만나자." },
+        "reply": { "en": "Perfect! See you at lunchtime.", "ko": "좋아! 점심시간에 보자." },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t4-w1", "line": { "en": "Good idea. Let's meet at the beach.", "ko": "좋은 생각이야. 바닷가에서 만나자." } },
+        { "id": "t4-w2", "line": { "en": "Good idea. We studied next week.", "ko": "좋은 생각이야. 우린 다음 주에 공부했어." } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "course-mb-u1-classroom-p1", "turnId": "t1" },
+    { "id": "course-mb-u1-classroom-p2", "turnId": "t2" },
+    { "id": "course-mb-u1-classroom-p3", "turnId": "t4" }
+  ]
+}

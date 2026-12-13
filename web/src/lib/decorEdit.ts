@@ -2,6 +2,7 @@
  * Wearing and placing decor (ADR 0014 4절). Pure. Stored values are shape-checked only (storage/schema.ts); what is really
  * owned and fits its slot is decided here, at use time (resolveOutfit / resolveRoom), so screens never draw a stored value.
  */
+import type { PalOutfitKey } from '../data/companion/companionSchema';
 import { isWearSlot, WEAR_SLOTS, type DecorDef, type RoomKind, type WearSlot } from '../data/decorSchema';
 import { ownsDecor } from './decor';
 import type { Progress } from './learning';
@@ -17,7 +18,7 @@ export interface RoomState {
   readonly floor: readonly (string | null)[];
 }
 
-export type Outfit = Readonly<Partial<Record<WearSlot, string>>>;
+export type Outfit = Readonly<Partial<Record<WearSlot | PalOutfitKey, string>>>;
 
 /** Spots per room kind (the background is one item, not a spot). */
 export const ROOM_SPOTS = { furniture: 3, wall: 2, floor: 2 } as const;
@@ -115,7 +116,7 @@ export function setBackground(room: RoomState | undefined, def: DecorDef, owner?
 
 /** "입어보기": puts the new wear items on, the first one of each slot (the closet then shows the result). */
 export function wearNewItems(outfit: Outfit | undefined, items: readonly DecorDef[]): Outfit {
-  const next: Partial<Record<WearSlot, string>> = { ...outfit };
+  const next: Partial<Record<WearSlot | PalOutfitKey, string>> = { ...outfit };
   const done = new Set<WearSlot>();
   for (const def of items) {
     if (isWearSlot(def.kind) && !done.has(def.kind)) {

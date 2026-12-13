@@ -4,6 +4,7 @@
   "title": "과학과 기술",
   "topic": "science-technology",
   "free": true,
+  "talkSceneId": "course-hv-u4-lab",
   "words": [
     { "id": "hv4-w01", "en": "experiment", "ko": "실험" },
     { "id": "hv4-w02", "en": "evidence", "ko": "증거" },

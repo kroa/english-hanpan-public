@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "course-ad-u4-store",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Welcome! Can I help you find something?", "ko": "어서 오세요! 찾으시는 게 있으세요?" },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Yes, I'm looking for a jacket.", "ko": "네, 재킷을 찾고 있어요." },
+        "reply": { "en": "Right this way. We have many styles.", "ko": "이쪽으로 오세요. 스타일이 다양해요." },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "Yes, I'm look for a jacket.", "ko": "네, 재킷을 찾고 있어요." } },
+        { "id": "t1-w2", "line": { "en": "Yes, I'm cooking for a jacket.", "ko": "네, 재킷을 위해 요리하고 있어요." } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "What size do you wear?", "ko": "어떤 사이즈를 입으세요?" },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "I wear a medium.", "ko": "저는 미디엄을 입어요." },
+          "reply": { "en": "Here is a medium. Please try it on.", "ko": "미디엄 여기 있어요. 입어 보세요." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "I think I'm a small.", "ko": "스몰인 것 같아요." },
+          "reply": { "en": "Let me bring you a small.", "ko": "스몰로 가져다 드릴게요." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "I usually wear a large.", "ko": "보통 라지를 입어요." },
+          "reply": { "en": "Here you go. The fitting room is there.", "ko": "여기 있어요. 탈의실은 저쪽이에요." },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "How does it fit?", "ko": "잘 맞으세요?" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "It's a little tight. Do you have a bigger size?", "ko": "조금 끼네요. 더 큰 사이즈 있나요?" },
+        "reply": { "en": "Let me check. One moment, please.", "ko": "확인해 볼게요. 잠시만요." },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "It's a little tight. Do you has a bigger size?", "ko": "조금 끼네요. 더 큰 사이즈 있나요?" } },
+        { "id": "t3-w2", "line": { "en": "It's delicious. Do you have a bigger size?", "ko": "맛있네요. 더 큰 사이즈 있나요?" } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "single",
+      "mongle": { "en": "You can get a refund within thirty days.", "ko": "30일 이내에 환불받으실 수 있어요." },
+      "answer": {
+        "id": "t4-a",
+        "line": { "en": "Thanks. Do I need the receipt?", "ko": "감사합니다. 영수증이 필요한가요?" },
+        "reply": { "en": "Yes, please keep it for thirty days.", "ko": "네, 30일 동안 보관해 주세요." },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t4-w1", "line": { "en": "Thanks. Does I need the receipt?", "ko": "감사합니다. 영수증이 필요한가요?" } },
+        { "id": "t4-w2", "line": { "en": "Thanks. Do I need the sunshine?", "ko": "감사합니다. 햇빛이 필요한가요?" } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "course-ad-u4-store-p1", "turnId": "t1" },
+    { "id": "course-ad-u4-store-p2", "turnId": "t2" },
+    { "id": "course-ad-u4-store-p3", "turnId": "t4" }
+  ]
+}

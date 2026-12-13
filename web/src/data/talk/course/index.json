@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "scenes": [
+    {
+      "id": "course-ad-u1-airport",
+      "courseId": "adult-daily",
+      "unitId": "ad-u1-airport",
+      "titleKo": "공항에서",
+      "titleEn": "At the airport",
+      "mongleRole": "staff"
+    },
+    {
+      "id": "course-ad-u2-restaurant",
+      "courseId": "adult-daily",
+      "unitId": "ad-u2-dining",
+      "titleKo": "식당에서",
+      "titleEn": "At a restaurant",
+      "mongleRole": "staff"
+    },
+    {
+      "id": "course-ad-u3-meeting",
+      "courseId": "adult-daily",
+      "unitId": "ad-u3-work",
+      "titleKo": "프로젝트 이야기",
+      "titleEn": "About a project",
+      "mongleRole": "colleague"
+    },
+    {
+      "id": "course-ad-u4-store",
+      "courseId": "adult-daily",
+      "unitId": "ad-u4-shopping",
+      "titleKo": "가게에서",
+      "titleEn": "At a store",
+      "mongleRole": "staff"
+    },
+    {
+      "id": "course-ad-u5-clinic",
+      "courseId": "adult-daily",
+      "unitId": "ad-u5-hospital",
+      "titleKo": "병원에서",
+      "titleEn": "At a clinic",
+      "mongleRole": "staff"
+    },
+    {
+      "id": "course-ad-u6-lunch",
+      "courseId": "adult-daily",
+      "unitId": "ad-u6-plans",
+      "titleKo": "점심 약속",
+      "titleEn": "Lunch plans",
+      "mongleRole": "colleague"
+    },
+    {
+      "id": "course-hv-u1-volunteer",
+      "courseId": "high-vocab",
+      "unitId": "hv-u1-society",
+      "titleKo": "봉사 활동",
+      "titleEn": "Volunteering",
+      "mongleRole": "friend"
+    },
+    {
+      "id": "course-hv-u2-study-plan",
+      "courseId": "high-vocab",
+      "unitId": "hv-u2-mind",
+      "titleKo": "공부 계획",
+      "titleEn": "Study plan",
+      "mongleRole": "friend"
+    },
+    {
+      "id": "course-hv-u3-climate",
+      "courseId": "high-vocab",
+      "unitId": "hv-u3-climate",
+      "titleKo": "기후 이야기",
+      "titleEn": "Climate",
+      "mongleRole": "friend"
+    },
+    {
+      "id": "course-hv-u4-lab",
+      "courseId": "high-vocab",
+      "unitId": "hv-u4-science",
+      "titleKo": "실험실에서",
+      "titleEn": "In the lab",
+      "mongleRole": "friend"
+    },
+    {
+      "id": "course-hv-u5-news",
+      "courseId": "high-vocab",
+      "unitId": "hv-u5-media",
+      "titleKo": "뉴스 이야기",
+      "titleEn": "The news",
+      "mongleRole": "friend"
+    },
+    {
+      "id": "course-hv-u6-future",
+      "courseId": "high-vocab",
+      "unitId": "hv-u6-career",
+      "titleKo": "미래의 직업",
+      "titleEn": "Future jobs",
+      "mongleRole": "friend"
+    },
+    {
+      "id": "course-mb-u1-classroom",
+      "courseId": "mid-basic",
+      "unitId": "mb-u1-school",
+      "titleKo": "교실에서",
+      "titleEn": "In class",
+      "mongleRole": "friend"
+    },
+    {
+      "id": "course-mb-u2-weekend",
+      "courseId": "mid-basic",
+      "unitId": "mb-u2-hobby",
+      "titleKo": "주말 이야기",
+      "titleEn": "Weekends",
+      "mongleRole": "friend"
+    },
+    {
+      "id": "course-mb-u3-family",
+      "courseId": "mid-basic",
+      "unitId": "mb-u3-family",
+      "titleKo": "우리 가족",
+      "titleEn": "My family",
+      "mongleRole": "friend"
+    },
+    {
+      "id": "course-mb-u4-food",
+      "courseId": "mid-basic",
+      "unitId": "mb-u4-food",
+      "titleKo": "점심시간",
+      "titleEn": "Lunchtime",
+      "mongleRole": "friend"
+    },
+    {
+      "id": "course-mb-u5-trip",
+      "courseId": "mid-basic",
+      "unitId": "mb-u5-travel",
+      "titleKo": "여행 이야기",
+      "titleEn": "A trip",
+      "mongleRole": "friend"
+    },
+    {
+      "id": "course-mb-u6-health",
+      "courseId": "mid-basic",
+      "unitId": "mb-u6-health",
+      "titleKo": "몸이 안 좋아",
+      "titleEn": "Feeling tired",
+      "mongleRole": "friend"
+    }
+  ]
+}

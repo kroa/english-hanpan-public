@@ -4,6 +4,7 @@
   "title": "여행",
   "topic": "travel",
   "free": true,
+  "talkSceneId": "course-mb-u5-trip",
   "words": [
     { "id": "mb5-w01", "en": "trip", "ko": "여행" },
     { "id": "mb5-w02", "en": "visit", "ko": "방문하다", "exampleEn": "We will visit my grandmother tomorrow.", "exampleKo": "우리는 내일 할머니 댁을 방문할 거야." },

@@ -4,6 +4,7 @@
   "title": "학교생활",
   "topic": "school-life",
   "free": true,
+  "talkSceneId": "course-mb-u1-classroom",
   "words": [
     { "id": "mb1-w01", "en": "subject", "ko": "과목" },
     { "id": "mb1-w02", "en": "homework", "ko": "숙제" },

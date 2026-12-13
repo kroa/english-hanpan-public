@@ -1,7 +1,7 @@
 /** App routes (ADR 0009 section 1, team-lead decision 2026-11-22: one profile, no profile picker). Pure. */
 import { PACK_ID_PATTERN } from '../data/schema';
 import { COURSE_ID_PATTERN } from '../data/courseSchema';
-import { SCENE_ID_PATTERN } from '../data/talkSchema';
+import { isTalkSceneId } from '../data/talkSchema';
 
 import { GAME_IDS, isGameId, type GameId } from './game/gameIds';
 
@@ -48,7 +48,7 @@ export function parseRoute(pathname: string): Route {
   }
   if (parts.length === 1 && first === 'check-sound') return { name: 'check-sound' };
   if (parts.length === 2 && first === 'dev' && second === 'showcase') return { name: 'dev-showcase' };
-  if (parts.length === 2 && first === 'talk' && second !== undefined && SCENE_ID_PATTERN.test(second)) {
+  if (parts.length === 2 && first === 'talk' && second !== undefined && isTalkSceneId(second)) {
     return { name: 'talk', sceneId: second };
   }
   if (parts.length === 3 && first === 'play' && second !== undefined && third !== undefined) {

@@ -22,6 +22,7 @@ import type { RoundRewards } from '../../lib/settleRound';
 import { WIDE_LANDSCAPE, useMediaQuery } from '../../hooks/useMediaQuery';
 import { useSound } from '../../sound/soundContext';
 import { CountUp } from '../home/CountUp';
+import { CompanionSays } from '../../companion/CompanionSays';
 import { BoxDialog, type BoxOpening } from './BoxDialog';
 import { OwnedStickerLine } from './OwnedStickerLine';
 import { ReviewSentences, SelfCheckSummary } from './SelfCheckSummary';
@@ -294,6 +295,7 @@ function ResultBody({
               }}
             />
           ) : null}
+          <CompanionSays trigger={stars >= 2 ? 'correct-cheer' : 'wrong-retry'} seed={starTotal} />
           </div>
         </div>
         <div

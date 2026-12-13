@@ -4,6 +4,7 @@
   "title": "가족과 이웃",
   "topic": "family",
   "free": true,
+  "talkSceneId": "course-mb-u3-family",
   "words": [
     { "id": "mb3-w01", "en": "parent", "ko": "부모(님)", "exampleEn": "My parents work at a bank.", "exampleKo": "우리 부모님은 은행에서 일하셔." },
     { "id": "mb3-w02", "en": "brother", "ko": "형, 오빠, 남동생" },

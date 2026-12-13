@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "course-mb-u4-food",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "It's lunchtime! Are you hungry?", "ko": "점심시간이다! 배고파?" },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Yes, I'm really hungry.", "ko": "응, 정말 배고파." },
+        "reply": { "en": "Me too! Let's pick something to eat.", "ko": "나도! 먹을 걸 골라 보자." },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "Yes, I'm really hungry yesterday.", "ko": "응, 나 어제 정말 배고파." } },
+        { "id": "t1-w2", "line": { "en": "No, I'm really hungry.", "ko": "아니, 나 정말 배고파." } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "What do you want for lunch?", "ko": "점심으로 뭐 먹고 싶어?" },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "I want bibimbap.", "ko": "나는 비빔밥이 먹고 싶어." },
+          "reply": { "en": "Good choice! It is healthy.", "ko": "좋은 선택이야! 건강에 좋아." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "I'd like a sandwich.", "ko": "나는 샌드위치가 좋겠어." },
+          "reply": { "en": "Nice! Easy and tasty.", "ko": "좋다! 간단하고 맛있어." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "Let's have noodles.", "ko": "우리 국수 먹자." },
+          "reply": { "en": "Great! I love noodles.", "ko": "좋아! 나는 국수가 좋아." },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Would you like a drink?", "ko": "마실 것도 줄까?" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "Yes, some water, please.", "ko": "응, 물 좀 줘." },
+        "reply": { "en": "Good choice! Water is healthy.", "ko": "좋은 선택이야! 물은 건강에 좋아." },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "Yes, a glasses of waters, please.", "ko": "응, 물 여러 잔 주세요." } },
+        { "id": "t3-w2", "line": { "en": "No, some water, please.", "ko": "아니, 물 좀 주세요." } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "single",
+      "mongle": { "en": "Let's share a dessert. What do you think?", "ko": "디저트를 나눠 먹자. 어때?" },
+      "answer": {
+        "id": "t4-a",
+        "line": { "en": "Great idea! Let's share fruit.", "ko": "좋은 생각이야! 과일을 나눠 먹자." },
+        "reply": { "en": "Yum! I will get strawberries.", "ko": "냠! 내가 딸기를 가져올게." },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t4-w1", "line": { "en": "Great idea! I shared fruit tomorrow.", "ko": "좋은 생각이야! 나 내일 과일을 나눴어." } },
+        { "id": "t4-w2", "line": { "en": "Sorry, I don't want share.", "ko": "미안, 나눠 먹고 싶지 않아." } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "course-mb-u4-food-p1", "turnId": "t1" },
+    { "id": "course-mb-u4-food-p2", "turnId": "t2" },
+    { "id": "course-mb-u4-food-p3", "turnId": "t4" }
+  ]
+}

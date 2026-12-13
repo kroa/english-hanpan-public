@@ -7,6 +7,15 @@ import { IconButton } from '../../components/IconButton';
 import type { DecorDef } from '../../data/decorSchema';
 import { DECOR_CATALOG } from '../../data/decorSource';
 import { useRoute } from '../../hooks/useRoute';
+import { CompanionSays } from '../../companion/CompanionSays';
+import { loadCompanionItems } from '../../data/companion/companionSource';
+import { PAL_SLOTS, palOutfitKey } from '../../data/companion/companionSchema';
+import { grantCompanionGifts } from '../../lib/companion/gifts';
+import { companionExpression, kstHour } from '../../lib/companion/expression';
+import { roomTrigger } from '../../lib/companion/lines';
+import { VISIT_MARKER, companionPlan, markVisit, visitDue } from '../../lib/companion/unlock';
+import { kstDay } from '../../lib/time';
+import { CompanionPanel } from './CompanionPanel';
 import { ownsDecor } from '../../lib/decor';
 import { outfitIds, resolveOutfit } from '../../lib/decorEdit';
 import { ROOM_TONE } from '../../lib/decorTone';
@@ -19,6 +28,8 @@ import { useAppStore } from '../dataContext';
 import { useProfile } from '../profileContext';
 import { ResetConfirmSheet } from './ResetConfirmSheet';
 import { RoomEditBar } from './RoomEditBar';
+import { CompanionVisit } from './CompanionVisit';
+import { RoomCompanion } from './RoomCompanion';
 import { RoomItemSheet } from './RoomItemSheet';
 import { RoomStage } from './RoomStage';
 import { cellKey, useRoomEditor } from './useRoomEditor';
@@ -35,12 +46,26 @@ export default function RoomScreen() {
   const reduceMotion = useReducedMotion() ?? false;
   const sheetTitle = useId();
   const profileId = profile?.id ?? '';
-  const [progress, setProgress] = useState<Progress>(() => store.loadProgress(profileId));
+  const [loadedProgress] = useState<Progress>(() => store.loadProgress(profileId));
+  const [progress, setProgress] = useState<Progress>(() => {
+    const band = profile?.ageBand ?? 'elem-3';
+    return grantCompanionGifts(loadedProgress, band, new Date(), loadCompanionItems(band));
+  });
   const [happy, setHappy] = useState(false);
   const [lastBg, setLastBg] = useState<DecorDef | null>(null);
+  const companionBand = profile?.ageBand ?? 'elem-3';
+  const plan = companionPlan(companionBand, progress.stars, progress.items);
+  const [visiting, setVisiting] = useState(() => plan.needsFirstVisit || visitDue(plan, progress.items, new Date()));
+  const [firstVisit] = useState(plan.needsFirstVisit);
   const sheetRef = useRef<HTMLDivElement>(null);
   const timer = useRef<number | undefined>(undefined);
   const prevBgRef = useRef<DecorDef | null>(null);
+
+  // Companion gifts are a state check (idempotent): the ones whose level is reached are written once, when the room opens.
+  useEffect(() => {
+    if (progress !== loadedProgress) store.saveProgress(profileId, progress);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -81,6 +106,11 @@ export default function RoomScreen() {
     prevBgRef.current = editor.resolved.bg;
   }, [editor.resolved.bg]);
 
+  const finishVisit = () => {
+    setVisiting(false);
+    saveProgress(markVisit(progress, companionBand, new Date()));
+  };
+
   const { closeCompat, cancelSelection } = editor;
 
   useEffect(() => {
@@ -119,6 +149,19 @@ export default function RoomScreen() {
   if (!profile) return null;
   const tone = ROOM_TONE[band];
   const wear = outfitIds(resolveOutfit(progress, DECOR_CATALOG));
+  const now = new Date();
+  // Levels 5..9 have no fixed spot: the dog stays in the room on the day it visited (ADR 0023 1절).
+  const visitedToday = plan.visible && plan.level >= 5 && progress.items?.[VISIT_MARKER] === kstDay(now);
+  const spot = plan.spot !== 'none' ? plan.spot : visitedToday && !visiting ? 'beside' : 'none';
+  const expression = companionExpression({ plan: { ...plan, spot }, scene: happy ? 'placed' : 'idle', hour: kstHour(now) });
+  const palWear = Object.fromEntries(
+    PAL_SLOTS.flatMap((slot) => {
+      const id = progress.outfit?.[palOutfitKey(slot)];
+      const def = loadCompanionItems(companionBand).find((d) => d.id === id);
+      return def ? [[slot, def.emoji]] : [];
+    }),
+  );
+  const lineTrigger = roomTrigger(spot, plan.level, expression === 'sleepy');
 
   const compatItems =
     editor.compatTarget === null
@@ -167,7 +210,20 @@ export default function RoomScreen() {
           selectedId={editor.selected?.def.id ?? null}
           isEditMode={editor.mode === 'edit'}
           onTapCell={editor.tapCell}
+          companion={
+            <RoomCompanion
+              band={companionBand}
+              spot={spot}
+              expression={expression}
+              wear={palWear}
+            />
+          }
         />
+        <CompanionVisit band={companionBand} open={visiting} onDone={finishVisit} firstVisit={firstVisit} />
+        {editor.mode === 'view' && lineTrigger !== null ? (
+          <CompanionSays className="room-companion-says" trigger={lineTrigger} seed={Number(kstDay(now).slice(-2))} />
+        ) : null}
+        {editor.mode === 'view' ? <CompanionPanel band={companionBand} progress={progress} onChange={saveProgress} /> : null}
 
         {editor.mode === 'view' && tone.hint !== null ? <p className="room-hint">{tone.hint}</p> : null}
 

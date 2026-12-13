@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "course-mb-u2-weekend",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "What do you do on weekends?", "ko": "주말에 보통 뭐 해?" },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "I usually play soccer with friends.", "ko": "나는 보통 친구들이랑 축구해." },
+        "reply": { "en": "Sounds fun! I like soccer too.", "ko": "재밌겠다! 나도 축구 좋아해." },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "I usually played soccer yesterday.", "ko": "나는 보통 어제 축구했어." } },
+        { "id": "t1-w2", "line": { "en": "It is sunny and warm.", "ko": "날씨가 맑고 따뜻해." } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "Do you have a hobby?", "ko": "너는 취미가 있어?" },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "I like drawing cartoons.", "ko": "나는 만화 그리는 걸 좋아해." },
+          "reply": { "en": "Wow! You must be creative.", "ko": "우와! 너 창의적인가 보다." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "I enjoy playing the guitar.", "ko": "나는 기타 치는 걸 즐겨." },
+          "reply": { "en": "Cool! Music is so relaxing.", "ko": "멋지다! 음악은 마음이 편해져." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "I like baking cookies.", "ko": "나는 쿠키 굽는 걸 좋아해." },
+          "reply": { "en": "Yum! Please share some with me.", "ko": "냠! 나한테도 좀 나눠 줘." },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "How often do you do it?", "ko": "얼마나 자주 해?" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "I do it every Saturday.", "ko": "매주 토요일마다 해." },
+        "reply": { "en": "Nice! That is a good habit.", "ko": "좋다! 그거 좋은 습관이야." },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "I do it yesterday Saturday.", "ko": "나는 어제 토요일에 해." } },
+        { "id": "t3-w2", "line": { "en": "Because I am twelve years old.", "ko": "왜냐면 나는 열두 살이니까." } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "single",
+      "mongle": { "en": "Can I try it with you this weekend?", "ko": "이번 주말에 나도 같이 해 봐도 돼?" },
+      "answer": {
+        "id": "t4-a",
+        "line": { "en": "Sure! It will be fun.", "ko": "물론이지! 재밌을 거야." },
+        "reply": { "en": "Yay! See you on Saturday.", "ko": "야호! 토요일에 보자." },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t4-w1", "line": { "en": "Sure! It was fun next week.", "ko": "물론이지! 다음 주에 재밌었어." } },
+        { "id": "t4-w2", "line": { "en": "Sorry, you try it with I.", "ko": "미안, 너는 나랑 그걸 해 봐." } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "course-mb-u2-weekend-p1", "turnId": "t1" },
+    { "id": "course-mb-u2-weekend-p2", "turnId": "t2" },
+    { "id": "course-mb-u2-weekend-p3", "turnId": "t4" }
+  ]
+}

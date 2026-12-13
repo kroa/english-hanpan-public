@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "course-hv-u6-future",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "What kind of job do you want in the future?", "ko": "미래에 어떤 직업을 원하는가?" },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "I want a job where I can help people.", "ko": "사람을 도울 수 있는 일을 원한다." },
+        "reply": { "en": "A meaningful goal. That matters a lot.", "ko": "의미 있는 목표다. 아주 중요하다." },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "I want a job where I can help peoples.", "ko": "사람들을 도울 수 있는 일을 원한다." } },
+        { "id": "t1-w2", "line": { "en": "I want a job I help where people.", "ko": "나는 도와 일 사람 어디 원한다." } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "Which field sounds interesting to you?", "ko": "어떤 분야가 흥미로운가?" },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "Medicine, because I like helping people.", "ko": "의학이다. 사람 돕는 게 좋기 때문이다." },
+          "reply": { "en": "Great. Doctors and nurses are always needed.", "ko": "훌륭하다. 의료진은 언제나 필요하다." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "Technology, because I like solving problems.", "ko": "기술이다. 문제 푸는 게 좋기 때문이다." },
+          "reply": { "en": "Nice. Technology is changing fast.", "ko": "좋다. 기술은 빠르게 변하고 있다." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "Education, because I enjoy teaching others.", "ko": "교육이다. 가르치는 게 즐겁기 때문이다." },
+          "reply": { "en": "Wonderful. Good teachers inspire students.", "ko": "멋지다. 좋은 교사는 학생에게 영감을 준다." },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "What skills do you need to build?", "ko": "어떤 능력을 키워야 하는가?" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "I need to improve communication and teamwork.", "ko": "소통과 협동 능력을 키워야 한다." },
+        "reply": { "en": "Exactly. Those skills matter in every career.", "ko": "맞다. 어떤 직업에서도 중요한 능력이다." },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "I need to improving communicate and team.", "ko": "소통과 협동 능력을 키워야 한다." } },
+        { "id": "t3-w2", "line": { "en": "I don't need any skills for a career.", "ko": "직업에는 어떤 능력도 필요 없다." } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "single",
+      "mongle": { "en": "What is your first step toward that goal?", "ko": "그 목표를 향한 첫걸음은 무엇인가?" },
+      "answer": {
+        "id": "t4-a",
+        "line": { "en": "I will research it and talk to professionals.", "ko": "조사하고 전문가와 이야기할 것이다." },
+        "reply": { "en": "Excellent plan. Keep working hard.", "ko": "훌륭한 계획이다. 계속 노력해 보자." },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t4-w1", "line": { "en": "I will researched it and talk to professional.", "ko": "조사했고 전문가와 이야기할 것이다." } },
+        { "id": "t4-w2", "line": { "en": "I will wait until I am sixty.", "ko": "예순 살이 될 때까지 기다릴 것이다." } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "course-hv-u6-future-p1", "turnId": "t1" },
+    { "id": "course-hv-u6-future-p2", "turnId": "t2" },
+    { "id": "course-hv-u6-future-p3", "turnId": "t4" }
+  ]
+}

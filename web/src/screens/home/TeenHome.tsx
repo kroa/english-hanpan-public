@@ -14,12 +14,13 @@ import { levelFromStars, starsAtLevel } from '../../lib/level';
 import { starsToday } from '../../lib/learning';
 import type { Profile } from '../../lib/profile';
 import { COURSES_ROUTE, COURSE_REVIEW_ROUTE, PARENT_ROUTE, ROOM_ROUTE, STICKERS_ROUTE } from '../../lib/route';
+import { CompanionSays } from '../../companion/CompanionSays';
 import { streakView, WEEKDAYS } from '../../lib/streak';
 import { RISE_IN, RISE_IN_TIMING, STAGGER_S } from '../../lib/motion';
 import { coursesForBand } from '../../lib/course/courseList';
 import { nextUnit } from '../../lib/course/unlock';
 import { COURSES } from '../course/courseSources';
-import { useAppStore, usePackSource } from '../dataContext';
+import { useAppStore, useCourseTalkSource, usePackSource } from '../dataContext';
 import './TeenHome.css';
 
 /**
@@ -52,6 +53,9 @@ export function TeenHome({ profile }: { profile: Profile }) {
   const courses = coursesForBand(profile.ageBand, COURSES);
   const courseDone = progress.courseDone ?? {};
   const upNext = courses.map((c) => nextUnit(c, courseDone)).find((u) => u !== null) ?? null;
+  // Conversation entry (ADR 0022): the scene of the unit "이어서 하기" points at, else the course's first scene.
+  const courseTalks = useCourseTalkSource().listScenes();
+  const talkScene = courseTalks.find((t) => t.unitId === upNext?.id) ?? courseTalks.find((t) => courses.some((c) => c.id === t.courseId));
   const rise = (i: number) => ({ ...RISE_IN, transition: { ...RISE_IN_TIMING, delay: i * STAGGER_S } });
   const play = (packId: string) => {
     navigate({ name: 'play', game, packId });
@@ -157,6 +161,7 @@ export function TeenHome({ profile }: { profile: Profile }) {
             </li>
           ))}
         </ul>
+        {streak.streak >= 2 ? <CompanionSays trigger="attendance-streak" seed={streak.streak} /> : null}
       </motion.section>
 
       <motion.div className="teen-continue" data-entrance {...rise(5)}>
@@ -186,6 +191,17 @@ export function TeenHome({ profile }: { profile: Profile }) {
           >
             <span>코스 지도 보기</span>
           </Button>
+          {talkScene ? (
+            <Button
+              variant="secondary"
+              data-testid="teen-talk-entry"
+              onClick={() => {
+                navigate({ name: 'talk', sceneId: talkScene.id });
+              }}
+            >
+              <span>몽글과 회화 연습 · {talkScene.titleKo}</span>
+            </Button>
+          ) : null}
         </motion.div>
       ) : null}
 

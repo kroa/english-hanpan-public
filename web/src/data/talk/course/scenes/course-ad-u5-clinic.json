@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "course-ad-u5-clinic",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Good morning. How can I help you?", "ko": "안녕하세요. 무엇을 도와드릴까요?" },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "I'd like to see a doctor, please.", "ko": "진료를 받고 싶어요." },
+        "reply": { "en": "Of course. Do you have an appointment?", "ko": "물론이죠. 예약하셨나요?" },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "I'd like seeing a doctor, please.", "ko": "진료를 받고 싶어요." } },
+        { "id": "t1-w2", "line": { "en": "I'd like to see a bus, please.", "ko": "버스를 보고 싶어요." } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "What seems to be the problem?", "ko": "어디가 불편하세요?" },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "I have a bad cold.", "ko": "감기가 심해요." },
+          "reply": { "en": "I'm sorry. Please take a seat.", "ko": "안타깝네요. 앉아서 기다려 주세요." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "I've had a fever since last night.", "ko": "어젯밤부터 열이 나요." },
+          "reply": { "en": "I'll check your temperature first.", "ko": "먼저 체온을 재 볼게요." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "My back has been hurting.", "ko": "허리가 계속 아파요." },
+          "reply": { "en": "I see. The doctor will check it.", "ko": "그렇군요. 의사 선생님이 봐 주실 거예요." },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Welcome to the pharmacy. Is this prescription yours?", "ko": "약국입니다. 이 처방전은 본인 것인가요?" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "Yes. How often should I take this?", "ko": "네. 이 약은 얼마나 자주 먹나요?" },
+        "reply": { "en": "Take one pill after each meal.", "ko": "식사 후마다 한 알씩 드세요." },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "Yes. How often should I took this?", "ko": "네. 이 약은 얼마나 자주 먹나요?" } },
+        { "id": "t3-w2", "line": { "en": "Yes. How much sleeps should I take?", "ko": "네. 잠을 얼마나 자야 하나요?" } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "single",
+      "mongle": { "en": "Are you allergic to any medicine?", "ko": "약에 알레르기가 있으세요?" },
+      "answer": {
+        "id": "t4-a",
+        "line": { "en": "No, I don't have any allergies.", "ko": "아니요, 알레르기는 없어요." },
+        "reply": { "en": "Good. Please rest and drink water.", "ko": "다행이에요. 쉬시고 물을 드세요." },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t4-w1", "line": { "en": "No, I doesn't have any allergies.", "ko": "아니요, 알레르기는 없어요." } },
+        { "id": "t4-w2", "line": { "en": "Yes, I don't have any allergies.", "ko": "네, 알레르기는 없어요." } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "course-ad-u5-clinic-p1", "turnId": "t1" },
+    { "id": "course-ad-u5-clinic-p2", "turnId": "t2" },
+    { "id": "course-ad-u5-clinic-p3", "turnId": "t4" }
+  ]
+}

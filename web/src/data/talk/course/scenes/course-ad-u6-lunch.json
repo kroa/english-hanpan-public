@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "course-ad-u6-lunch",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Are you free for lunch this Friday?", "ko": "이번 금요일에 점심 가능하세요?" },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Yes, that sounds great.", "ko": "네, 좋아요." },
+        "reply": { "en": "Wonderful. I can't wait.", "ko": "잘됐네요. 정말 기대돼요." },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "Yes, that sound greatly.", "ko": "네, 좋아요." } },
+        { "id": "t1-w2", "line": { "en": "Yes, that was great last Friday.", "ko": "네, 지난 금요일에 좋았어요." } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "Where would you like to eat?", "ko": "어디서 드시고 싶으세요?" },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "How about the Italian place downtown?", "ko": "시내 이탈리안 식당은 어때요?" },
+          "reply": { "en": "Good idea. I'll make a reservation.", "ko": "좋아요. 제가 예약할게요." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "Let's try the new sushi restaurant.", "ko": "새로 생긴 초밥집에 가 봐요." },
+          "reply": { "en": "Sounds delicious. Let's go there.", "ko": "맛있겠네요. 거기로 가요." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "I'd like to eat somewhere quiet.", "ko": "조용한 곳에서 먹고 싶어요." },
+          "reply": { "en": "Sure. I know a quiet cafe nearby.", "ko": "좋아요. 근처에 조용한 카페를 알아요." },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Something came up on Friday. Can we move it?", "ko": "금요일에 일이 생겼어요. 일정을 옮길 수 있을까요?" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "No problem. Does Monday work for you?", "ko": "괜찮아요. 월요일은 어떠세요?" },
+        "reply": { "en": "Monday is perfect. Thank you for understanding.", "ko": "월요일 좋아요. 이해해 주셔서 감사해요." },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "No problem. Do Monday work for you?", "ko": "괜찮아요. 월요일은 어떠세요?" } },
+        { "id": "t3-w2", "line": { "en": "No problem. Did Monday work for you?", "ko": "괜찮아요. 월요일은 어땠어요?" } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "single",
+      "mongle": { "en": "What time should we meet on Monday?", "ko": "월요일 몇 시에 만날까요?" },
+      "answer": {
+        "id": "t4-a",
+        "line": { "en": "How about noon at the restaurant?", "ko": "식당에서 정오는 어때요?" },
+        "reply": { "en": "Noon is great. See you then!", "ko": "정오 좋아요. 그때 봐요!" },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t4-w1", "line": { "en": "How about noon at restaurant the?", "ko": "식당에서 정오는 어때요?" } },
+        { "id": "t4-w2", "line": { "en": "How about midnight at the restaurant?", "ko": "식당에서 자정은 어때요?" } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "course-ad-u6-lunch-p1", "turnId": "t1" },
+    { "id": "course-ad-u6-lunch-p2", "turnId": "t2" },
+    { "id": "course-ad-u6-lunch-p3", "turnId": "t4" }
+  ]
+}

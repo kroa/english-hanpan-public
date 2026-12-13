@@ -4,6 +4,7 @@
   "title": "공항과 길 찾기",
   "topic": "travel-airport",
   "free": true,
+  "talkSceneId": "course-ad-u1-airport",
   "words": [
     { "id": "ad1-w01", "en": "passport", "ko": "여권" },
     { "id": "ad1-w02", "en": "ticket", "ko": "표, 티켓", "emoji": "🎫", "exampleEn": "I bought two tickets for the evening train.", "exampleKo": "저녁 기차표를 두 장 샀어요." },

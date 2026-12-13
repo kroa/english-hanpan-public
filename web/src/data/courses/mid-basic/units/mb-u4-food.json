@@ -4,6 +4,7 @@
   "title": "음식과 식사",
   "topic": "food",
   "free": true,
+  "talkSceneId": "course-mb-u4-food",
   "words": [
     { "id": "mb4-w01", "en": "breakfast", "ko": "아침 식사" },
     { "id": "mb4-w02", "en": "vegetable", "ko": "채소" },

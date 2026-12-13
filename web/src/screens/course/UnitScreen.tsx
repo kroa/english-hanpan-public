@@ -7,7 +7,7 @@ import { IconButton } from '../../components/IconButton';
 import { Mascot } from '../../components/Mascot';
 import { StarIcon } from '../../components/StarIcon';
 import type { UnitDef } from '../../data/courseSchema';
-import { SCENE_ID_PATTERN } from '../../data/talkSchema';
+import { COURSE_SCENE_ID_PATTERN } from '../../data/talkSchema';
 import { useRoute } from '../../hooks/useRoute';
 import { coursesForBand } from '../../lib/course/courseList';
 import { buildCourseMap } from '../../lib/course/courseMap';
@@ -18,7 +18,7 @@ import { roundOutcome, type QuestionResult, type RoundOutcome } from '../../lib/
 import { createSeededRng } from '../../lib/random';
 import { COURSES_ROUTE, HOME_ROUTE } from '../../lib/route';
 import { useSpeech } from '../../sound/speechContext';
-import { useAppStore, useTalkSource } from '../dataContext';
+import { useAppStore, useCourseTalkSource } from '../dataContext';
 import { useProfile } from '../profileContext';
 import { ChoiceRound } from './ChoiceRound';
 import { COURSES, courseById, unitSource } from './courseSources';
@@ -34,7 +34,7 @@ const newSeed = () => Math.floor(Math.random() * 2 ** 32);
 export default function UnitScreen({ courseId, unitId }: { courseId: string; unitId: string }) {
   const { profile } = useProfile();
   const store = useAppStore();
-  const talk = useTalkSource();
+  const talk = useCourseTalkSource();
   const speech = useSpeech();
   const { navigate } = useRoute();
   const [loaded, setLoaded] = useState<Loaded>({ status: 'loading' });
@@ -150,7 +150,7 @@ export default function UnitScreen({ courseId, unitId }: { courseId: string; uni
   }
 
   const talkId = unit.talkSceneId;
-  const hasTalk = talkId !== undefined && SCENE_ID_PATTERN.test(talkId) && talk.listScenes().some((s) => s.id === talkId);
+  const hasTalk = talkId !== undefined && COURSE_SCENE_ID_PATTERN.test(talkId) && talk.listScenes().some((s) => s.id === talkId);
 
   return (
     <main className="unit" data-testid="unit-screen" data-unit={unitId} data-stage={stage}>

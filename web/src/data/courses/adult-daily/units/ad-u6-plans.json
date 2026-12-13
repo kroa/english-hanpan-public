@@ -4,6 +4,7 @@
   "title": "약속 잡기",
   "topic": "making-plans",
   "free": true,
+  "talkSceneId": "course-ad-u6-lunch",
   "words": [
     { "id": "ad6-w01", "en": "invite", "ko": "초대하다", "exampleEn": "I want to invite you to dinner.", "exampleKo": "저녁 식사에 초대하고 싶어요." },
     { "id": "ad6-w02", "en": "plan", "ko": "계획, 약속" },

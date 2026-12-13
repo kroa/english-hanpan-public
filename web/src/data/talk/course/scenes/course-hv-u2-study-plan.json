@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "course-hv-u2-study-plan",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Exams are coming. What is your study plan?", "ko": "시험이 다가온다. 공부 계획은 무엇인가?" },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "I will study two hours every evening.", "ko": "매일 저녁 두 시간씩 공부할 것이다." },
+        "reply": { "en": "That sounds realistic and clear.", "ko": "현실적이고 분명한 계획이다." },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "I studied two hours every evening tomorrow.", "ko": "나는 내일 저녁마다 두 시간 공부했다." } },
+        { "id": "t1-w2", "line": { "en": "I will sleep through all my exams.", "ko": "시험 내내 잠을 잘 것이다." } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "How will you stay focused?", "ko": "어떻게 집중력을 유지할 것인가?" },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "I will put my phone in another room.", "ko": "휴대폰을 다른 방에 둘 것이다." },
+          "reply": { "en": "Smart. Fewer distractions help a lot.", "ko": "현명하다. 방해 요소가 줄면 큰 도움이 된다." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "I will take a short break each hour.", "ko": "한 시간마다 잠깐 쉴 것이다." },
+          "reply": { "en": "Good. Rest helps your brain too.", "ko": "좋다. 휴식은 뇌에도 도움이 된다." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "I will set a small goal each day.", "ko": "매일 작은 목표를 세울 것이다." },
+          "reply": { "en": "Great. Small goals build motivation.", "ko": "훌륭하다. 작은 목표가 동기를 키운다." },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "What do you do when you feel stressed?", "ko": "스트레스를 받을 때 어떻게 하는가?" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "I take a deep breath and go for a walk.", "ko": "심호흡을 하고 산책을 한다." },
+        "reply": { "en": "That is a healthy way to relax.", "ko": "건강하게 긴장을 푸는 방법이다." },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "I take deep breath and goes for walk.", "ko": "심호흡을 하고 산책을 한다." } },
+        { "id": "t3-w2", "line": { "en": "I stay up all night and worry more.", "ko": "밤새 깨어 더 걱정한다." } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "single",
+      "mongle": { "en": "Let's check your progress next week.", "ko": "다음 주에 진행 상황을 확인하자." },
+      "answer": {
+        "id": "t4-a",
+        "line": { "en": "Sure. I will share my results then.", "ko": "좋다. 그때 결과를 공유하겠다." },
+        "reply": { "en": "Great. Consistency matters more than speed.", "ko": "좋다. 속도보다 꾸준함이 중요하다." },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t4-w1", "line": { "en": "Sure. I shared my result then next week.", "ko": "좋다. 그때 다음 주에 결과를 공유했다." } },
+        { "id": "t4-w2", "line": { "en": "Sure. I will forget it right away.", "ko": "좋다. 바로 잊어버릴 것이다." } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "course-hv-u2-study-plan-p1", "turnId": "t1" },
+    { "id": "course-hv-u2-study-plan-p2", "turnId": "t2" },
+    { "id": "course-hv-u2-study-plan-p3", "turnId": "t4" }
+  ]
+}

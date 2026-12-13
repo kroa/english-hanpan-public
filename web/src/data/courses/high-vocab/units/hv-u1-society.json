@@ -4,6 +4,7 @@
   "title": "사회와 공동체",
   "topic": "society-community",
   "free": true,
+  "talkSceneId": "course-hv-u1-volunteer",
   "words": [
     { "id": "hv1-w01", "en": "society", "ko": "사회" },
     { "id": "hv1-w02", "en": "community", "ko": "지역 사회, 공동체" },
