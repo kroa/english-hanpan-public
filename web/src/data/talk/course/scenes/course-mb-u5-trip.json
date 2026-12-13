@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "course-mb-u5-trip",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "I just got back from a trip!", "ko": "나 방금 여행에서 돌아왔어!" },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Welcome back! Where did you go?", "ko": "어서 와! 어디에 갔었어?" },
+        "reply": { "en": "I went to the beach.", "ko": "바닷가에 갔었어." },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "Welcome back! Where do you go yesterday?", "ko": "어서 와! 어제 어디 가?" } },
+        { "id": "t1-w2", "line": { "en": "Welcome back! Where is the bus stop?", "ko": "어서 와! 버스 정류장이 어디야?" } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "Guess what I did there!", "ko": "내가 거기서 뭘 했는지 맞혀 봐!" },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "Did you swim in the sea?", "ko": "바다에서 수영했어?" },
+          "reply": { "en": "Yes! The water was clear.", "ko": "응! 물이 맑았어." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "Did you hike up a mountain?", "ko": "산에 올라갔어?" },
+          "reply": { "en": "Yes! The view was amazing.", "ko": "응! 경치가 끝내줬어." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "Did you try local food?", "ko": "그 지역 음식을 먹어 봤어?" },
+          "reply": { "en": "Yes! The seafood was delicious.", "ko": "응! 해산물이 맛있었어." },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "I also bought a souvenir for you.", "ko": "너 주려고 기념품도 샀어." },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "Thank you! What is it?", "ko": "고마워! 그게 뭐야?" },
+        "reply": { "en": "It's a small keychain.", "ko": "작은 열쇠고리야." },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "Thank you! What was it for yesterday?", "ko": "고마워! 그건 어제 뭐였어?" } },
+        { "id": "t3-w2", "line": { "en": "Thanks! I buy it for you too.", "ko": "고마워! 나도 널 위해 그걸 사." } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "single",
+      "mongle": { "en": "Where should we go on our next trip?", "ko": "다음 여행은 어디로 갈까?" },
+      "answer": {
+        "id": "t4-a",
+        "line": { "en": "Let's go somewhere by train.", "ko": "기차 타고 어딘가로 가 보자." },
+        "reply": { "en": "Great! A train trip sounds fun.", "ko": "좋아! 기차 여행 재밌겠다." },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t4-w1", "line": { "en": "Let's went somewhere by train.", "ko": "기차 타고 어딘가로 갔어 보자." } },
+        { "id": "t4-w2", "line": { "en": "We were going somewhere train.", "ko": "우리는 어딘가 기차 가고 있었어." } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "course-mb-u5-trip-p1", "turnId": "t1" },
+    { "id": "course-mb-u5-trip-p2", "turnId": "t2" },
+    { "id": "course-mb-u5-trip-p3", "turnId": "t4" }
+  ]
+}

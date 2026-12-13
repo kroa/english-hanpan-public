@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "course-hv-u4-lab",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Our experiment is finished. What was your hypothesis?", "ko": "실험이 끝났다. 네 가설은 무엇이었는가?" },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "I predicted the plant would grow faster in light.", "ko": "식물이 빛에서 더 빨리 자랄 것이라 예측했다." },
+        "reply": { "en": "Good. A hypothesis is a testable prediction.", "ko": "좋다. 가설은 검증 가능한 예측이다." },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "I predicted the plant would grew faster in light.", "ko": "식물이 빛에서 더 빨리 자랄 것이라 예측했다." } },
+        { "id": "t1-w2", "line": { "en": "My hypothesis is that the lab is closed.", "ko": "내 가설은 실험실이 닫혔다는 것이다." } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "What do your results show?", "ko": "결과는 무엇을 보여 주는가?" },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "The plant in light grew taller.", "ko": "빛을 받은 식물이 더 크게 자랐다." },
+          "reply": { "en": "Interesting. More light helped it grow.", "ko": "흥미롭다. 빛이 성장에 도움이 되었다." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "There was no clear difference.", "ko": "뚜렷한 차이가 없었다." },
+          "reply": { "en": "That is a result too. Honest data matters.", "ko": "그것도 결과다. 정직한 자료가 중요하다." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "The data supports my prediction.", "ko": "자료가 내 예측을 뒷받침한다." },
+          "reply": { "en": "Great. The evidence matches your idea.", "ko": "훌륭하다. 증거가 네 생각과 맞는다." },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "How can we make the results more reliable?", "ko": "결과를 더 믿을 만하게 하려면 어떻게 해야 하는가?" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "We should repeat the test several times.", "ko": "시험을 여러 번 반복해야 한다." },
+        "reply": { "en": "Yes. Repeating reduces random errors.", "ko": "그렇다. 반복하면 우연한 오차가 줄어든다." },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "We should repeat the test one time only.", "ko": "시험을 딱 한 번만 반복해야 한다." } },
+        { "id": "t3-w2", "line": { "en": "We should change the data we dislike.", "ko": "마음에 안 드는 자료는 바꿔야 한다." } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "single",
+      "mongle": { "en": "Let's write the conclusion together.", "ko": "결론을 함께 쓰자." },
+      "answer": {
+        "id": "t4-a",
+        "line": { "en": "Okay. I will describe the method and data.", "ko": "좋다. 방법과 자료를 설명하겠다." },
+        "reply": { "en": "Perfect. Clear writing helps readers.", "ko": "좋다. 명확한 글은 독자에게 도움이 된다." },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t4-w1", "line": { "en": "Okay. I will described the method and data.", "ko": "좋다. 방법과 자료를 설명했다." } },
+        { "id": "t4-w2", "line": { "en": "Okay. I will skip the evidence.", "ko": "좋다. 증거는 건너뛰겠다." } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "course-hv-u4-lab-p1", "turnId": "t1" },
+    { "id": "course-hv-u4-lab-p2", "turnId": "t2" },
+    { "id": "course-hv-u4-lab-p3", "turnId": "t4" }
+  ]
+}

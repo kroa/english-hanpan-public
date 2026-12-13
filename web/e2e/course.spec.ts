@@ -119,7 +119,7 @@ for (const [band, course] of [['middle', 'mid-basic'], ['high', 'high-vocab'], [
     const screen = page.getByTestId('unit-screen');
     await expect(screen).toHaveAttribute('data-stage', 'intro');
     await waitForSettled(page.getByTestId('unit-words'));
-    await expect(page.getByTestId('unit-talk')).toHaveCount(0); // no script, no conversation button
+    await expect(page.getByTestId('unit-talk')).toHaveCount(1); // the unit has a reviewed script (ADR 0022)
     await expectNoSeriousA11yViolations(page);
     if (shots && band === 'middle') await page.screenshot({ path: `${shots}/unit-intro-${test.info().project.name}.png`, animations: 'disabled' });
     await page.getByTestId('unit-start').click();

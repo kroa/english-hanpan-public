@@ -1,3 +1,5 @@
+import { isElementary } from '../../lib/ageBand';
+import { COURSE_SCENE_ID_PATTERN } from '../../data/talkSchema';
 import { DEFAULT_GRADE, gradeToBand } from '../../lib/grade';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '../../components/Button';
@@ -10,7 +12,7 @@ import { applyTalk } from '../../lib/learning';
 import { createSeededRng } from '../../lib/random';
 import { HOME_ROUTE } from '../../lib/route';
 import type { TalkOutcome } from '../../lib/talk/scene';
-import { useAppStore, usePackSource, useTalkSource } from '../dataContext';
+import { useAppStore, useCourseTalkSource, usePackSource, useTalkSource } from '../dataContext';
 import { useProfile } from '../profileContext';
 import '../play/PlayScreen.css';
 import { TalkPlay } from './TalkPlay';
@@ -32,11 +34,15 @@ export default function TalkScreen({ sceneId }: { sceneId: string }) {
   const { profile } = useProfile();
   const store = useAppStore();
   const packs = usePackSource();
-  const talks = useTalkSource();
+  const elementaryTalks = useTalkSource();
+  const courseTalks = useCourseTalkSource();
+  const isCourse = COURSE_SCENE_ID_PATTERN.test(sceneId);
+  const talks = isCourse ? courseTalks : elementaryTalks;
   const { navigate } = useRoute();
   const band = gradeToBand(profile?.grade ?? DEFAULT_GRADE);
   const profileId = profile?.id ?? '';
-  const open = isTalkAvailable(sceneId);
+  // A course scene is never opened for an elementary profile (ADR 0022 4절): same exit as a closed scene.
+  const open = isTalkAvailable(sceneId) && !(isCourse && (!profile || isElementary(profile.ageBand)));
 
   const [loaded, setLoaded] = useState<Loaded>({ status: 'loading' });
   const [seed, setSeed] = useState(newSeed);

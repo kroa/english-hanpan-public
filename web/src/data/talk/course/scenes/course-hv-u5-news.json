@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "course-hv-u5-news",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "I saw a shocking headline online today.", "ko": "오늘 온라인에서 충격적인 제목을 봤다." },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Wait. Who published that article?", "ko": "잠깐. 그 기사는 누가 냈는가?" },
+        "reply": { "en": "It was a website I don't know.", "ko": "내가 모르는 웹사이트였다." },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "Wait. Let's share it right now.", "ko": "잠깐. 지금 바로 공유하자." } },
+        { "id": "t1-w2", "line": { "en": "Wait. Who publish that article was?", "ko": "잠깐. 그 기사는 누가 냈는가?" } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "How can we check if it is true?", "ko": "사실인지 어떻게 확인할 수 있는가?" },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "Let's look for the original source.", "ko": "원래 출처를 찾아보자." },
+          "reply": { "en": "Good. Original sources are more reliable.", "ko": "좋다. 원래 출처가 더 믿을 만하다." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "Let's compare it with other news sites.", "ko": "다른 뉴스 사이트와 비교하자." },
+          "reply": { "en": "Smart. Different reports show the full picture.", "ko": "현명하다. 여러 보도가 전체 모습을 보여 준다." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "Let's search for the author's name.", "ko": "작성자 이름을 검색하자." },
+          "reply": { "en": "Helpful. A real author can be checked.", "ko": "도움이 된다. 실제 작성자는 확인할 수 있다." },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "The article has no date or author. What does that mean?", "ko": "기사에 날짜와 작성자가 없다. 무슨 뜻인가?" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "We should be careful about trusting it.", "ko": "믿는 데 신중해야 한다는 뜻이다." },
+        "reply": { "en": "Exactly. Missing information is a warning sign.", "ko": "맞다. 빠진 정보는 경고 신호다." },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "It means the article is always true.", "ko": "기사가 언제나 사실이라는 뜻이다." } },
+        { "id": "t3-w2", "line": { "en": "It mean we should be careful trusting.", "ko": "믿는 데 신중해야 한다는 뜻이다." } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "single",
+      "mongle": { "en": "Should we share it with our friends?", "ko": "친구들에게 공유해야 할까?" },
+      "answer": {
+        "id": "t4-a",
+        "line": { "en": "No. Let's share it after we verify it.", "ko": "아니다. 확인한 뒤에 공유하자." },
+        "reply": { "en": "Good call. Fact-checking protects everyone.", "ko": "옳은 판단이다. 사실 확인은 모두를 지킨다." },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t4-w1", "line": { "en": "Yes. Sharing fast is always better.", "ko": "그렇다. 빨리 공유하는 것이 늘 낫다." } },
+        { "id": "t4-w2", "line": { "en": "No. Let's shared it after we verify it.", "ko": "아니다. 확인한 뒤에 공유했다." } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "course-hv-u5-news-p1", "turnId": "t1" },
+    { "id": "course-hv-u5-news-p2", "turnId": "t2" },
+    { "id": "course-hv-u5-news-p3", "turnId": "t4" }
+  ]
+}

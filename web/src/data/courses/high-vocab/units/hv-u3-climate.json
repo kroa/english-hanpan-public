@@ -4,6 +4,7 @@
   "title": "기후와 지구",
   "topic": "climate-earth",
   "free": true,
+  "talkSceneId": "course-hv-u3-climate",
   "words": [
     { "id": "hv3-w01", "en": "climate", "ko": "기후" },
     { "id": "hv3-w02", "en": "pollution", "ko": "오염" },

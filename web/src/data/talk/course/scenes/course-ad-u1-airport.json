@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "course-ad-u1-airport",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Good morning. May I see your passport?", "ko": "안녕하세요. 여권을 보여 주시겠어요?" },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Sure. Here you are.", "ko": "네, 여기 있습니다." },
+        "reply": { "en": "Thank you. Where are you flying today?", "ko": "감사합니다. 오늘 어디로 가시나요?" },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "Sure. Here is you.", "ko": "네, 여기 당신이에요." } },
+        { "id": "t1-w2", "line": { "en": "Sure. This is my sandwich.", "ko": "네, 이건 제 샌드위치예요." } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "Do you have any bags to check?", "ko": "부치실 짐이 있으세요?" },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "Yes, I have one large suitcase.", "ko": "네, 큰 여행 가방이 하나 있어요." },
+          "reply": { "en": "Please put it on the scale.", "ko": "저울 위에 올려 주세요." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "No, I only have a carry-on bag.", "ko": "아니요, 기내 가방만 있어요." },
+          "reply": { "en": "Great. You can take it on board.", "ko": "좋습니다. 기내에 가져가실 수 있어요." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "Yes, I have two bags.", "ko": "네, 가방이 두 개 있어요." },
+          "reply": { "en": "Please place them on the scale one by one.", "ko": "하나씩 저울에 올려 주세요." },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Here is your boarding pass. Your gate is B12.", "ko": "탑승권입니다. 탑승구는 B12예요." },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "Thank you. Is my flight on time?", "ko": "감사합니다. 제 항공편은 정시인가요?" },
+        "reply": { "en": "Yes, boarding starts at ten thirty.", "ko": "네, 탑승은 열 시 반에 시작해요." },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "Thank you. Is my flight on times?", "ko": "감사합니다. 제 항공편은 정시인가요?" } },
+        { "id": "t3-w2", "line": { "en": "Thank you. Are my flight on time?", "ko": "감사합니다. 제 항공편은 정시인가요?" } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "single",
+      "mongle": { "en": "Is there anything else I can help you with?", "ko": "더 도와드릴 일이 있을까요?" },
+      "answer": {
+        "id": "t4-a",
+        "line": { "en": "Yes. Where is the restroom, please?", "ko": "네. 화장실이 어디인가요?" },
+        "reply": { "en": "Go straight. It's next to Gate 10.", "ko": "쭉 가세요. 10번 탑승구 옆이에요." },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t4-w1", "line": { "en": "Yes. Where the restroom is, please?", "ko": "네. 화장실이 어디 있는지요?" } },
+        { "id": "t4-w2", "line": { "en": "Yes. How much is the restroom?", "ko": "네. 화장실은 얼마예요?" } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "course-ad-u1-airport-p1", "turnId": "t1" },
+    { "id": "course-ad-u1-airport-p2", "turnId": "t2" },
+    { "id": "course-ad-u1-airport-p3", "turnId": "t4" }
+  ]
+}

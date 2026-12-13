@@ -4,6 +4,7 @@
   "title": "미디어와 정보",
   "topic": "media-information",
   "free": true,
+  "talkSceneId": "course-hv-u5-news",
   "words": [
     { "id": "hv5-w01", "en": "media", "ko": "매체, 미디어", "exampleEn": "Traditional media includes newspapers and television.", "exampleKo": "전통적인 매체에는 신문과 텔레비전이 있다." },
     { "id": "hv5-w02", "en": "advertisement", "ko": "광고" },

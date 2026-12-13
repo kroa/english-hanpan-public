@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "course-ad-u2-restaurant",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Good evening. Do you have a reservation?", "ko": "안녕하세요. 예약하셨나요?" },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Yes, a table for two under Kim.", "ko": "네, 김 이름으로 두 명 예약했어요." },
+        "reply": { "en": "Yes, I see it. Please follow me.", "ko": "네, 확인됩니다. 따라오세요." },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "Yes, two table for under Kim.", "ko": "네, 김 이름으로 두 명 예약했어요." } },
+        { "id": "t1-w2", "line": { "en": "No, I do. A table for two.", "ko": "아니요, 했어요. 두 명이요." } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "Are you ready to order?", "ko": "주문하시겠어요?" },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "I'll have the grilled chicken, please.", "ko": "구운 닭 요리로 할게요." },
+          "reply": { "en": "Excellent choice. It's very popular.", "ko": "좋은 선택이세요. 인기가 많아요." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "Could I have the pasta?", "ko": "파스타로 주시겠어요?" },
+          "reply": { "en": "Of course. It comes with a small salad.", "ko": "물론입니다. 작은 샐러드가 함께 나와요." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "I'd like the vegetable soup.", "ko": "채소 수프로 할게요." },
+          "reply": { "en": "Good choice. It's fresh today.", "ko": "좋은 선택이세요. 오늘 신선해요." },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Would you like anything to drink?", "ko": "마실 것은 어떻게 하시겠어요?" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "Yes, I'd like some water, please.", "ko": "네, 물을 주세요." },
+        "reply": { "en": "Certainly. I'll bring it soon.", "ko": "알겠습니다. 곧 가져다 드릴게요." },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "Yes, I'd liking some water, please.", "ko": "네, 물을 주세요." } },
+        { "id": "t3-w2", "line": { "en": "No, I'd like some water, please.", "ko": "아니요, 물을 주세요." } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "single",
+      "mongle": { "en": "Here is your bill. How would you like to pay?", "ko": "계산서입니다. 어떻게 결제하시겠어요?" },
+      "answer": {
+        "id": "t4-a",
+        "line": { "en": "By card, please.", "ko": "카드로 할게요." },
+        "reply": { "en": "Thank you. Have a lovely evening!", "ko": "감사합니다. 즐거운 저녁 되세요!" },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t4-w1", "line": { "en": "I'd like pay by card.", "ko": "카드로 결제하고 싶어요." } },
+        { "id": "t4-w2", "line": { "en": "With my fork, please.", "ko": "제 포크로 할게요." } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "course-ad-u2-restaurant-p1", "turnId": "t1" },
+    { "id": "course-ad-u2-restaurant-p2", "turnId": "t2" },
+    { "id": "course-ad-u2-restaurant-p3", "turnId": "t4" }
+  ]
+}

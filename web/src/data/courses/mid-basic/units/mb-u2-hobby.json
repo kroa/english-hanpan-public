@@ -4,6 +4,7 @@
   "title": "취미와 여가",
   "topic": "hobbies",
   "free": true,
+  "talkSceneId": "course-mb-u2-weekend",
   "words": [
     { "id": "mb2-w01", "en": "hobby", "ko": "취미" },
     { "id": "mb2-w02", "en": "music", "ko": "음악", "emoji": "🎵" },

@@ -4,6 +4,7 @@
   "title": "병원과 약국",
   "topic": "hospital-pharmacy",
   "free": true,
+  "talkSceneId": "course-ad-u5-clinic",
   "words": [
     { "id": "ad5-w01", "en": "appointment", "ko": "(진료·면담) 예약" },
     { "id": "ad5-w02", "en": "symptom", "ko": "증상", "exampleEn": "What are your symptoms?", "exampleKo": "증상이 어떠세요?" },

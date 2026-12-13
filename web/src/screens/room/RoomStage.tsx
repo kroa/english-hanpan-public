@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { LayoutGroup, motion, useReducedMotion } from 'framer-motion';
 import { decorArtUrl } from '../../components/decorArtUrl';
 import { Mascot } from '../../components/Mascot';
@@ -16,6 +17,7 @@ interface RoomStageProps {
   readonly candidates: ReadonlySet<string>;
   readonly selectedId: string | null;
   readonly isEditMode: boolean;
+  readonly companion?: ReactNode;
   readonly onTapCell: (cell: GridCell, def: DecorDef | null, button: HTMLElement) => void;
 }
 
@@ -51,6 +53,7 @@ export function RoomStage({
   candidates,
   selectedId,
   isEditMode,
+  companion,
   onTapCell,
 }: RoomStageProps) {
   const reduceMotion = useReducedMotion() ?? false;
@@ -126,6 +129,7 @@ export function RoomStage({
             })}
           </div>
         </LayoutGroup>
+        {companion}
       </div>
     </div>
   );

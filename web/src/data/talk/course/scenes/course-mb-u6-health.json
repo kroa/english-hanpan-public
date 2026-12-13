@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "course-mb-u6-health",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "You look tired. Are you okay?", "ko": "피곤해 보여. 괜찮아?" },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Not really. I have a headache.", "ko": "별로야. 머리가 아파." },
+        "reply": { "en": "Oh no. You should rest.", "ko": "어머. 좀 쉬어야 해." },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "Yes, I have a headache.", "ko": "응, 머리가 아파." } },
+        { "id": "t1-w2", "line": { "en": "Not really. I has a headache.", "ko": "별로야. 머리가 아파." } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "Do you have any other problems?", "ko": "다른 불편한 데는 없어?" },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "I also have a sore throat.", "ko": "목도 아파." },
+          "reply": { "en": "Drink some warm water.", "ko": "따뜻한 물을 마셔 봐." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "My stomach hurts too.", "ko": "배도 아파." },
+          "reply": { "en": "Maybe you ate too fast.", "ko": "너무 빨리 먹었나 봐." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "I feel a little dizzy.", "ko": "조금 어지러워." },
+          "reply": { "en": "Please sit down and rest.", "ko": "앉아서 쉬어." },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "What should you do now?", "ko": "지금 어떻게 해야 할까?" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "I should go see a doctor.", "ko": "병원에 가 봐야 해." },
+        "reply": { "en": "Good idea. Take care of yourself.", "ko": "좋은 생각이야. 몸 잘 챙겨." },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "I should to go see doctor.", "ko": "병원에 가 봐야 해." } },
+        { "id": "t3-w2", "line": { "en": "I should eat more candy.", "ko": "사탕을 더 먹어야 해." } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "single",
+      "mongle": { "en": "Let me walk you to the nurse's office.", "ko": "보건실까지 데려다줄게." },
+      "answer": {
+        "id": "t4-a",
+        "line": { "en": "Thank you for your help.", "ko": "도와줘서 고마워." },
+        "reply": { "en": "No problem. Get well soon!", "ko": "별말씀을. 얼른 나아!" },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t4-w1", "line": { "en": "Thank you for helping I.", "ko": "나를 도와줘서 고마워." } },
+        { "id": "t4-w2", "line": { "en": "You are welcome for your help.", "ko": "네 도움에 천만에." } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "course-mb-u6-health-p1", "turnId": "t1" },
+    { "id": "course-mb-u6-health-p2", "turnId": "t2" },
+    { "id": "course-mb-u6-health-p3", "turnId": "t4" }
+  ]
+}

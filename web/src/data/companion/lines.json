@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "reviewStatus": "1st-pass by content (Minji-won); 2nd review pending",
+  "locale": "en-US",
+  "audience": "teen/adult only (companionVisible); never elementary",
+  "lines": [
+    { "id": "cmp-l5-01", "trigger": "level-5-first-visit", "en": "Hi! Nice to meet you.", "ko": "안녕하세요! 만나서 반가워요." },
+    { "id": "cmp-l5-02", "trigger": "level-5-first-visit", "en": "I came to study with you.", "ko": "함께 공부하려고 왔어요." },
+    { "id": "cmp-l5-03", "trigger": "level-5-first-visit", "en": "This is a nice room.", "ko": "방이 참 좋네요." },
+
+    { "id": "cmp-l8-01", "trigger": "level-8-greeting", "en": "Hello! How are you today?", "ko": "안녕하세요! 오늘 기분은 어때요?" },
+    { "id": "cmp-l8-02", "trigger": "level-8-greeting", "en": "Good to see you again.", "ko": "다시 만나서 반가워요." },
+    { "id": "cmp-l8-03", "trigger": "level-8-greeting", "en": "Let's learn some English.", "ko": "같이 영어를 배워 봐요." },
+
+    { "id": "cmp-l10-01", "trigger": "level-10-spot", "en": "This is my spot.", "ko": "여기는 제 자리예요." },
+    { "id": "cmp-l10-02", "trigger": "level-10-spot", "en": "I rest here after studying.", "ko": "공부한 뒤에 여기서 쉬어요." },
+    { "id": "cmp-l10-03", "trigger": "level-10-spot", "en": "It is quiet here.", "ko": "여기는 조용해요." },
+
+    { "id": "cmp-l15-01", "trigger": "level-15-stay", "en": "I'm glad to study with you.", "ko": "함께 공부해서 기뻐요." },
+    { "id": "cmp-l15-02", "trigger": "level-15-stay", "en": "Let's study every day.", "ko": "매일 같이 공부해요." },
+    { "id": "cmp-l15-03", "trigger": "level-15-stay", "en": "Your English is getting better.", "ko": "영어 실력이 점점 좋아지고 있어요." },
+
+    { "id": "cmp-l20-01", "trigger": "level-20-frame", "en": "Look at this new picture.", "ko": "새 사진을 보세요." },
+    { "id": "cmp-l20-02", "trigger": "level-20-frame", "en": "We learned so many words.", "ko": "우리가 단어를 정말 많이 배웠어요." },
+    { "id": "cmp-l20-03", "trigger": "level-20-frame", "en": "Great work today.", "ko": "오늘 정말 잘했어요." },
+
+    { "id": "cmp-ok-01", "trigger": "correct-cheer", "en": "Great job!", "ko": "잘했어요!" },
+    { "id": "cmp-ok-02", "trigger": "correct-cheer", "en": "That is correct!", "ko": "정답이에요!" },
+    { "id": "cmp-ok-03", "trigger": "correct-cheer", "en": "You got it. Keep going!", "ko": "맞혔어요. 계속해 봐요!" },
+
+    { "id": "cmp-retry-01", "trigger": "wrong-retry", "en": "Let's try again.", "ko": "다시 해 봐요." },
+    { "id": "cmp-retry-02", "trigger": "wrong-retry", "en": "That's okay. Try once more.", "ko": "괜찮아요. 한 번 더 해 봐요." },
+    { "id": "cmp-retry-03", "trigger": "wrong-retry", "en": "Mistakes help us learn.", "ko": "실수하면서 배우는 거예요." },
+
+    { "id": "cmp-streak-01", "trigger": "attendance-streak", "en": "You studied again today!", "ko": "오늘도 공부했네요!" },
+    { "id": "cmp-streak-02", "trigger": "attendance-streak", "en": "Every day counts. Well done!", "ko": "하루하루가 소중해요. 잘했어요!" },
+    { "id": "cmp-streak-03", "trigger": "attendance-streak", "en": "Keep it up!", "ko": "계속 이어 가요." },
+
+    { "id": "cmp-sleepy-01", "trigger": "expression-sleepy", "en": "I am a little sleepy.", "ko": "조금 졸려요." },
+    { "id": "cmp-sleepy-02", "trigger": "expression-sleepy", "en": "Let's take a short break.", "ko": "잠깐 쉬어 가요." },
+    { "id": "cmp-sleepy-03", "trigger": "expression-sleepy", "en": "A little rest is good.", "ko": "조금 쉬는 것도 좋아요." },
+
+    { "id": "cmp-curious-01", "trigger": "expression-curious", "en": "What word is next?", "ko": "다음 단어는 뭘까요?" },
+    { "id": "cmp-curious-02", "trigger": "expression-curious", "en": "I want to learn more.", "ko": "더 배우고 싶어요." },
+    { "id": "cmp-curious-03", "trigger": "expression-curious", "en": "What does this mean?", "ko": "이건 무슨 뜻일까요?" }
+  ]
+}

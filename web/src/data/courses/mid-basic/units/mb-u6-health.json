@@ -4,6 +4,7 @@
   "title": "건강과 몸",
   "topic": "health",
   "free": true,
+  "talkSceneId": "course-mb-u6-health",
   "words": [
     { "id": "mb6-w01", "en": "healthy", "ko": "건강한" },
     { "id": "mb6-w02", "en": "sick", "ko": "아픈", "exampleEn": "He stayed home because he was sick.", "exampleKo": "그 애는 아파서 집에 있었어." },

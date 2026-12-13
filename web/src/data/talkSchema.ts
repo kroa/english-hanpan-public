@@ -12,6 +12,12 @@ export const TALK_SCHEMA_VERSION = 1;
 /** Scene id, e.g. `g3-hello`. Permanent (progress records refer to it). */
 export const SCENE_ID_PATTERN = /^g[1-6]-[a-z0-9]+(-[a-z0-9]+)*$/;
 
+/** Course (middle/high/adult) scene id, e.g. `course-mb-u1-classroom` (ADR 0022 2절). Never overlaps SCENE_ID_PATTERN. */
+export const COURSE_SCENE_ID_PATTERN = /^course-(mb|hv|ad)-u[1-9][0-9]?-[a-z0-9]+(-[a-z0-9]+)*$/;
+
+/** Any conversation scene id: elementary or course. */
+export const isTalkSceneId = (id: string): boolean => SCENE_ID_PATTERN.test(id) || COURSE_SCENE_ID_PATTERN.test(id);
+
 /** One line shown on screen and spoken by speechSynthesis. Fixed text only. */
 export interface TalkLine {
   /** Spoken with speechSynthesis (ADR 0010 4절 text rules). */
@@ -102,3 +108,23 @@ export interface TalkSceneJson extends TalkSceneBody {
 export type LoadSceneResult =
   | { readonly ok: true; readonly scene: TalkScene }
   | { readonly ok: false; readonly reason: 'not_found' | 'unavailable' };
+
+/* ---------- course scenes (ADR 0022) ---------- */
+
+export const MONGLE_ROLES = ['student', 'friend', 'staff', 'colleague'] as const;
+export type MongleRole = (typeof MONGLE_ROLES)[number];
+
+/** One entry of talk/course/index.json: listing a scene here means it passed human review. */
+export interface CourseTalkMeta {
+  readonly id: string;
+  readonly courseId: string;
+  readonly unitId: string;
+  readonly titleKo: string;
+  readonly titleEn: string;
+  readonly mongleRole: MongleRole;
+}
+
+export interface CourseTalkIndexJson {
+  readonly schemaVersion: number;
+  readonly scenes: readonly CourseTalkMeta[];
+}

@@ -244,3 +244,8 @@
     transition: none;
   }
 }
+
+.teen-course-link {
+  display: grid;
+  gap: var(--space-2);
+}

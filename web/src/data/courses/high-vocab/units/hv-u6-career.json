@@ -4,6 +4,7 @@
   "title": "진로와 직업",
   "topic": "career",
   "free": true,
+  "talkSceneId": "course-hv-u6-future",
   "words": [
     { "id": "hv6-w01", "en": "career", "ko": "경력, 진로" },
     { "id": "hv6-w02", "en": "profession", "ko": "(전문) 직업" },

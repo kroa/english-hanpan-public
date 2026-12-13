@@ -4,6 +4,7 @@
   "title": "마음과 태도",
   "topic": "mind-attitude",
   "free": true,
+  "talkSceneId": "course-hv-u2-study-plan",
   "words": [
     { "id": "hv2-w01", "en": "attitude", "ko": "태도" },
     { "id": "hv2-w02", "en": "emotion", "ko": "감정", "exampleEn": "He tried to control his emotions and speak calmly.", "exampleKo": "그는 감정을 조절하고 차분하게 말하려고 했다." },

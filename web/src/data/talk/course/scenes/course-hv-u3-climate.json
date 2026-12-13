@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "course-hv-u3-climate",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "The summers are getting hotter every year.", "ko": "여름이 해마다 더 더워지고 있다." },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "That's because of global warming.", "ko": "지구 온난화 때문이다." },
+        "reply": { "en": "Right. Greenhouse gases trap heat in the air.", "ko": "맞다. 온실가스가 공기 중에 열을 가둔다." },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "That's because of the global warm.", "ko": "지구 따뜻함 때문이다." } },
+        { "id": "t1-w2", "line": { "en": "That's because the moon is closer.", "ko": "달이 더 가까워졌기 때문이다." } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "What can we do in daily life?", "ko": "일상에서 무엇을 할 수 있을까?" },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "We can use less plastic.", "ko": "플라스틱을 덜 쓸 수 있다." },
+          "reply": { "en": "Good. Less plastic means less waste.", "ko": "좋다. 플라스틱이 줄면 쓰레기도 준다." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "We can walk or bike to school.", "ko": "걷거나 자전거로 등교할 수 있다." },
+          "reply": { "en": "Nice. It keeps you healthy too.", "ko": "좋다. 건강에도 도움이 된다." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "We can turn off unused lights.", "ko": "쓰지 않는 불을 끌 수 있다." },
+          "reply": { "en": "Yes. Saving energy cuts pollution.", "ko": "그렇다. 에너지를 아끼면 오염이 준다." },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Which energy source is renewable?", "ko": "재생 가능한 에너지원은 무엇인가?" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "Solar power is renewable.", "ko": "태양광은 재생 가능하다." },
+        "reply": { "en": "Correct. The sun gives us clean energy.", "ko": "정답이다. 태양은 깨끗한 에너지를 준다." },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "Coal is renewable energy.", "ko": "석탄은 재생 에너지다." } },
+        { "id": "t3-w2", "line": { "en": "Gasoline is renewable energy.", "ko": "휘발유는 재생 에너지다." } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "single",
+      "mongle": { "en": "Can one student really make a difference?", "ko": "학생 한 명이 정말 변화를 만들 수 있는가?" },
+      "answer": {
+        "id": "t4-a",
+        "line": { "en": "Yes. Small habits can inspire others.", "ko": "그렇다. 작은 습관이 다른 사람에게 영감을 준다." },
+        "reply": { "en": "I agree. Let's start today.", "ko": "동의한다. 오늘부터 시작하자." },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t4-w1", "line": { "en": "No. Small habits never matter.", "ko": "아니다. 작은 습관은 의미가 없다." } },
+        { "id": "t4-w2", "line": { "en": "Yes. Small habit can inspired other.", "ko": "그렇다. 작은 습관이 다른 사람에게 영감을 준다." } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "course-hv-u3-climate-p1", "turnId": "t1" },
+    { "id": "course-hv-u3-climate-p2", "turnId": "t2" },
+    { "id": "course-hv-u3-climate-p3", "turnId": "t4" }
+  ]
+}

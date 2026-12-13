@@ -1,0 +1,19 @@
+.pal-panel { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-2); }
+.pal-gifts, .pal-slots { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; margin: 0; padding: 0; list-style: none; }
+.pal-gift {
+  display: flex; align-items: center; gap: var(--space-2); min-height: 56px; padding: 0 var(--space-3);
+  background: var(--color-surface); border: 1.5px solid var(--color-line); border-radius: var(--radius-card);
+  font-size: var(--text-sm); color: var(--color-ink);
+}
+.pal-slot {
+  display: flex; align-items: center; gap: var(--space-2); min-height: 56px; min-width: 56px; padding: 0 var(--space-3);
+  background: var(--color-surface); border: 1.5px solid var(--color-line); border-radius: var(--radius-button);
+  font-size: var(--text-sm); font-weight: 700; color: var(--color-ink);
+  transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.pal-slot:active { transform: scale(0.92); }
+.pal-slot[aria-pressed='true'] { background: var(--color-sky-tint); border-color: var(--color-ink); }
+.room-companion-wear { position: absolute; font-size: clamp(12px, 3.2vw, 22px); line-height: 1; pointer-events: none; }
+.room-companion-wear[data-slot='head'] { top: -4%; left: 50%; transform: translateX(-50%); }
+.room-companion-wear[data-slot='neck'] { bottom: 28%; left: 50%; transform: translateX(-50%); }
+.room-companion-wear[data-slot='hand'] { bottom: 8%; right: -4%; }

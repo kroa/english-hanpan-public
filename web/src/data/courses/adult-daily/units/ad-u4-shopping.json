@@ -4,6 +4,7 @@
   "title": "쇼핑",
   "topic": "shopping",
   "free": true,
+  "talkSceneId": "course-ad-u4-store",
   "words": [
     { "id": "ad4-w01", "en": "price", "ko": "가격", "exampleEn": "The price includes tax.", "exampleKo": "가격에 세금이 포함되어 있어요." },
     { "id": "ad4-w02", "en": "discount", "ko": "할인" },

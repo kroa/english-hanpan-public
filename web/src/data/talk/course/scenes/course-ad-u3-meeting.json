@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "course-ad-u3-meeting",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Do you have time to talk about the project?", "ko": "프로젝트 이야기를 할 시간 있으세요?" },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "Yes. I'm free after lunch.", "ko": "네. 점심 후에 시간이 돼요." },
+        "reply": { "en": "Great. Let's meet at two.", "ko": "좋아요. 두 시에 만나요." },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "Yes. I'm freely after lunch.", "ko": "네. 점심 후에 시간이 돼요." } },
+        { "id": "t1-w2", "line": { "en": "Yes. I'm free before yesterday.", "ko": "네. 어제 이전에 시간이 돼요." } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "What day works best for the team meeting?", "ko": "팀 회의는 무슨 요일이 가장 좋으세요?" },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "Tuesday morning works for me.", "ko": "저는 화요일 오전이 좋아요." },
+          "reply": { "en": "Tuesday is fine. I'll tell the team.", "ko": "화요일 좋아요. 팀에 알릴게요." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "How about Wednesday afternoon?", "ko": "수요일 오후는 어때요?" },
+          "reply": { "en": "Wednesday works. I'll send an invitation.", "ko": "수요일 좋아요. 초대장을 보낼게요." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "Thursday is better for me.", "ko": "저는 목요일이 더 좋아요." },
+          "reply": { "en": "Thursday is good. I'll update the calendar.", "ko": "목요일 좋아요. 일정표를 고칠게요." },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "Sorry, I have a conflict then. Can we reschedule?", "ko": "죄송해요, 그 시간에 다른 일정이 있어요. 바꿀 수 있을까요?" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "No problem. How about the next day?", "ko": "괜찮아요. 다음 날은 어때요?" },
+        "reply": { "en": "That works. Thank you for being flexible.", "ko": "좋아요. 유연하게 대해 주셔서 감사해요." },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "No problem. How about the day next?", "ko": "괜찮아요. 날 다음은 어때요?" } },
+        { "id": "t3-w2", "line": { "en": "No problem. How about last week?", "ko": "괜찮아요. 지난주는 어때요?" } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "single",
+      "mongle": { "en": "Could you send me the agenda before the meeting?", "ko": "회의 전에 안건을 보내 주시겠어요?" },
+      "answer": {
+        "id": "t4-a",
+        "line": { "en": "Of course. I'll email it this afternoon.", "ko": "물론이죠. 오늘 오후에 이메일로 보낼게요." },
+        "reply": { "en": "Thank you. That will help me prepare.", "ko": "감사해요. 준비하는 데 도움이 되겠어요." },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t4-w1", "line": { "en": "Of course. I'll emailed it this afternoon.", "ko": "물론이죠. 오늘 오후에 이메일로 보냈어요." } },
+        { "id": "t4-w2", "line": { "en": "Of course. I'll email it last month.", "ko": "물론이죠. 지난달에 이메일로 보낼게요." } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "course-ad-u3-meeting-p1", "turnId": "t1" },
+    { "id": "course-ad-u3-meeting-p2", "turnId": "t2" },
+    { "id": "course-ad-u3-meeting-p3", "turnId": "t4" }
+  ]
+}

@@ -4,6 +4,7 @@
   "title": "직장에서",
   "topic": "workplace",
   "free": true,
+  "talkSceneId": "course-ad-u3-meeting",
   "words": [
     { "id": "ad3-w01", "en": "meeting", "ko": "회의" },
     { "id": "ad3-w02", "en": "deadline", "ko": "마감 기한" },

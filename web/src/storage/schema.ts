@@ -14,6 +14,8 @@ import { BOX_DAILY_MAX, BOX_PENDING_MAX, type TreasureState } from '../lib/treas
 import { isDayKey } from '../lib/time';
 import { isPinRecord, type GateLock, type ParentData } from '../lib/parentPin';
 import { STICKER_ID_PATTERN } from '../data/stickerSchema';
+import { ALL_COMPANION_ITEMS } from '../data/companion/companionSource';
+import { PAL_SLOTS, palOutfitKey, type PalOutfitKey } from '../data/companion/companionSchema';
 import { DECOR_ID_PATTERN, WEAR_SLOTS, type WearSlot } from '../data/decorSchema';
 import { SEASON_ID_PATTERN } from '../data/seasonSchema';
 import { ROOM_SPOTS, type RoomState } from '../lib/decorEdit';
@@ -261,12 +263,18 @@ export function parseUnseenItems(raw: unknown, items: Record<string, string> | u
 }
 
 /** `outfit`: only the four slot keys with an id-shaped string. */
-export function parseOutfit(raw: unknown): Partial<Record<WearSlot, string>> | undefined {
+export function parseOutfit(raw: unknown): Partial<Record<WearSlot | PalOutfitKey, string>> | undefined {
   if (!isRecord(raw)) return undefined;
-  const out: Partial<Record<WearSlot, string>> = {};
+  const out: Partial<Record<WearSlot | PalOutfitKey, string>> = {};
   for (const slot of WEAR_SLOTS) {
     const id = raw[slot];
     if (isDecorId(id)) out[slot] = id;
+  }
+  // Companion slots (ADR 0023 2절): only `pal-` ids that the bundled catalog knows, for the matching slot; else that slot is dropped.
+  for (const slot of PAL_SLOTS) {
+    const key = palOutfitKey(slot);
+    const id = raw[key];
+    if (typeof id === 'string' && ALL_COMPANION_ITEMS.some((d) => d.id === id && d.kind === 'wear' && d.slot === slot)) out[key] = id;
   }
   return out;
 }

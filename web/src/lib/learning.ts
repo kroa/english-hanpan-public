@@ -2,6 +2,7 @@
  * Per-profile learning record kept on this device (ADR 0009 4절 `hanpan:v1:progress:<profileId>`) and how a
  * finished round changes it. Pure.
  */
+import type { PalOutfitKey } from '../data/companion/companionSchema';
 import type { WearSlot } from '../data/decorSchema';
 import type { RoomState } from './decorEdit';
 import type { RoomGrid } from './roomGrid';
@@ -92,7 +93,7 @@ export interface Progress {
   /** Owned items not yet looked at (the "새" dot); separate from sticker `unseen`. */
   readonly unseenItems?: readonly string[];
   /** What Mongle wears per slot. Shape only; use resolveOutfit to see what is really owned. */
-  readonly outfit?: Readonly<Partial<Record<WearSlot, string>>>;
+  readonly outfit?: Readonly<Partial<Record<WearSlot | PalOutfitKey, string>>>;
   /** The room layout. Shape only; use resolveRoom. */
   readonly room?: RoomState;
   /** Free-grid room layout (ADR 0016 4-1절). Optional, no version bump; coexists with legacy `room`. */

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "course-mb-u3-family",
+  "start": "t1",
+  "turns": [
+    {
+      "id": "t1",
+      "kind": "single",
+      "mongle": { "en": "Tell me about your family.", "ko": "너희 가족 이야기를 해 줘." },
+      "answer": {
+        "id": "t1-a",
+        "line": { "en": "There are four people in my family.", "ko": "우리 가족은 네 명이야." },
+        "reply": { "en": "Four! That is a nice number.", "ko": "네 명! 딱 좋은 숫자네." },
+        "next": "t2"
+      },
+      "wrong": [
+        { "id": "t1-w1", "line": { "en": "There is four people in my family.", "ko": "우리 가족은 네 명이야." } },
+        { "id": "t1-w2", "line": { "en": "My family eats lunch at noon.", "ko": "우리 가족은 정오에 점심을 먹어." } }
+      ]
+    },
+    {
+      "id": "t2",
+      "kind": "open",
+      "mongle": { "en": "Who is in your family?", "ko": "가족이 누구누구야?" },
+      "choices": [
+        {
+          "id": "t2-c1",
+          "line": { "en": "I have a younger brother.", "ko": "나는 남동생이 있어." },
+          "reply": { "en": "Cute! Do you play together?", "ko": "귀엽다! 같이 놀아?" },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c2",
+          "line": { "en": "I live with my grandparents.", "ko": "나는 조부모님이랑 살아." },
+          "reply": { "en": "That is lovely. They must be kind.", "ko": "좋다. 다정하시겠다." },
+          "next": "t3"
+        },
+        {
+          "id": "t2-c3",
+          "line": { "en": "I have an older sister.", "ko": "나는 누나나 언니가 있어." },
+          "reply": { "en": "Nice! She can help you a lot.", "ko": "좋다! 많이 도와주겠네." },
+          "next": "t3"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "kind": "single",
+      "mongle": { "en": "What do your parents do?", "ko": "부모님은 무슨 일을 하셔?" },
+      "answer": {
+        "id": "t3-a",
+        "line": { "en": "My mom is a nurse.", "ko": "엄마는 간호사셔." },
+        "reply": { "en": "Wow, that is an important job.", "ko": "우와, 중요한 일이다." },
+        "next": "t4"
+      },
+      "wrong": [
+        { "id": "t3-w1", "line": { "en": "My mom nurse.", "ko": "엄마는 간호사셔." } },
+        { "id": "t3-w2", "line": { "en": "My mom are a nurse.", "ko": "엄마는 간호사셔." } }
+      ]
+    },
+    {
+      "id": "t4",
+      "kind": "single",
+      "mongle": { "en": "Do you spend time together on weekends?", "ko": "주말에 가족끼리 시간을 보내?" },
+      "answer": {
+        "id": "t4-a",
+        "line": { "en": "Yes, we cook dinner together.", "ko": "응, 같이 저녁을 만들어." },
+        "reply": { "en": "That sounds warm and happy.", "ko": "따뜻하고 행복하게 들린다." },
+        "next": "end"
+      },
+      "wrong": [
+        { "id": "t4-w1", "line": { "en": "Yes, we cooks dinner together.", "ko": "응, 같이 저녁을 만들어." } },
+        { "id": "t4-w2", "line": { "en": "Yes, they cooking dinner together.", "ko": "응, 그들은 같이 저녁을 만들어." } }
+      ]
+    }
+  ],
+  "practice": [
+    { "id": "course-mb-u3-family-p1", "turnId": "t1" },
+    { "id": "course-mb-u3-family-p2", "turnId": "t2" },
+    { "id": "course-mb-u3-family-p3", "turnId": "t4" }
+  ]
+}

@@ -4,6 +4,7 @@
   "title": "식당에서",
   "topic": "dining-out",
   "free": true,
+  "talkSceneId": "course-ad-u2-restaurant",
   "words": [
     { "id": "ad2-w01", "en": "menu", "ko": "메뉴, 메뉴판" },
     { "id": "ad2-w02", "en": "order", "ko": "주문하다, 주문", "exampleEn": "I would like to order the chicken salad.", "exampleKo": "치킨 샐러드를 주문하고 싶어요." },
